@@ -2,154 +2,101 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
+import Image from 'next/image';
 
 const Philosophy = () => {
   const coreValues = [
     {
-      icon: "🎯",
-      title: "Customer-Centric Approach",
-      description: "Being always there for our customers with excellent support and service as our backbone."
+      title: "Our Philosophy",
+      description: "Being always there for our customers. Excellent support and service is the backbone  of ST HVAC.It's one of our distinguishing featuresand strength.Just as you can rely on STHVAC SERVICES for our valued commitments and solutions which never fail.For thorough reliability and responsiveness, ST HVAC SERVICES is managed though a highly efficient Personnel.ContinuousVisit of Engineers and Disciplinary Staffs will be done as committed.As one of India's largest chains in organized repair, we also extends direct to customer's service and supportTo offer a great working environment for employees, clients, vendors and stakeholders by sustaining long-term  growth and customer satisfaction. We offer high-quality services at unbeatable prices and give you a pleasant  and satisfying personalized experience that suits your business requirements. We possess a deep  understanding of the needs of modern businesses. We understand what you need to stand out from the crowd.  Using innovation and technology, we will make sure that you leave your competition miles behind.We operates across India. More than 150+ support vendor and logistics to reach every corner in India. We are  one of the strongest player in the market to serve quality support with guaranteed SLA because we only focus on  what we are good in. We are happy to announce that now we are the service partner of more than 12+ brands  and still signing."
     },
-    {
-      icon: "⚡",
-      title: "Reliability & Responsiveness", 
-      description: "Managed by highly efficient personnel with continuous engineer visits and disciplinary staff."
-    },
-    {
-      icon: "🚀",
-      title: "Innovation & Technology",
-      description: "Using cutting-edge solutions to help you leave your competition miles behind."
-    },
-    {
-      icon: "🤝",
-      title: "Long-term Partnerships",
-      description: "Sustaining growth and satisfaction for employees, clients, vendors and stakeholders."
-    }
   ];
-
-  const achievements = [
-    {
-      number: "24x7",
-      label: "Support & Responsiveness",
-      icon: "🕒"
-    },
-    {
-      number: "150+",
-      label: "Vendors & Logistics Across India",
-      icon: "🌐"
-    },
-    {
-      number: "12+",
-      label: "Trusted Brand Partnerships",
-      icon: "🤝"
-    }
-  ];
-
   return (
-    <section className="relative overflow-hidden py-20 bg-gradient-to-br from-blue-50 via-white to-cyan-50">
-      {/* Background Elements */}
-      <div className="absolute inset-0 opacity-30">
-        <div className="absolute top-20 left-10 w-96 h-96 bg-blue-200 rounded-full mix-blend-multiply filter blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-cyan-200 rounded-full mix-blend-multiply filter blur-3xl animate-pulse delay-1000"></div>
-      </div>
-
+    <section className="relative overflow-hidden py-24 lg:py-32">
+      {/* Enhanced Background */}
+      <div className="absolute inset-0 bg-gradient-to-br from-slate-50 via-blue-50/50 to-indigo-50/30" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Header Section */}
-        <motion.div 
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <div className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-100 to-cyan-100 px-4 py-2 text-sm font-semibold tracking-wider text-blue-800 ring-1 ring-inset ring-blue-200 mb-6">
-            ✨ Our Philosophy
-          </div>
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-gray-900 mb-6">
-            Why Partners Choose 
-            <span className="bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent block mt-2">
-              ST HVAC Services
-            </span>
-          </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-            Excellence in service delivery, innovation in solutions, and unwavering commitment to customer satisfaction drives everything we do.
-          </p>
-        </motion.div>
+        {/* Main Content Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* Left Content - Image */}
+          <motion.div
+            initial={{ opacity: 0, x: -50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="lg:col-span-5 relative"
+          >
+            {/* Main Image Container */}
+            <div className="relative">
+              {/* Main Image */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.8, delay: 0.4 }}
+                viewport={{ once: true }}
+                className="relative h-[500px] lg:h-[540px] rounded-3xl overflow-hidden shadow-2xl group"
+              >
+                <Image
+                  src="/about1.jpg"
+                  alt="S T HVAC Services - Our Philosophy"
+                  fill
+                  className="object-cover transition-transform duration-700 group-hover:scale-110"
+                  sizes="(max-width: 768px) 100vw, 40vw"
+                  priority
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent"></div>
 
-        {/* Core Values Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-          {coreValues.map((value, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              viewport={{ once: true }}
-              className="group relative bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-lg border border-white/20 hover:shadow-xl transition-all duration-300 hover:-translate-y-2"
-            >
-              <div className="flex items-start gap-6">
-                <div className="text-4xl group-hover:scale-110 transition-transform duration-300">
-                  {value.icon}
+                {/* Overlay Content */}
+                <div className="absolute bottom-6 left-6 right-6">
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.6, delay: 0.8 }}
+                    viewport={{ once: true }}
+                    className="bg-white/90 backdrop-blur-md rounded-2xl p-6 shadow-xl"
+                  >
+                    <h3 className="text-xl font-bold text-gray-900 mb-2">
+                      Our Commitment
+                    </h3>
+                    <p className="text-gray-700 text-sm">
+                      Dedicated to excellence in HVAC services with unwavering customer focus.
+                    </p>
+                  </motion.div>
                 </div>
-                <div className="flex-1">
-                  <h3 className="text-xl font-bold text-gray-900 mb-3">{value.title}</h3>
-                  <p className="text-gray-600 leading-relaxed">{value.description}</p>
+              </motion.div>
+            </div>
+          </motion.div>
+
+          {/* Right Content - Text */}
+          <motion.div
+            initial={{ opacity: 0, x: 50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+            viewport={{ once: true }}
+            className="lg:col-span-7 space-y-8"
+          >
+            {/* Content Cards */}
+            <div className="space-y-8">
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.1 }}
+                viewport={{ once: true }}
+                className="bg-white/70 backdrop-blur-sm rounded-2xl p-8 shadow-lg border border-white/20 hover:shadow-xl transition-all duration-300"
+              >
+                <div className="flex items-start gap-4">
+                  <div>
+                    <h3 className="text-4xl font-bold text-gray-900 mb-6">
+                      {coreValues[0].title}
+                    </h3>
+                    <p className="text-base text-[#7d7d7d] font-medium leading-relaxed">
+                      {coreValues[0].description}
+                    </p>
+                  </div>
                 </div>
-              </div>
-              <div className="absolute inset-0 bg-gradient-to-r from-blue-500/5 to-cyan-500/5 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Mission Statement */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="bg-gradient-to-r from-blue-600 to-cyan-600 rounded-3xl p-8 md:p-12 text-white mb-16"
-        >
-          <div className="max-w-4xl mx-auto text-center">
-            <h3 className="text-2xl md:text-3xl font-bold mb-6">Our Mission</h3>
-            <p className="text-lg md:text-xl leading-relaxed opacity-90">
-              To offer a great working environment for employees, clients, vendors and stakeholders by sustaining long-term growth and customer satisfaction. We provide high-quality services at unbeatable prices with personalized experiences that suit your business requirements.
-            </p>
-          </div>
-        </motion.div>
-
-        {/* Achievements Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="text-center mb-12"
-        >
-          <h3 className="text-3xl font-bold text-gray-900 mb-4">Our Achievements</h3>
-          <p className="text-gray-600 max-w-2xl mx-auto mb-12">
-            Operating across India with a strong network of support vendors and logistics to reach every corner of the country.
-          </p>
-        </motion.div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {achievements.map((achievement, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, scale: 0.8 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              viewport={{ once: true }}
-              className="group text-center p-8 bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg border border-white/20 hover:shadow-xl transition-all duration-300 hover:-translate-y-2"
-            >
-              <div className="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">
-                {achievement.icon}
-              </div>
-              <div className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent mb-2">
-                {achievement.number}
-              </div>
-              <p className="text-gray-600 font-medium">{achievement.label}</p>
-            </motion.div>
-          ))}
+              </motion.div>
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>

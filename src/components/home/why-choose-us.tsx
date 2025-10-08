@@ -1,124 +1,100 @@
 "use client";
 
-import React from 'react';
-import { motion } from 'framer-motion';
-import Image from 'next/image';
+import React from "react";
+import { motion } from "framer-motion";
+import Image from "next/image";
+import Link from "next/link";
+import { CheckCircle } from "lucide-react"; 
 
 export function WhyChooseUsSection() {
+  const reasons = [
+    "We understand the importance of breakdown recovery lead time to our customers.",
+    "Our unique internal system, together with our dedicated manpower, ensures that we deliver on time every time — We Won't Be Beaten.",
+    "Our unique 'ST HVAC Maintenance' method is the quickest and safest process around, drastically reducing breakdown time and maintenance costs.",
+    "Our rates are very competitive with a no-compromise attitude as far as quality is concerned.",
+  ];
 
   return (
-    <section className="py-16 lg:py-24 bg-blue-50">
+    <section className="py-16 lg:py-24 bg-white">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          {/* Left Column - Image */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="space-y-8"
+            className="relative flex justify-center lg:justify-start"
           >
-            {/* Header */}
-            <div className="mb-12">
-              <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-                Why Choose Us
-              </h1>
-              <p className="text-gray-600 text-lg">
-                Our commitment to excellence and customer satisfaction
-              </p>
-            </div>
+            {/* ✅ Adjusted blue border behind image */}
+            <div className="absolute -bottom-10 -right-0 w-[88%] h-[94%] bg-blue-700"></div>
 
-            {/* Numbered Points Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {/* Point 01 */}
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.1 }}
-                viewport={{ once: true }}
-                className="space-y-4"
-              >
-                <div className="text-6xl font-black text-blue-400">01</div>
-                <h3 className="text-xl font-bold text-gray-900">
-                  Fast Breakdown Recovery
-                </h3>
-                <p className="text-gray-600 leading-relaxed">
-                  <span className="font-semibold text-gray-900">W</span>e understand the importance of breakdown recovery lead time to our customers.
-                </p>
-              </motion.div>
-
-              {/* Point 02 */}
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-                viewport={{ once: true }}
-                className="space-y-4"
-              >
-                <div className="text-6xl font-black text-blue-400">02</div>
-                <h3 className="text-xl font-bold text-gray-900">
-                  Reliable System & Manpower
-                </h3>
-                <p className="text-gray-600 leading-relaxed">
-                  <span className="font-semibold text-gray-900">O</span>ur unique internal System, together with our dedicated manpower ensure that we deliver on time every time – We Won't Be Beaten.
-                </p>
-              </motion.div>
-
-              {/* Point 03 */}
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.3 }}
-                viewport={{ once: true }}
-                className="space-y-4"
-              >
-                <div className="text-6xl font-black text-blue-400">03</div>
-                <h3 className="text-xl font-bold text-gray-900">
-                  ST HVAC Maintenance Method
-                </h3>
-                <p className="text-gray-600 leading-relaxed">
-                  <span className="font-semibold text-gray-900">O</span>ur unique 'ST HVAC Maintenance method is the quickest and safest process around, drastically reducing breakdown time and Maintenance costs.
-                </p>
-              </motion.div>
-
-              {/* Point 04 */}
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.4 }}
-                viewport={{ once: true }}
-                className="space-y-4"
-              >
-                <div className="text-6xl font-black text-blue-400">04</div>
-                <h3 className="text-xl font-bold text-gray-900">
-                  Competitive Rates
-                </h3>
-                <p className="text-gray-600 leading-relaxed">
-                  <span className="font-semibold text-gray-900">O</span>ur Rates are very Competitive with no compromise attitude as far as quality is concerned.
-                </p>
-              </motion.div>
+            {/* Image in front */}
+            <div className="relative h-[500px] lg:h-[600px] w-11/12 overflow-hidden shadow-xl z-10">
+              <Image
+                src="/about1.jpg"
+                alt="Professional HVAC Worker"
+                fill
+                className="object-cover"
+              />
             </div>
           </motion.div>
 
-          {/* Right Column - Large Image */}
+          {/* Right Column - Content */}
           <motion.div
             initial={{ opacity: 0, x: 50 }}
             whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.5 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
             viewport={{ once: true }}
-            className="relative"
+            className="space-y-8"
           >
-            <div className="relative  w-5/6 h-[500px] lg:h-[600px] rounded-2xl overflow-hidden shadow-2xl">
-              <Image
-                src="/background.jpg"
-                alt="Professional HVAC Services"
-                fill
-                className="object-cover"
-              />             
+            {/* Header */}
+            <div className="space-y-6">
+              <h2 className="text-4xl md:text-5xl font-bold text-gray-900 leading-tight">
+                Why You Will Choose Us?
+              </h2>
+              <p className="text-gray-600 text-lg leading-relaxed">
+                We are committed to providing our customers with the best
+                possible service.
+              </p>
             </div>
+
+            {/* Bullet Points */}
+            <div className="space-y-4">
+              {reasons.map((reason, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, x: 20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.5, delay: 0.3 + index * 0.1 }}
+                  viewport={{ once: true }}
+                  className="flex items-start gap-3"
+                >
+                  <div className="flex-shrink-0 mt-0.5 text-blue-700">
+                    <CheckCircle className="w-6 h-6" />
+                  </div>
+                  <p className="text-gray-600 leading-relaxed">{reason}</p>
+                </motion.div>
+              ))}
+            </div>
+
+            {/* About Us Button */}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.6 }}
+              viewport={{ once: true }}
+              className="pt-4"
+            >
+              <Link
+                href="/about"
+                className="inline-block px-8 py-3 border-2 border-blue-700 text-blue-800 font-semibold rounded-lg hover:bg-blue-700 hover:text-white transition-all duration-300 transform hover:scale-105"
+              >
+                About Us
+              </Link>
+            </motion.div>
           </motion.div>
         </div>
-
-
       </div>
     </section>
   );

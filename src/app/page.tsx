@@ -4,6 +4,7 @@ import Gallery from '@/components/home/Gallery'
 import AboutTeaser from '@/components/home/About_Teaser'
 import {WhyChooseUsSection} from '@/components/home/why-choose-us'
 import {SpecialtySection} from '@/components/home/specialty'
+import {WhatWeOfferSection} from '@/components/home/what-we-offer'
 import React from 'react'
 
 const Homepage = () => {
@@ -11,11 +12,12 @@ const Homepage = () => {
     <div>
       <Hero />
       <AboutTeaser />
+      <WhatWeOfferSection />
       <WhyChooseUsSection />
       <SpecialtySection />
       <Gallery />
       <Client />
-      
+
     </div>
   )
 }
