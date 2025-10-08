@@ -1,8 +1,10 @@
 import React from 'react'
+import ServiceHero from '@/components/service/service-hero'
 
 const Servicepage = () => {
   return (
-    <section className="relative min-h-screen pt-32 lg:pt-36 pb-24 px-4 sm:px-6 lg:px-8">
+    <section className="relative overflow-hidden">
+      <ServiceHero />
       <div className="max-w-6xl mx-auto">
         <div className="text-center">
           <h1 className="text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl lg:text-6xl">

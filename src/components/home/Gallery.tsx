@@ -7,36 +7,36 @@ import { motion } from "framer-motion";
 const photoGallery = [
   {
     id: 1,
-    src: "/background3.jpg",
+    src: "/Picture13.jpg",
     className: "row-span-1 md:row-span-2",
   },
   {
     id: 2,
-    src: "/background2.jpg",
+    src: "/Picture5.jpg",
    
     className: "col-span-1 md:col-span-2",
   },
   {
     id: 3,
-    src: "/background1.jpg",
+    src: "/Picture8.jpg",
     
     className: "", // Standard size
   },
   {
     id: 4,
-    src: "/background.jpg",
+    src: "/Picture12.jpg",
    
     className: "row-span-1 md:row-span-1",
   },
   {
     id: 5,
-    src: "/background2.jpg",
+    src: "/chillers.jpg",
     
     className: "", // Standard size
   },
   {
     id: 6,
-    src: "/background3.jpg",
+    src: "/Picture13.jpg",
     className: "", // Standard size
   },
 ];

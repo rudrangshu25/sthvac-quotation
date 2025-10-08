@@ -18,7 +18,7 @@ const Hero: React.FC = () => {
   ];
 
   // Background rotation
-  const backgrounds = ["/background3.jpg", "/background2.jpg"];
+  const backgrounds = ["/hvac1.jpg", "/hvac2.jpg"];
 
   useEffect(() => {
     setIsLoaded(true);

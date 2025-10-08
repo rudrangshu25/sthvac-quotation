@@ -3,10 +3,8 @@
 import React, { useEffect, useState, useRef } from "react";
 import { AiOutlineMenu, AiOutlineClose } from "react-icons/ai";
 import {
-  FaFacebookF,
   FaMapMarkerAlt,
   FaEnvelope,
-  FaPhone,
 } from "react-icons/fa";
 import Image from "next/image";
 import Link from "next/link";
@@ -98,7 +96,7 @@ const NavbarPage: React.FC = () => {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className="px-3 py-2 text-gray-700 hover:text-blue-500 font-medium transition-colors"
+                    className="px-3 py-2 text-md text-gray-800 hover:text-blue-700 font-medium transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -127,7 +125,7 @@ const NavbarPage: React.FC = () => {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="text-gray-700 hover:text-blue-500 text-sm font-medium transition-colors"
+                  className="text-gray-700 hover:text-blue-500 text-md font-medium transition-colors"
                 >
                   {item.label}
                 </Link>

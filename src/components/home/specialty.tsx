@@ -11,7 +11,7 @@ export function SpecialtySection() {
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0">
           <Image
-            src="/about1.jpg"
+            src="/hvac2.jpg"
             alt="HVAC Background"
             fill
             priority
@@ -21,8 +21,6 @@ export function SpecialtySection() {
               backgroundAttachment: "fixed", // behaves like CSS bg-fixed
             }}
           />
-          {/* Dark overlay for readability */}
-          <div className="absolute inset-0 bg-gradient-to-br from-blue-900/95 via-gray-900/90 to-blue-900/95"></div>
         </div>
       </div>
 

@@ -11,7 +11,7 @@ export function WhatWeOfferSection() {
       title: "HVAC System Installation",
       description:
         "Heating, ventilation, andair conditioning (HVAC) system is designed to achieve the environmental requirements of the comfort of occupants and a process.",
-      image: "/offer1.jpg",
+      image: "/chillers.jpg",
       category: "Installation",
     },
     {
@@ -19,7 +19,7 @@ export function WhatWeOfferSection() {
       title: "Comfort Cooling Solutions",
       description:
         "These systems designed to give you  maximum comfort. Be it in an office  environment or even in a hotel.",
-      image: "/offer2.jpg",
+      image: "/air-conditioner.jpg",
       category: "Cooling",
     },
     {
@@ -27,7 +27,7 @@ export function WhatWeOfferSection() {
       title: "Mechanical Ventilation",
       description:
         "These are ideal for factories where  ventilations is key for both goods and  factory workers",
-      image: "/offer3.jpg",
+      image: "/Ventilator.jpg",
       category: "Ventilation",
     },
     {
@@ -35,7 +35,7 @@ export function WhatWeOfferSection() {
       title: "Temperature Monitoring",
       description:
         "These are solutions designed for  sensitive areas where awareness of  temperature and humidity status at any  given time is of utmost importance.",
-      image: "/offer4.jpg",
+      image: "/temperature.jpg",
       category: "Monitoring",
     },
     {
@@ -43,7 +43,7 @@ export function WhatWeOfferSection() {
       title: "HVAC Plant Operations & Maintenance",
       description:
         "Operation and maintenance of HVAC plant maintaining log books, generating reports, making energy efficient system.",
-      image: "/offer5.jpg",
+      image: "/repair.png",
       category: "Maintenance",
     },
     {
@@ -51,7 +51,7 @@ export function WhatWeOfferSection() {
       title: "Building Flush Out",
       description:
         "This is ideal for sensitive areas such as: Offices  data centers, hospital laboratories,  theatres e.t.c",
-      image: "/offer6.jpg",
+      image: "/building-flush.jpg",
       category: "Air Quality",
     },
   ];
@@ -99,10 +99,10 @@ export function WhatWeOfferSection() {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <div className="flex items-center justify-center py-2">
-            <div className="w-16 h-px bg-blue-600"></div>
+          <div className="flex items-center justify-center mb-4">
+            <div className="w-8 h-px bg-blue-600"></div>
             <span className="px-4 text-blue-600 font-medium text-sm uppercase tracking-wider">Services</span>
-            <div className="w-16 h-px bg-blue-600"></div>
+            <div className="w-8 h-px bg-blue-600"></div>
           </div>
           <h2 className="text-4xl md:text-5xl font-bold tracking-tight text-gray-900 mb-6">
             What <span className="text-blue-600">We</span> Offer

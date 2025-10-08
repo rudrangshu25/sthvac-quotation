@@ -2,6 +2,8 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Phone, MapPin, Clock } from "lucide-react";
+import ContactHero from "@/components/contact/contact-hero";
+
 
 // Animation variants for Framer Motion
 const containerVariants = {
@@ -45,7 +47,9 @@ const ContactPage = () => {
   ];
 
   return (
+    
     <section className="relative min-h-screen w-full overflow-hidden bg-gray-50">
+      <ContactHero />
       {/* Background Gradient */}
       <div className="absolute inset-0 -z-10 bg-gradient-to-br from-blue-50 via-white to-cyan-50" />
 
