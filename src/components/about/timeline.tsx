@@ -19,7 +19,6 @@ interface TimelineProps {
   title?: string;
   subtitle?: string;
   orientation?: 'vertical' | 'horizontal';
-  variant?: 'default' | 'minimal' | 'detailed';
   showCategories?: boolean;
   className?: string;
 }
@@ -29,7 +28,6 @@ const Timeline: React.FC<TimelineProps> = ({
   title = "Timeline",
   subtitle = "Key events and milestones",
   orientation = 'vertical',
-  variant = 'default',
   showCategories = false,
   className = ""
 }) => {

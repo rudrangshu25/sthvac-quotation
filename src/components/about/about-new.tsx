@@ -60,7 +60,7 @@ const AboutSection = () => {
                       Starting from Supply, Installation, Commissioning &
                       Testing (SITC), field and warranty support to on going
                       help desk, carry-in repair and reverse logistics, S T HVAC
-                      delivers 'end to end' service solutions, designed to
+                      delivers &apos;end to end&apos; service solutions, designed to
                       fulfil and enhance service level commitments, enabling
                       partners to better serve their customers in an efficient
                       and cost effective manner.

@@ -49,13 +49,6 @@ const AdvantagesContract = () => {
     }
   ];
 
-  const benefits = [
-    { icon: "✅", text: "Guaranteed SLA compliance" },
-    { icon: "🎯", text: "Priority service response" },
-    { icon: "📈", text: "Improved equipment efficiency" },
-    { icon: "🔒", text: "Warranty protection" }
-  ];
-
   return (
     <section className="relative py-20 bg-gradient-to-br from-gray-50 via-blue-50/30 to-gray-50 overflow-hidden">
       {/* Background Elements */}
