@@ -26,8 +26,7 @@ export function WhyChooseUsSection() {
             viewport={{ once: true }}
             className="relative flex justify-center lg:justify-start"
           >
-            {/* ✅ Adjusted blue border behind image */}
-            <div className="absolute -bottom-10 -right-0 w-[88%] h-[94%] bg-blue-700"></div>
+            <div className="absolute -bottom-10 -right-0 w-[88%] h-[94%] bg-[#19dcca]"></div>
 
             {/* Image in front */}
             <div className="relative h-[500px] lg:h-[600px] w-11/12 overflow-hidden shadow-xl z-10">

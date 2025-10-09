@@ -14,7 +14,7 @@ const MissionVisionCore: React.FC = () => {
   return (
     <section
       className="relative overflow-hidden py-16 sm:py-24 bg-fixed bg-cover bg-center"
-      style={{ backgroundImage: "url(/about-hero.jpg)" }}
+      style={{ backgroundImage: "url(/hvac2.jpg)" }}
     >
 
       <div className="relative max-w-7xl mx-auto px-6 lg:px-8 text-white">

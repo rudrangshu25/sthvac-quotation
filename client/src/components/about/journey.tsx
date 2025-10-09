@@ -106,7 +106,7 @@ export function Journey({
   return (
     <section
       ref={sectionRef}
-      className="relative bg-[#272fcc]"
+      className="relative bg-[#18dbc8]"
       style={{ height: "250vh" }}
     >
       {/* Sticky viewport panel */}
@@ -122,15 +122,15 @@ export function Journey({
           >
             <div className="flex items-center gap-2 mb-4">
               <span className="sr-only">Section</span>
-              <div className="w-2 h-2 rounded-full bg-white/70" />
-              <span className="text-xs tracking-wider uppercase text-white/60">
+              <div className="w-2 h-2 rounded-full bg-black/70" />
+              <span className="text-xs tracking-wider uppercase text-black/60">
                 Story
               </span>
             </div>
-            <h2 className="text-3xl md:text-6xl font-medium text-white text-balance mb-3">
+            <h2 className="text-3xl md:text-6xl font-medium text-black text-balance mb-3">
               {heading}
             </h2>
-            <p className="text-base md:text-lg text-white/60 leading-relaxed max-w-2xl">
+            <p className="text-base md:text-lg text-black/60 leading-relaxed max-w-2xl">
               {subheading}
             </p>
           </motion.div>
@@ -160,7 +160,7 @@ export function Journey({
                     transition={{ duration: 0.25 }}
                     className={cn(
                       "font-medium whitespace-nowrap text-xl sm:text-3xl md:text-4xl lg:text-6xl",
-                      isActive ? "text-white" : "text-white/60"
+                      isActive ? "text-black" : "text-gray-600/60"
                     )}
                   >
                     {item.year}
@@ -172,14 +172,14 @@ export function Journey({
             {/* Base line */}
             <div
               aria-hidden="true"
-              className="absolute bottom-0 h-px bg-white/30"
+              className="absolute bottom-0 h-px bg-black/30"
               style={{ left: `${gutterPct}%`, right: `${gutterPct}%` }}
             />
 
             {/* Progress line */}
             <motion.div
               aria-hidden="true"
-              className="absolute bottom-0 h-px bg-white/70"
+              className="absolute bottom-0 h-px bg-black/65"
               style={{ left: `${gutterPct}%`, width: `${progressWidthPct}%` }}
               animate={{ width: `${progressWidthPct}%` }}
               transition={{ type: "tween", duration: 0.35 }}
@@ -205,7 +205,7 @@ export function Journey({
                   <motion.div
                     className={cn(
                       "rounded-full",
-                      isActive ? "bg-white" : "bg-white/45"
+                      isActive ? "bg-black" : "bg-gray-600/45"
                     )}
                     style={{ width: 6, height: 6 }}
                     initial={false}
@@ -226,10 +226,10 @@ export function Journey({
             transition={{ duration: 0.35 }}
             className="max-w-2xl"
           >
-            <h3 className="text-2xl md:text-3xl font-bold mb-4 text-white">
+            <h3 className="text-2xl md:text-3xl font-bold mb-4 text-black">
               {items[activeIndex]?.title}
             </h3>
-            <div className="text-sm md:text-lg text-white/70 leading-relaxed">
+            <div className="text-sm md:text-lg text-gray-800/70 leading-relaxed">
               {items[activeIndex]?.description}
             </div>
           </motion.div>
