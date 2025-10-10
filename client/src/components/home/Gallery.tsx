@@ -7,24 +7,24 @@ import { motion } from "framer-motion";
 const photoGallery = [
   {
     id: 1,
-    src: "/Picture13.jpg",
+    src: "/gallery4.jpg",
     className: "row-span-1 md:row-span-2",
   },
   {
     id: 2,
-    src: "/Picture5.jpg",
+    src: "/gallery1.jpg",
    
     className: "col-span-1 md:col-span-2",
   },
   {
     id: 3,
-    src: "/Picture8.jpg",
+    src: "/gallery2.jpg",
     
     className: "", // Standard size
   },
   {
     id: 4,
-    src: "/Picture12.jpg",
+    src: "/gallery3.jpg",
    
     className: "row-span-1 md:row-span-1",
   },
@@ -36,7 +36,7 @@ const photoGallery = [
   },
   {
     id: 6,
-    src: "/Picture13.jpg",
+    src: "/gallery5.jpg",
     className: "", // Standard size
   },
 ];

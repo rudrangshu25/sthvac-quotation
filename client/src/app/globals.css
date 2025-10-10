@@ -548,3 +548,41 @@ html {
 .bg-brand-accent {
   background-color: var(--accent-color);
 }
+/* Add this CSS for the Bouncing Sound Bars loader */
+@keyframes bounce-wave {
+
+  0%,
+  40%,
+  100% {
+    transform: scaleY(0.4);
+  }
+
+  20% {
+    transform: scaleY(1.0);
+  }
+}
+
+.bar-1 {
+  animation: bounce-wave 1.2s infinite ease-in-out;
+  animation-delay: -0.5s;
+}
+
+.bar-2 {
+  animation: bounce-wave 1.2s infinite ease-in-out;
+  animation-delay: -0.4s;
+}
+
+.bar-3 {
+  animation: bounce-wave 1.2s infinite ease-in-out;
+  animation-delay: -0.3s;
+}
+
+.bar-4 {
+  animation: bounce-wave 1.2s infinite ease-in-out;
+  animation-delay: -0.2s;
+}
+
+.bar-5 {
+  animation: bounce-wave 1.2s infinite ease-in-out;
+  animation-delay: -0.1s;
+}

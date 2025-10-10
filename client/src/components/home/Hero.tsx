@@ -9,7 +9,6 @@ const Hero: React.FC = () => {
   const [isLoaded, setIsLoaded] = useState(false);
   const [currentBg, setCurrentBg] = useState(0);
 
-  // Typewriter animation words
   const words = [
     { text: "Breathe", className: "text-white font-bold" },
     { text: "Easy...", className: "text-blue-400 font-bold" },
@@ -17,8 +16,7 @@ const Hero: React.FC = () => {
     { text: "Easy...", className: "text-cyan-400 font-bold" },
   ];
 
-  // Background rotation
-  const backgrounds = ["/hvac1.jpg", "/hvac2.jpg"];
+  const backgrounds = ["/hvac1.jpg", "/hvac2.jpg", "/gallery3.jpg"];
 
   useEffect(() => {
     setIsLoaded(true);
@@ -29,9 +27,9 @@ const Hero: React.FC = () => {
   }, [backgrounds.length]);
 
   return (
-    <section className="relative min-h-screen rounded-xl mx-14 flex items-center justify-center overflow-hidden">
+    <section className="relative sm:min-h-[100vh] lg:min-h-screen rounded-lg mx-2 sm:mx-4 md:mx-8 lg:mx-14 flex items-center justify-center overflow-hidden">
       {/* Background with Parallax Effect */}
-      <div className="absolute inset-0 bg-fixed">
+      <div className="absolute inset-0 bg-scroll md:bg-fixed">
         {backgrounds.map((bg, index) => (
           <div
             key={index}
@@ -50,47 +48,39 @@ const Hero: React.FC = () => {
             />
           </div>
         ))}
-
-        {/* Modern Overlay */}
-        <div className="absolute inset-0 bg-transparent " />
+        <div className="absolute inset-0 bg-gradient-to-br from-black/100 to-transparent" />
       </div>
 
-      {/* Main Content */}
       <div
-        className={`relative z-10 w-full max-w-6xl mx-auto px-6 transition-all duration-1000 ${
+        className={`relative z-10 w-full max-w-6xl mx-auto px-3 sm:px-6 transition-all duration-1000 ${
           isLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
         }`}
       >
-        {/* Hero Grid Layout */}
-        <div className="grid lg:grid-cols-2 gap-12 items-center min-h-[80vh]">
+        <div className="grid lg:grid-cols-2 gap-8 sm:gap-12 items-center py-8 sm:py-16 md:py-20 lg:py-0">
           {/* Left Column - Content */}
-          <div className="text-white space-y-8">
-            {/* Main Heading */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
-              <span className="text-white">ST HVAC  SALES & SERVICES</span>
+          <div className="text-center lg:text-left space-y-5 sm:space-y-8">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight px-2 sm:px-0">
+              <span className="text-blue-500">S T HVAC SALES & SERVICES</span>
             </h1>
 
-            {/* Typewriter */}
-            <div className="text-xl sm:text-2xl">
+            <div className="text-lg sm:text-xl md:text-2xl flex justify-center lg:justify-start px-2 sm:px-0">
               <TypewriterEffectSmooth
                 words={words}
-                className="text-xl sm:text-2xl lg:text-3xl"
+                className="text-lg sm:text-xl md:text-2xl lg:text-3xl"
                 cursorClassName="bg-cyan-400"
               />
             </div>
 
-            {/* Description */}
-            <p className="text-lg text-gray-300 leading-relaxed max-w-lg">
+            <p className="text-base sm:text-lg text-gray-300 leading-relaxed max-w-lg mx-auto lg:mx-0 px-2 sm:px-0">
               Expert heating, cooling, and air quality solutions. From emergency
               repairs to complete system installations, we deliver reliable
               comfort for your home and business.
             </p>
 
-            {/* Action Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4">
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start px-2 sm:px-0 pt-2 sm:pt-0">
               <Link
                 href="/about"
-                className="px-8 py-4 bg-blue-600  text-white rounded-lg font-semibold transition-all duration-300 flex items-center justify-center gap-3 shadow-lg hover:shadow-xl transform hover:-translate-y-1"
+                className="px-6 py-3 sm:px-8 sm:py-4 bg-blue-600 text-white rounded-lg font-semibold transition-all duration-300 flex items-center justify-center gap-3 shadow-lg hover:shadow-xl transform hover:-translate-y-1 text-sm sm:text-base"
               >
                 Learn More
               </Link>
@@ -99,17 +89,17 @@ const Hero: React.FC = () => {
         </div>
       </div>
 
-      {/* Background Indicators */}
-      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex gap-2 z-20">
+      <div className="absolute bottom-4 sm:bottom-8 left-1/2 transform -translate-x-1/2 flex gap-2 z-20">
         {backgrounds.map((_, index) => (
           <button
             key={index}
             onClick={() => setCurrentBg(index)}
-            className={`w-2 h-2 rounded-full transition-all duration-300 ${
+            className={`w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full transition-all duration-300 ${
               index === currentBg
-                ? "bg-blue-600 w-8"
+                ? "bg-blue-600 w-6 sm:w-8"
                 : "bg-white/40 hover:bg-white/60"
             }`}
+            aria-label={`Switch to background ${index + 1}`}
           />
         ))}
       </div>

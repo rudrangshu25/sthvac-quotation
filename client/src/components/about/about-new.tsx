@@ -26,7 +26,7 @@ const AboutSection = () => {
                     src="/about1.jpg"
                     alt="Technician working on HVAC unit"
                     fill
-                    className="object-cover"
+                    className="object-cover rounded-xl"
                     sizes="(max-width: 1024px) 50vw, 30vw"
                     priority
                   />
@@ -38,7 +38,7 @@ const AboutSection = () => {
                     src="/about2.jpg"
                     alt="HVAC installation in progress"
                     fill
-                    className="object-cover"
+                    className="object-cover rounded-xl"
                     sizes="(max-width: 1024px) 50vw, 30vw"
                   />
                 </div>
@@ -52,7 +52,7 @@ const AboutSection = () => {
                     src="/background3.jpg"
                     alt="Maintenance tools neatly arranged"
                     fill
-                    className="object-cover"
+                    className="object-cover rounded-xl"
                     sizes="(max-width: 1024px) 50vw, 30vw"
                   />
                 </div>
@@ -63,7 +63,7 @@ const AboutSection = () => {
                     src="/about2.jpg"
                     alt="Quality inspection and testing"
                     fill
-                    className="object-cover"
+                    className="object-cover rounded-xl"
                     sizes="(max-width: 1024px) 50vw, 30vw"
                   />
                 </div>

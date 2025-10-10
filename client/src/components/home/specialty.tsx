@@ -7,24 +7,25 @@ import Image from "next/image";
 export function SpecialtySection() {
   return (
     <section className="relative py-16 lg:py-24 overflow-hidden">
-      {/* ✅ Background Image (fixed within this section only) */}
+     
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0">
           <Image
-            src="/hvac2.jpg"
+            src="/gallery5.jpg"
             alt="HVAC Background"
             fill
             priority
             className="object-cover object-center"
             quality={100}
             style={{
-              backgroundAttachment: "fixed", // behaves like CSS bg-fixed
+              backgroundAttachment: "fixed", 
             }}
           />
+          <div className="absolute center inset-0 bg-gradient-to-b from-black/100 to-transparent"></div>
         </div>
       </div>
 
-      {/* ✅ Foreground Content */}
+      
       <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
         {/* Section Header */}
         <motion.div
@@ -51,8 +52,8 @@ export function SpecialtySection() {
           viewport={{ once: true }}
           className="max-w-3xl mx-auto"
         >
-          <div className="bg-white/10 backdrop-blur-md rounded-2xl p-8 shadow-2xl border border-blue-300/40">
-            <p className="text-white text-lg leading-relaxed mb-6">
+          <div className="bg-white rounded-2xl p-8 shadow-2xl border border-blue-300/40">
+            <p className="text-black text-lg leading-relaxed mb-6">
               Our all locations are staffed by trained and well-equipped
               personnel. Rapid response and speedy results can be counted on.
               Easy access is further enhanced through Service Solutions

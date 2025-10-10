@@ -59,7 +59,7 @@ const Philosophy = () => {
             className="lg:col-span-5 relative"
           >
             {/* Background Border */}
-            <div className="absolute -bottom-10 -left-10 w-[88%] h-[94%] bg-[#19dcca]"></div>
+            <div className="absolute -bottom-10 -left-10 w-[88%] h-[94%] rounded-xl bg-[#19dcca]"></div>
 
             {/* Image in front */}
             <div className="relative h-[500px] lg:h-[600px] w-11/12 overflow-hidden shadow-xl z-10">
@@ -67,7 +67,7 @@ const Philosophy = () => {
                 src="/about1.jpg"
                 alt="Professional HVAC Worker"
                 fill
-                className="object-cover"
+                className="object-cover rounded-xl"
               />
             </div>
           </motion.div>
