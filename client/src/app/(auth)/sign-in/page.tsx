@@ -82,7 +82,7 @@ const SignIn10 = () => {
                   Welcome to S T HVAC SALES & SERVICES
                 </h2>
                 <div className="flex items-center mb-6 md:mb-12">
-                  <p className="mb-0 mr-2 opacity-50">Don't have an account?</p>
+                  <p className="mb-0 mr-2 opacity-50">Don&apos;t have an account?</p>
                   <a href="/sign-up">Create Account</a>
                 </div>
 
