@@ -27,7 +27,7 @@ const Hero: React.FC = () => {
   }, [backgrounds.length]);
 
   return (
-    <section className="relative sm:min-h-[100vh] lg:min-h-screen rounded-lg mx-2 sm:mx-4 md:mx-8 lg:mx-14 flex items-center justify-center overflow-hidden">
+    <section className="relative sm:min-h-[100vh] lg:min-h-screen rounded-3xl mx-2 sm:mx-4 md:mx-8 lg:mx-14 flex items-center justify-center overflow-hidden">
       {/* Background with Parallax Effect */}
       <div className="absolute inset-0 bg-scroll md:bg-fixed">
         {backgrounds.map((bg, index) => (
@@ -48,7 +48,7 @@ const Hero: React.FC = () => {
             />
           </div>
         ))}
-        <div className="absolute inset-0 bg-gradient-to-br from-black/100 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-br from-black/90 to-transparent" />
       </div>
 
       <div
@@ -60,7 +60,7 @@ const Hero: React.FC = () => {
           {/* Left Column - Content */}
           <div className="text-center lg:text-left space-y-5 sm:space-y-8">
             <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight px-2 sm:px-0">
-              <span className="text-blue-500">S T HVAC SALES & SERVICES</span>
+              <span className="text-blue-500 text-pretty">S T HVAC SALES & SERVICES</span>
             </h1>
 
             <div className="text-lg sm:text-xl md:text-2xl flex justify-center lg:justify-start px-2 sm:px-0">

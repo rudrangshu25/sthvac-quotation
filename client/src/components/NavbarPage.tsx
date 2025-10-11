@@ -2,10 +2,7 @@
 
 import React, { useEffect, useState, useRef } from "react";
 import { AiOutlineMenu, AiOutlineClose } from "react-icons/ai";
-import {
-  FaMapMarkerAlt,
-  FaEnvelope,
-} from "react-icons/fa";
+import { FaMapMarkerAlt, FaEnvelope } from "react-icons/fa";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -29,23 +26,19 @@ const NavbarPage: React.FC = () => {
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        setShowCompact(!entry.isIntersecting); // show compact navbar when hero is out of view
+        setShowCompact(!entry.isIntersecting);
       },
       { threshold: 0 }
     );
 
     observer.observe(heroRef.current);
-
     return () => observer.disconnect();
   }, []);
 
   return (
     <>
-      
       <section ref={heroRef} className="min-h-[20vh] md:min-h-[0vh] bg-white">
-       
         <nav className="w-full">
-         
           <div className="flex items-center justify-between px-6 py-5 max-w-7xl mx-auto">
             <Link href="/">
               <Image src="/logo.png" alt="Logo" width={180} height={50} />
@@ -76,7 +69,6 @@ const NavbarPage: React.FC = () => {
               </div>
             </div>
 
-           
             <div className="flex md:hidden">
               <button
                 onClick={toggleMenu}
@@ -88,7 +80,6 @@ const NavbarPage: React.FC = () => {
             </div>
           </div>
 
-          
           <div className="hidden md:flex border-t border-gray-200 px-6">
             <div className="flex justify-between items-center max-w-7xl mx-auto w-full py-4">
               <div className="flex space-x-8">
@@ -103,24 +94,26 @@ const NavbarPage: React.FC = () => {
                 ))}
               </div>
               <Link
-                href="/contact"
+                href="/sign-in"
                 className="bg-[#272fcc] hover:bg-blue-800 rounded-md text-white px-6 py-3 font-semibold transition-colors"
               >
-               Sign in
+                Sign in
               </Link>
             </div>
           </div>
         </nav>
       </section>
 
-      
+      {/* Compact Navbar (Fixed when scrolling) */}
       {showCompact && (
         <nav className="fixed top-0 left-0 w-full z-50 bg-white border-b border-gray-300 shadow-sm transition-all duration-300">
           <div className="max-w-7xl mx-auto px-6 py-3 flex justify-between items-center">
             <Link href="/">
               <Image src="/logo.png" alt="Logo" width={140} height={40} />
             </Link>
-            <div className="hidden md:flex items-center space-x-6">
+
+            {/* Centered Navigation Links */}
+            <div className="hidden md:flex flex-1 justify-center space-x-8">
               {navItems.map((item) => (
                 <Link
                   key={item.href}
@@ -131,6 +124,17 @@ const NavbarPage: React.FC = () => {
                 </Link>
               ))}
             </div>
+
+            {/* Visible Sign-in Button */}
+            <div className="hidden md:flex">
+              <Link
+                href="/sign-in"
+                className="bg-[#272fcc] hover:bg-blue-800 rounded-md text-white px-5 py-2 font-semibold transition-colors"
+              >
+                Sign in
+              </Link>
+            </div>
+
             <div className="md:hidden flex items-center">
               <button
                 onClick={toggleMenu}
@@ -143,7 +147,7 @@ const NavbarPage: React.FC = () => {
         </nav>
       )}
 
-      
+      {/* Mobile Sidebar Menu */}
       <div
         className={`fixed top-0 left-0 h-full bg-white z-50 w-80 shadow-lg transform transition-transform duration-300 ease-in-out ${
           isMobileMenuOpen ? "translate-x-0" : "-translate-x-full"

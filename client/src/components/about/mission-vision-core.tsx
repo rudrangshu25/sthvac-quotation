@@ -16,7 +16,7 @@ const MissionVisionCore: React.FC = () => {
       className="relative overflow-hidden  mt-6 py-16 sm:py-24 bg-fixed bg-cover bg-center"
       style={{ backgroundImage: "url(/hvac2.jpg)" }}
     >
-
+      <div className="absolute center inset-0 bg-gradient-to-b from-black/70 to-transparent"></div>
       <div className="relative max-w-7xl mx-auto px-6 lg:px-8 text-white">
         <div className="text-center mb-16">
           <h2 className="text-base font-semibold leading-7 text-blue-300">
@@ -43,7 +43,9 @@ const MissionVisionCore: React.FC = () => {
           >
             <div className="flex flex-col items-center text-center">
               <Target className="h-10 w-10 text-blue-700 mb-3" />
-              <h3 className="text-2xl text-black font-semibold mb-3">Our Mission</h3>
+              <h3 className="text-2xl text-black font-semibold mb-3">
+                Our Mission
+              </h3>
               <p className="text-black leading-relaxed text-sm">
                 Our vision is to be the leader in providing customer centric and
                 professional HVAC and Green Energy products to our customers.
@@ -60,7 +62,9 @@ const MissionVisionCore: React.FC = () => {
           >
             <div className="flex flex-col items-center text-center">
               <Eye className="h-10 w-10 text-blue-700 mb-3" />
-              <h3 className="text-2xl text-black font-semibold mb-3">Our Vision</h3>
+              <h3 className="text-2xl text-black font-semibold mb-3">
+                Our Vision
+              </h3>
               <p className="text-black leading-relaxed text-sm">
                 Our mission is to provide professional engineering services in
                 designing, installing, testing, commissioning & servicing of
@@ -75,14 +79,16 @@ const MissionVisionCore: React.FC = () => {
             transition={{ duration: 0.5, delay: 0.4 }}
             className="bg-white p-8 rounded-xl shadow-lg border border-white border-opacity-20 hover: transition duration-300 transform hover:-translate-y-1 lg:col-span-1 md:col-span-2 md:col-start-1 lg:col-start-auto"
           >
-            
             <div className="flex flex-col items-center text-center">
               <Heart className="h-10 w-10 text-blue-700 mb-3" />
-              <h3 className="text-2xl  text-black font-semibold mb-3"> Our Core Values</h3>
+              <h3 className="text-2xl  text-black font-semibold mb-3">
+                {" "}
+                Our Core Values
+              </h3>
               <p className="text-black leading-relaxed text-sm mb-4">
                 We believe in:
               </p>
-              
+
               <div className="space-y-2 text-black text-sm">
                 {coreValues.map((value, index) => (
                   <p key={index}>{value}</p>

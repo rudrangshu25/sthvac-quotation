@@ -21,7 +21,7 @@ export function SpecialtySection() {
               backgroundAttachment: "fixed", 
             }}
           />
-          <div className="absolute center inset-0 bg-gradient-to-b from-black/100 to-transparent"></div>
+          <div className="absolute center inset-0 bg-gradient-to-b from-black/70 to-transparent"></div>
         </div>
       </div>
 
@@ -36,7 +36,7 @@ export function SpecialtySection() {
           className="text-center mb-16"
         >
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            Our <span className="text-blue-400">Specialty</span> Within
+            Our <span className="text-blue-500">Specialty</span> Within
           </h2>
           <p className="text-gray-200 text-lg max-w-2xl mx-auto">
             Delivering excellence in HVAC solutions with trained professionals
