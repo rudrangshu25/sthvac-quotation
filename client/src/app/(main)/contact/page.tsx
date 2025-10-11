@@ -1,8 +1,9 @@
 "use client";
 import React from "react";
 import { motion } from "framer-motion";
-import { Phone, MapPin, Clock } from "lucide-react";
+import { Phone, MapPin, Mail } from "lucide-react";
 import ContactHero from "@/components/contact/contact-hero";
+import GoogleMap from "@/components/contact/google-map";
 
 
 // Animation variants for Framer Motion
@@ -30,19 +31,19 @@ const itemVariants = {
 const ContactPage = () => {
   const contactDetails = [
     {
-      icon: <Phone size={20} className="text-white" />,
+      icon: <Phone size={24} className="text-white" />,
       title: "Phone",
-      value: "+91-00000-00000",
+      value: "+91-8240792802 / 9903735840 / 0332410-1080",
     },
     {
-      icon: <MapPin size={20} className="text-white" />,
+      icon: <MapPin size={24} className="text-white" />,
       title: "Address",
       value: "A 32 / 2 Rabindrapally Garia, Kolkata - 700096",
     },
     {
-      icon: <Clock size={20} className="text-white" />,
-      title: "Hours",
-      value: "24x7 Support",
+      icon: <Mail size={24} className="text-white" />,
+      title: "Email",
+      value:"customersupport@sthvacservices.com",
     },
   ];
 
@@ -63,7 +64,7 @@ const ContactPage = () => {
         >
           <motion.h1
             variants={itemVariants}
-            className="text-4xl font-bold tracking-tight text-gray-900 sm:text-5xl lg:text-6xl mb-4"
+            className="text-4xl font-semibold tracking-tight text-gray-900 sm:text-5xl lg:text-6xl mb-4"
           >
             Get in Touch
           </motion.h1>
@@ -98,6 +99,7 @@ const ContactPage = () => {
           ))}
         </motion.div>
       </div>
+      <GoogleMap/>
     </section>
   );
 };

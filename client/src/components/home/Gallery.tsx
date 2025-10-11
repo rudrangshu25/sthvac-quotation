@@ -140,7 +140,7 @@ const GalleryItem = ({
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-300" />
       <div className="absolute inset-0 flex flex-col justify-end p-4 text-white">
-        <div className="transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500 ease-in-out">
+        <div className="transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 ease-in-out">
           <p
             className={`font-bold mb-1 text-right ${
               isLarge ? "text-xl" : "text-lg"

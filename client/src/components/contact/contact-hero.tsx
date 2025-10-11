@@ -11,13 +11,14 @@ const ContactHero = () => {
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/about-hero.jpg"
+          src="/gallery5.jpg"
           alt="HVAC Professional Services Background"
           fill
           className="object-cover"
           priority
           sizes="100vw"
         />
+        <div className="absolute center inset-0 bg-gradient-to-br from-black/70 to-transparent"></div>
       </div>
 
       {/* Animated Background Elements */}

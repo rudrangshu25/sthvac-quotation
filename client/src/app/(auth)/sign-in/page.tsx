@@ -54,7 +54,7 @@ const SignIn10 = () => {
 
   useEffect(() => setMounted(true), []);
 
-  // Don't render the interactive form until mounted
+  
   if (!mounted) return null;
 
   return (
