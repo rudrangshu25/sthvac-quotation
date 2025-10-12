@@ -38,14 +38,6 @@ const SignUpForm = () => {
       </div>
       <div className="mb-4">
         <input
-          type="text"
-          className="w-full bg-blue-50 min-h-[48px] px-4 py-2 rounded-lg outline-none border border-transparent focus:border-blue-600"
-          id="phone-number"
-          placeholder="Enter Phone Number"
-        />
-      </div>
-      <div className="mb-4">
-        <input
           type="password"
           className="w-full bg-blue-50 min-h-[48px] px-4 py-2 rounded-lg outline-none border border-transparent focus:border-blue-600"
           id="password"
