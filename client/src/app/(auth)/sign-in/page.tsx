@@ -15,7 +15,7 @@ const SignInForm = () => {
       <div className="mb-4">
         <input
           type="text"
-          className="w-full bg-blue-50 min-h-[48px] leading-10 px-4 p-2 rounded-lg outline-none border border-transparent focus:border-blue-600"
+          className="w-full bg-blue-50 min-h-[48px] px-4 py-2 rounded-lg outline-none border border-transparent focus:border-blue-600"
           id="email"
           placeholder="Enter Email Address"
         />
@@ -23,12 +23,12 @@ const SignInForm = () => {
       <div className="mb-4">
         <input
           type="password"
-          className="w-full bg-blue-50 min-h-[48px] leading-10 px-4 p-2 rounded-lg outline-none border border-transparent focus:border-blue-600"
+          className="w-full bg-blue-50 min-h-[48px] px-4 py-2 rounded-lg outline-none border border-transparent focus:border-blue-600"
           id="password"
           placeholder="Enter Password"
         />
       </div>
-      <div className="mb-4">
+      <div className="mb-4 flex items-center">
         <input
           type="checkbox"
           className="mr-2"
@@ -39,10 +39,16 @@ const SignInForm = () => {
           Remember me
         </label>
       </div>
-      <button className="bg-indigo-900 text-white py-3 px-6 rounded w-full">
+      <button
+        type="submit"
+        className="bg-indigo-900 text-white py-3 px-6 rounded w-full mb-2"
+      >
         Log In
       </button>
-      <button className="hover:text-blue-600 py-2 px-4 rounded-lg w-full justify-end">
+      <button
+        type="button"
+        className="text-left hover:text-blue-600 py-2 px-4 rounded-lg w-full"
+      >
         Forget your password?
       </button>
     </form>
@@ -54,11 +60,11 @@ const SignIn10 = () => {
 
   useEffect(() => setMounted(true), []);
 
-  
   if (!mounted) return null;
 
   return (
-    <section className="relative px-14 py-14 md:py-24 bg-white text-zinc-900">
+    // responsive horizontal padding: small screens use px-4, larger screens increase
+    <section className="relative px-4 sm:px-6 md:px-14 py-14 md:py-24 bg-white text-zinc-900">
       <Link
         href="/"
         className="absolute top-4 right-4 z-10 p-2 rounded-full bg-blue-600 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110"
@@ -68,21 +74,28 @@ const SignIn10 = () => {
       </Link>
 
       <div className="container px-4 mx-auto">
-        <div className="grid grid-cols-6 gap-6 h-full">
-          <div className="col-span-6 md:col-span-2 lg:col-span-3">
+        {/* Use a 1-column layout on small screens for predictable behavior */}
+        <div className="grid grid-cols-1 md:grid-cols-6 gap-6 h-full">
+          {/* Image column (hidden on small screens - untouched) */}
+          <div className="col-span-1 md:col-span-2 lg:col-span-3">
             <div
               className="bg-cover bg-center bg-no-repeat min-h-[150px] rounded-3xl hidden md:block w-full md:w-[200%] lg:w-[150%] h-full"
               style={{ backgroundImage: "url(/gallery4.jpg)" }}
             ></div>
           </div>
-          <div className="col-span-6 md:col-span-3 lg:col-span-3 py-12">
-            <div className="max-w-lg w-full h-full mx-auto">
-              <div className="bg-white shadow-xl rounded-2xl p-6 md:p-8 lg:p-12">
+
+          {/* Form column */}
+          <div className="col-span-1 md:col-span-4 lg:col-span-3 py-6 sm:py-8">
+            {/* allow the card to grow on mobile: max-w-full; constrain on sm+ with sm:max-w-md */}
+            <div className="w-full max-w-full sm:max-w-md md:max-w-lg mx-auto">
+              <div className="bg-white shadow-xl rounded-2xl p-6 sm:p-8 lg:p-12">
                 <h2 className="text-indigo-900 text-2xl font-bold mb-3">
                   Welcome to S T HVAC SALES & SERVICES
                 </h2>
                 <div className="flex items-center mb-6 md:mb-12">
-                  <p className="mb-0 mr-2 opacity-50">Don&apos;t have an account?</p>
+                  <p className="mb-0 mr-2 opacity-50">
+                    Don&apos;t have an account?
+                  </p>
                   <a href="/sign-up">Create Account</a>
                 </div>
 
