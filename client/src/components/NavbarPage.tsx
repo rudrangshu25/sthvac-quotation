@@ -169,7 +169,7 @@ const NavbarPage: React.FC = () => {
               <Link
                 key={item.href}
                 href={item.href}
-                className="block px-2 py-3 text-gray-700 hover:text-orange-500 text-lg font-medium"
+                className="block px-2 py-3 text-gray-700 hover:text-blue-700 text-lg font-medium"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 {item.label}
@@ -178,11 +178,11 @@ const NavbarPage: React.FC = () => {
           </nav>
           <div className="mt-8">
             <Link
-              href="/contact"
+              href="/sign-in"
               className="block w-full text-center bg-[#272fcc] hover:bg-blue-800 text-white py-3 font-semibold transition-colors rounded-md"
               onClick={() => setIsMobileMenuOpen(false)}
             >
-              Contact Us
+              Sign-in
             </Link>
           </div>
         </div>

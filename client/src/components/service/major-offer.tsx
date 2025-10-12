@@ -60,14 +60,14 @@ const MajorOffer = () => {
     {
       id: 7,
       icon: Server,
-      title: "Data Center Solutions",
+      title: "Comfort Cooling Solutions",
       description:
         "We provide reliable server and data center management to maximize uptime and performance.",
     },
     {
       id: 8,
       icon: Code,
-      title: "Software Development",
+      title: "Mechanical Ventilation",
       description:
         "Custom software solutions tailored to your business workflow for better productivity and automation.",
     },
