@@ -17,58 +17,27 @@ const AboutSection = () => {
             viewport={{ once: true }}
             className="lg:col-span-5"
           >
-            <div className="grid grid-cols-2 gap-6 h-[550px]">
-              {/* Left Column - Two images with top offset */}
-              <div className="flex flex-col gap-6 mt-20">
-                {/* Top Left - Square image */}
-                <div className="relative h-[240px] overflow-hidden  shadow-md">
-                  <Image
-                    src="/about1.jpg"
-                    alt="Technician working on HVAC unit"
-                    fill
-                    className="object-cover rounded-xl"
-                    sizes="(max-width: 1024px) 50vw, 30vw"
-                    priority
-                  />
-                </div>
-                
-                {/* Bottom Left - Square image */}
-                <div className="relative h-[240px] overflow-hidden  shadow-md">
-                  <Image
-                    src="/about2.jpg"
-                    alt="HVAC installation in progress"
-                    fill
-                    className="object-cover rounded-xl"
-                    sizes="(max-width: 1024px) 50vw, 30vw"
-                  />
-                </div>
+            {/* Left Content - Image */}
+            <motion.div
+              initial={{ opacity: 0, x: 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8 }}
+              viewport={{ once: true }}
+              className="lg:col-span-5 relative"
+            >
+              {/* Background Border */}
+              <div className="absolute -bottom-10 -right-0 w-[88%] h-[94%] rounded-xl bg-[#19dcca]"></div>
+
+              {/* Image in front */}
+              <div className="relative h-[500px] lg:h-[600px] w-11/12 overflow-hidden shadow-xl z-10">
+                <Image
+                  src="/about2.jpg"
+                  alt="Professional HVAC Worker"
+                  fill
+                  className="object-cover rounded-xl"
+                />
               </div>
-              
-              {/* Right Column - Two tall vertical rectangles */}
-              <div className="flex flex-col gap-6">
-                {/* Top Right - Tall vertical rectangle */}
-                <div className="relative h-[265px] overflow-hidden  shadow-md">
-                  <Image
-                    src="/background3.jpg"
-                    alt="Maintenance tools neatly arranged"
-                    fill
-                    className="object-cover rounded-xl"
-                    sizes="(max-width: 1024px) 50vw, 30vw"
-                  />
-                </div>
-                
-                {/* Bottom Right - Tall vertical rectangle */}
-                <div className="relative h-[265px] overflow-hidden  shadow-md">
-                  <Image
-                    src="/about2.jpg"
-                    alt="Quality inspection and testing"
-                    fill
-                    className="object-cover rounded-xl"
-                    sizes="(max-width: 1024px) 50vw, 30vw"
-                  />
-                </div>
-              </div>
-            </div>
+            </motion.div>
           </motion.div>
 
           {/* Right - Text Content */}

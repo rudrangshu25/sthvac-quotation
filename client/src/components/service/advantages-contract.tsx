@@ -1,124 +1,108 @@
 "use client";
 
-import React from 'react';
-import { motion } from 'framer-motion';
+import React from "react";
+import { motion } from "framer-motion";
+import { Wallet, CalendarDays, Wrench } from "lucide-react"; // ✅ Lucide Icons
 
 const AdvantagesContract = () => {
-  const advantages = [
-    {
-      id: 1,
-      icon: "💰",
-      title: "Cost Savings",
-      description: "AMC services save from unexpected maintenance and repair costs. Systematically & timely executed services with round-the-clock maintenance from qualified technicians.",
-      highlight: "Predictable Budgeting"
-    },
-    {
-      id: 2,
-      icon: "📅",
-      title: "Planned Maintenance Services",
-      description: "Effective planning of maintenance and repair services at regular intervals for air conditioners and heavy machinery to ensure optimal performance.",
-      highlight: "Scheduled Care"
-    },
-    {
-      id: 3,
-      icon: "🔧",
-      title: "Genuine Spare Parts",
-      description: "Access to only genuine spare parts for machinery and air conditioners, ensuring better performance, reliability, and extended equipment life.",
-      highlight: "Quality Assured"
-    },
-    {
-      id: 4,
-      icon: "🛠️",
-      title: "24/7 Technical Support",
-      description: "Round-the-clock maintenance & repair services from qualified technicians and support staff ensures your equipment is always running optimally.",
-      highlight: "Always Available"
-    },
-    {
-      id: 5,
-      icon: "⏱️",
-      title: "Extended Equipment Life",
-      description: "Regular maintenance and use of genuine parts significantly extends the lifespan of your HVAC equipment and machinery, maximizing your investment.",
-      highlight: "Long-term Value"
-    },
-    {
-      id: 6,
-      icon: "📊",
-      title: "Performance Monitoring",
-      description: "Continuous monitoring and performance analysis to identify potential issues before they become costly problems, ensuring peak efficiency.",
-      highlight: "Proactive Care"
-    }
-  ];
-
   return (
-    <section className="relative py-20 bg-gradient-to-br from-gray-50 via-blue-50/30 to-gray-50 overflow-hidden">
-      {/* Background Elements */}
-      <div className="absolute inset-0 opacity-20">
-        <div className="absolute top-32 left-20 w-80 h-80 bg-blue-300 rounded-full mix-blend-multiply filter blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-32 right-20 w-80 h-80 bg-cyan-300 rounded-full mix-blend-multiply filter blur-3xl animate-pulse delay-1000"></div>
-        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-indigo-200 rounded-full mix-blend-multiply filter blur-3xl animate-pulse delay-500"></div>
-      </div>
-
-      <div className="relative container mx-auto px-4 lg:px-8 max-w-7xl">
-        {/* Header */}
+    <section className="relative py-20 bg-white overflow-hidden">
+      <div className="relative container mx-auto px-6 lg:px-10 max-w-6xl">
+        {/* Header Section */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <div className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-100 to-cyan-100 px-4 py-2 text-sm font-semibold tracking-wider text-blue-800 ring-1 ring-inset ring-blue-200 mb-6">
-            🏆 AMC Benefits
-          </div>
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-800 mb-6">
-            Advantages of Annual
-            <span className="bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text text-transparent block mt-2">
-              Maintenance Contract
-            </span>
+          <span className="inline-block bg-blue-100 text-blue-800 text-sm font-semibold tracking-widest rounded-full px-4 py-2 ring-1 ring-blue-200 mb-5">
+             AMC ADVANTAGES
+          </span>
+          <h2 className="text-4xl md:text-5xl font-bold text-gray-800 leading-tight mb-4">
+            Advantages of
           </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-blue-600 to-cyan-600 mx-auto mb-6"></div>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-            Discover the comprehensive benefits of our annual maintenance contracts
-            that ensure optimal performance and longevity of your HVAC systems.
-          </p>
+          <h2 className="text-4xl md:text-5xl font-bold text-blue-700 mb-6">
+            Annual Maintenance Contract
+          </h2>
         </motion.div>
 
-        {/* Advantages Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
-          {advantages.map((advantage, index) => (
-            <motion.div
-              key={advantage.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              viewport={{ once: true }}
-              className="group relative bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-lg border border-white/20 hover:shadow-xl transition-all duration-300 hover:-translate-y-2"
-            >
-              <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <span className="text-xs font-semibold text-blue-600 bg-blue-50 px-2 py-1 rounded-full">
-                  {advantage.highlight}
-                </span>
-              </div>
+        {/* Paragraph Cards */}
+        <div className="space-y-12">
+          {/* Paragraph 1 */}
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="bg-white border border-gray-200 rounded-3xl p-8 shadow-md hover:shadow-xl hover:-translate-y-2 transition-all duration-500"
+          >
+            <h3 className="text-2xl font-semibold text-blue-700 mb-4 flex items-center gap-3">
+              <Wallet className="w-8 h-8 text-blue-600" />
+              Major Advantage of AMC Services
+            </h3>
+            <p className="text-gray-700 text-lg leading-relaxed">
+              One of the major advantages of using annual maintenance services
+              are that AMC services saves from unexpected maintenance and repair
+              cost. Besides this, the clients can avail the systematically &
+              timely executed annual maintenance contract services that also
+              renders rounds the clock maintenance & repair from qualified
+              technicians and support staff.
+            </p>
+          </motion.div>
 
-              <div className="flex items-start gap-6 mb-4">
-                <div className="text-4xl group-hover:scale-110 transition-transform duration-300">
-                  {advantage.icon}
-                </div>
-                <div className="flex-1">
-                  <h3 className="text-xl font-bold text-gray-900 mb-3">
-                    {advantage.title}
-                  </h3>
-                </div>
-              </div>
+          {/* Paragraph 2 */}
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.1 }}
+            viewport={{ once: true }}
+            className="bg-white border border-gray-200 rounded-3xl p-8 shadow-md hover:shadow-xl hover:-translate-y-2 transition-all duration-500"
+          >
+            <h3 className="text-2xl font-semibold text-blue-700 mb-4 flex items-center gap-3">
+              <CalendarDays className="w-8 h-8 text-blue-600" />
+              Planned Maintenance Advantage
+            </h3>
+            <p className="text-gray-700 text-lg leading-relaxed">
+              Annual maintenance contract also provides the clients with
+              effective advantages of planning of the maintenance and repair
+              services at regular intervals of time of the products such as air
+              conditioners or heavy machinery.
+            </p>
+          </motion.div>
 
-              <p className="text-gray-600 leading-relaxed">
-                {advantage.description}
-              </p>
-
-              <div className="absolute inset-0 bg-gradient-to-r from-blue-500/5 to-cyan-500/5 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-            </motion.div>
-          ))}
+          {/* Paragraph 3 */}
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            viewport={{ once: true }}
+            className="bg-white border border-gray-200 rounded-3xl p-8 shadow-md hover:shadow-xl hover:-translate-y-2 transition-all duration-500"
+          >
+            <h3 className="text-2xl font-semibold text-blue-700 mb-4 flex items-center gap-3">
+              <Wrench className="w-8 h-8 text-blue-600" />
+              Genuine Spare Parts
+            </h3>
+            <p className="text-gray-700 text-lg leading-relaxed">
+              The annual maintenance contract enables the clients with only the
+              genuine spare parts of the machinery or air conditioners for
+              better performance and durability.
+            </p>
+          </motion.div>
         </div>
+
+        {/* Bottom Accent */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8, delay: 0.3 }}
+          viewport={{ once: true }}
+          className="mt-20 text-center"
+        >
+          <div className="inline-block px-8 py-4 bg-blue-600 text-white rounded-full font-semibold shadow-md hover:shadow-lg transition-all duration-300">
+            Reliable • Genuine • Timely • Efficient
+          </div>
+        </motion.div>
       </div>
     </section>
   );
