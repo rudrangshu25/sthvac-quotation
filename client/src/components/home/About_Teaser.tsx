@@ -47,11 +47,11 @@ const AboutTeaser = () => {
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
-            className="relative"
+            className="relative order-2 lg:order-1"
           >
             {/* Main Professional Image */}
             <div className="relative">
-              <div className="relative w-5/6 h-[500px] lg:h-[600px] rounded-lg overflow-hidden shadow-lg">
+              <div className="relative w-full sm:w-5/6 h-[300px] sm:h-[400px] lg:h-[500px] xl:h-[600px] rounded-lg overflow-hidden shadow-lg mx-auto lg:mx-0">
                 <Image
                   src="/about1.jpg"
                   alt="Professional HVAC Technician at Work"
@@ -62,13 +62,13 @@ const AboutTeaser = () => {
               </div>
             </div>
 
-            {/* Secondary Professional Image */}
+            {/* Secondary Professional Image - Hidden on mobile, visible on larger screens */}
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.6, delay: 0.3 }}
               viewport={{ once: true }}
-              className="absolute top-3/4 right-6 w-4/6 h-[280px] lg:h-[240px] rounded-lg overflow-hidden shadow-lg"
+              className="absolute top-2/3 sm:top-3/4 right-0 sm:right-6 w-3/5 sm:w-4/6 h-[180px] sm:h-[220px] lg:h-[240px] rounded-lg overflow-hidden shadow-lg hidden sm:block"
             >
               <Image
                 src="/about2.jpg"
@@ -85,7 +85,7 @@ const AboutTeaser = () => {
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="space-y-8"
+            className="space-y-6 lg:space-y-8 order-1 lg:order-2 text-center lg:text-left"
           >
             {/* Professional Section Label */}
             <motion.div
@@ -93,12 +93,13 @@ const AboutTeaser = () => {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
               viewport={{ once: true }}
-              className="flex items-center space-x-2"
+              className="flex items-center space-x-2 justify-center lg:justify-start"
             >
-              <div className="w-12 h-px bg-blue-600"></div>
+              <div className="w-8 lg:w-12 h-px bg-blue-600"></div>
               <span className="text-blue-600 font-medium text-sm uppercase tracking-wider">
                 About Our Company
               </span>
+              <div className="w-8 lg:w-12 h-px bg-blue-600 lg:hidden"></div>
             </motion.div>
 
             {/* Professional Heading */}
@@ -107,7 +108,7 @@ const AboutTeaser = () => {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
               viewport={{ once: true }}
-              className="text-3xl lg:text-4xl xl:text-5xl font-bold text-gray-900 leading-tight"
+              className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-gray-900 leading-tight"
             >
               Professional HVAC Services You Can Trust
             </motion.h2>

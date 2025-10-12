@@ -58,7 +58,7 @@ const SignIn10 = () => {
   if (!mounted) return null;
 
   return (
-    <section className="relative  px-14 py-14 md:py-24 bg-white text-zinc-900">
+    <section className="relative px-14 py-14 md:py-24 bg-white text-zinc-900">
       <Link
         href="/"
         className="absolute top-4 right-4 z-10 p-2 rounded-full bg-blue-600 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-110"
@@ -75,7 +75,7 @@ const SignIn10 = () => {
               style={{ backgroundImage: "url(/gallery4.jpg)" }}
             ></div>
           </div>
-          <div className="col-span-6 md:col-span-4 lg:col-span-3 py-12">
+          <div className="col-span-6 md:col-span-3 lg:col-span-3 py-12">
             <div className="max-w-lg w-full h-full mx-auto">
               <div className="bg-white shadow-xl rounded-2xl p-6 md:p-8 lg:p-12">
                 <h2 className="text-indigo-900 text-2xl font-bold mb-3">

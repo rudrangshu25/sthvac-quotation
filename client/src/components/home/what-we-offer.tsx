@@ -120,7 +120,7 @@ export function WhatWeOfferSection() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 mb-12"
         >
           {services.slice(0, 3).map((service) => (
             <motion.div
@@ -131,7 +131,7 @@ export function WhatWeOfferSection() {
               {/* Horizontal Card Layout */}
               <div className="flex flex-col h-full">
                 {/* Image Section */}
-                <div className="relative h-48 overflow-hidden">
+                <div className="relative h-40 sm:h-48 overflow-hidden">
                   <Image
                     src={service.image}
                     alt={service.title}
@@ -140,23 +140,23 @@ export function WhatWeOfferSection() {
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
-                  <div className="absolute top-4 left-4">
-                    <span className="bg-blue-600 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                  <div className="absolute top-3 left-3 sm:top-4 sm:left-4">
+                    <span className="bg-blue-600 text-white px-2 py-1 sm:px-3 sm:py-1 rounded-full text-xs sm:text-sm font-semibold">
                       {service.category}
                     </span>
                   </div>
                 </div>
 
                 {/* Content Section */}
-                <div className="p-6 flex-1 flex flex-col">
-                  <h3 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-blue-600 transition-colors duration-300">
+                <div className="p-4 sm:p-6 flex-1 flex flex-col">
+                  <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-2 sm:mb-3 group-hover:text-blue-600 transition-colors duration-300">
                     {service.title}
                   </h3>
-                  <p className="text-gray-600 mb-4 leading-relaxed flex-1">
+                  <p className="text-gray-600 mb-3 sm:mb-4 leading-relaxed flex-1 text-sm sm:text-base">
                     {service.description}
                   </p>
                   {/* Action Button */}
-                  <button className="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-lg font-semibold transition-colors duration-300 mt-auto">
+                  <button className="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-lg font-semibold transition-colors duration-300 mt-auto text-sm sm:text-base">
                     Learn More
                   </button>
                 </div>
@@ -171,7 +171,7 @@ export function WhatWeOfferSection() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
-          className="grid grid-cols-1 lg:grid-cols-3 gap-8"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"
         >
           {services.slice(3, 6).map((service) => (
             <motion.div
@@ -182,7 +182,7 @@ export function WhatWeOfferSection() {
               {/* Horizontal Card Layout */}
               <div className="flex flex-col h-full">
                 {/* Image Section */}
-                <div className="relative h-48 overflow-hidden">
+                <div className="relative h-40 sm:h-48 overflow-hidden">
                   <Image
                     src={service.image}
                     alt={service.title}
@@ -191,22 +191,22 @@ export function WhatWeOfferSection() {
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
-                  <div className="absolute top-4 left-4">
-                    <span className="bg-blue-600 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                  <div className="absolute top-3 left-3 sm:top-4 sm:left-4">
+                    <span className="bg-blue-600 text-white px-2 py-1 sm:px-3 sm:py-1 rounded-full text-xs sm:text-sm font-semibold">
                       {service.category}
                     </span>
                   </div>
                 </div>
                 {/* Content Section */}
-                <div className="p-6 flex-1 flex flex-col">
-                  <h3 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-blue-600 transition-colors duration-300">
+                <div className="p-4 sm:p-6 flex-1 flex flex-col">
+                  <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-2 sm:mb-3 group-hover:text-blue-600 transition-colors duration-300">
                     {service.title}
                   </h3>
-                  <p className="text-gray-600 mb-4 leading-relaxed flex-1">
+                  <p className="text-gray-600 mb-3 sm:mb-4 leading-relaxed flex-1 text-sm sm:text-base">
                     {service.description}
                   </p>
                   {/* Action Button */}
-                  <button className="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-lg font-semibold transition-colors duration-300 mt-auto">
+                  <button className="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-lg font-semibold transition-colors duration-300 mt-auto text-sm sm:text-base">
                     Learn More
                   </button>
                 </div>

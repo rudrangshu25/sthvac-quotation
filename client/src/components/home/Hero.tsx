@@ -27,7 +27,7 @@ const Hero: React.FC = () => {
   }, [backgrounds.length]);
 
   return (
-    <section className="relative sm:min-h-[100vh] lg:min-h-screen rounded-3xl mx-2 sm:mx-4 md:mx-8 lg:mx-14 flex items-center justify-center overflow-hidden">
+    <section className="relative min-h-[80vh] sm:min-h-[100vh] lg:min-h-screen rounded-xl sm:rounded-3xl mx-2 sm:mx-4 md:mx-8 lg:mx-14 flex items-center justify-center overflow-hidden">
       {/* Background with Parallax Effect */}
       <div className="absolute inset-0 bg-scroll md:bg-fixed">
         {backgrounds.map((bg, index) => (
@@ -56,28 +56,28 @@ const Hero: React.FC = () => {
           isLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
         }`}
       >
-        <div className="grid lg:grid-cols-2 gap-8 sm:gap-12 items-center py-8 sm:py-16 md:py-20 lg:py-0">
+        <div className="grid lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-12 items-center py-6 sm:py-16 md:py-20 lg:py-0">
           {/* Left Column - Content */}
-          <div className="text-center lg:text-left space-y-5 sm:space-y-8">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight px-2 sm:px-0">
+          <div className="text-center lg:text-left space-y-4 sm:space-y-6 lg:space-y-8">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold leading-tight px-2 sm:px-0">
               <span className="text-blue-500 text-pretty">S T HVAC SALES & SERVICES</span>
             </h1>
 
-            <div className="text-lg sm:text-xl md:text-2xl flex justify-center lg:justify-start px-2 sm:px-0">
+            <div className="text-base sm:text-lg md:text-xl lg:text-2xl flex justify-center lg:justify-start px-2 sm:px-0">
               <TypewriterEffectSmooth
                 words={words}
-                className="text-lg sm:text-xl md:text-2xl lg:text-3xl"
+                className="text-base sm:text-lg md:text-xl lg:text-2xl xl:text-3xl"
                 cursorClassName="bg-cyan-400"
               />
             </div>
 
-            <p className="text-base sm:text-lg text-gray-300 leading-relaxed max-w-lg mx-auto lg:mx-0 px-2 sm:px-0">
+            <p className="text-sm sm:text-base lg:text-lg text-gray-300 leading-relaxed max-w-lg mx-auto lg:mx-0 px-2 sm:px-0">
               Expert heating, cooling, and air quality solutions. From emergency
               repairs to complete system installations, we deliver reliable
               comfort for your home and business.
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start px-2 sm:px-0 pt-2 sm:pt-0">
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start px-2 sm:px-0 pt-2 sm:pt-4">
               <Link
                 href="/about"
                 className="px-6 py-3 sm:px-8 sm:py-4 bg-blue-600 text-white rounded-lg font-semibold transition-all duration-300 flex items-center justify-center gap-3 shadow-lg hover:shadow-xl transform hover:-translate-y-1 text-sm sm:text-base"
