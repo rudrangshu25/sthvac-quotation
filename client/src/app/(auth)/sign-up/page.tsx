@@ -14,10 +14,34 @@ const SignUpForm = () => {
     <form noValidate onSubmit={handleSubmit}>
       <div className="mb-4">
         <input
+          type="text"
+          className="w-full bg-blue-50 min-h-[48px] px-4 py-2 rounded-lg outline-none border border-transparent focus:border-blue-600"
+          id="name"
+          placeholder="Enter Name"
+        />
+      </div>
+      <div className="mb-4">
+        <input
           type="email"
           className="w-full bg-blue-50 min-h-[48px] px-4 py-2 rounded-lg outline-none border border-transparent focus:border-blue-600"
           id="email"
           placeholder="Enter Email Address"
+        />
+      </div>
+      <div className="mb-4">
+        <input
+          type="text"
+          className="w-full bg-blue-50 min-h-[48px] px-4 py-2 rounded-lg outline-none border border-transparent focus:border-blue-600"
+          id="employee-id"
+          placeholder="Enter Employee ID"
+        />
+      </div>
+      <div className="mb-4">
+        <input
+          type="text"
+          className="w-full bg-blue-50 min-h-[48px] px-4 py-2 rounded-lg outline-none border border-transparent focus:border-blue-600"
+          id="phone-number"
+          placeholder="Enter Phone Number"
         />
       </div>
       <div className="mb-4">
