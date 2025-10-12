@@ -9,7 +9,7 @@ import React from 'react'
 
 const Homepage = () => {
   return (
-    <div>
+    <div className="overflow-x-hidden">
       <Hero />
       <AboutTeaser />
       <WhatWeOfferSection />
@@ -17,9 +17,8 @@ const Homepage = () => {
       <SpecialtySection />
       <Gallery />
       <Client />
-
     </div>
-  )
+  );
 }
 
 export default Homepage
