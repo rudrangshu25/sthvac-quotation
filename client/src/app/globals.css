@@ -616,3 +616,44 @@ html {
 .animate-marquee-right {
   animation: marquee-right 60s linear infinite;
 }
+
+
+.custom-shape-divider-bottom-1760367882 {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  transform: rotate(180deg);
+}
+
+.custom-shape-divider-bottom-1760370451 {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  transform: rotate(180deg);
+}
+
+.custom-shape-divider-bottom-1760370451 svg {
+  position: relative;
+  display: block;
+  width: calc(142% + 1.3px);
+  height: 100px;
+  transform: rotateY(180deg);
+}
+
+.custom-shape-divider-bottom-1760370451 .shape-fill {
+  fill: #ffff;
+}
+
+/** For mobile devices **/
+@media (max-width: 767px) {
+  .custom-shape-divider-bottom-1760370451 svg {
+    width: calc(171% + 1.3px);
+    height: 100px;
+  }
+}
