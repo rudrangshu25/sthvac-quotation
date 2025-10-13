@@ -142,7 +142,7 @@ const PrivacyPolicyPage = () => {
             <section className="animate-fadeIn animate-delay-1000">
               <h2 className="text-2xl font-bold text-gray-900 mb-4 flex items-center">
                 <span className="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center text-sm font-bold mr-3">9</span>
-                Children's Privacy
+                Children&apos;s Privacy
               </h2>
               <p className="text-gray-700 leading-relaxed">
                 Our services are not intended for children under 18 years of age. We do not knowingly collect personal information from children under 18. If we become aware that we have collected personal information from a child under 18, we will take steps to delete such information.
@@ -155,7 +155,7 @@ const PrivacyPolicyPage = () => {
                 Changes to This Privacy Policy
               </h2>
               <p className="text-gray-700 leading-relaxed">
-                We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the "Last updated" date.
+                We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the &quot;Last updated&quot; date.
               </p>
             </section>
 
