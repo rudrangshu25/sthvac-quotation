@@ -8,23 +8,19 @@ const Client = () => {
     { length: 29 },
     (_, i) => `client${i + 1}.jpg`
   );
-  // Duplicate for seamless loop
+  
   const duplicatedImages = [...clientImages, ...clientImages];
 
   return (
-    <section className="py-20 bg-gray-50">
+    <section className="py-20 bg-gray-100">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Heading */}
         <div className="text-center mb-12">
           <h2 className="text-4xl font-bold text-gray-900 mb-4">Our Clients</h2>
           <p className="text-lg text-gray-600">
             Trusted by leading companies and organizations
           </p>
         </div>
-
-        {/* Dual Marquee Container */}
         <div className="space-y-8 overflow-hidden">
-          {/* Top Marquee (left to right) */}
           <div className="relative flex overflow-hidden">
             <div className="flex animate-marquee-left">
               {duplicatedImages.map((image, index) => (
@@ -44,7 +40,7 @@ const Client = () => {
             </div>
           </div>
 
-          {/* Bottom Marquee (right to left) */}
+          {/* Bottom Row */}
           <div className="relative flex overflow-hidden">
             <div className="flex animate-marquee-right">
               {duplicatedImages.map((image, index) => (

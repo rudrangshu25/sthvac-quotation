@@ -6,6 +6,16 @@ module.exports = {
   ],
   theme: {
     extend: {
+      keyframes: {
+        "rotate-carousel": {
+          "0%": { transform: "rotateY(0deg)" },
+          "100%": { transform: "rotateY(360deg)" },
+        },
+      },
+      // Add the animation utility
+      animation: {
+        "rotate-carousel": "rotate-carousel 30s linear infinite",
+      },
       animation: {
         scroll: "scroll 40s linear infinite",
         aurora: "aurora 60s linear infinite",

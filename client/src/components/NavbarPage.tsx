@@ -5,6 +5,8 @@ import { AiOutlineMenu, AiOutlineClose } from "react-icons/ai";
 import { FaMapMarkerAlt, FaEnvelope } from "react-icons/fa";
 import Image from "next/image";
 import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
+import { usePathname } from "next/navigation";
 
 type NavItem = { href: string; label: string };
 const navItems: NavItem[] = [
@@ -18,16 +20,15 @@ const NavbarPage: React.FC = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [showCompact, setShowCompact] = useState(false);
   const heroRef = useRef<HTMLElement>(null);
+  const pathname = usePathname();
 
-  const toggleMenu = () => setIsMobileMenuOpen(!isMobileMenuOpen);
+  const toggleMenu = () => setIsMobileMenuOpen((prev) => !prev);
 
   useEffect(() => {
     if (!heroRef.current) return;
 
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        setShowCompact(!entry.isIntersecting);
-      },
+      ([entry]) => setShowCompact(!entry.isIntersecting),
       { threshold: 0 }
     );
 
@@ -37,13 +38,22 @@ const NavbarPage: React.FC = () => {
 
   return (
     <>
+      {/* ====== Hero Section ====== */}
       <section ref={heroRef} className="min-h-[20vh] md:min-h-[0vh] bg-white">
-        <nav className="w-full">
+        <nav className="w-full" role="navigation">
           <div className="flex items-center justify-between px-6 py-5 max-w-7xl mx-auto">
-            <Link href="/">
-              <Image src="/logo.png" alt="Logo" width={180} height={50} />
+            {/* Logo */}
+            <Link href="/" aria-label="Home">
+              <Image
+                src="/logo.png"
+                alt="Logo"
+                width={180}
+                height={50}
+                priority
+              />
             </Link>
 
+            {/* Contact Info (Desktop) */}
             <div className="hidden md:flex items-center space-x-10">
               <div className="flex items-center space-x-3 px-2">
                 <div className="w-12 h-12 bg-[#272fcc] rounded-full flex items-center justify-center">
@@ -69,17 +79,18 @@ const NavbarPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex md:hidden">
-              <button
-                onClick={toggleMenu}
-                aria-label="Open menu"
-                className="p-2 rounded-md text-gray-700 hover:text-blue-500"
-              >
-                <AiOutlineMenu size={24} />
-              </button>
-            </div>
+            {/* Mobile Menu Button */}
+            <button
+              onClick={toggleMenu}
+              aria-label="Open menu"
+              aria-expanded={isMobileMenuOpen}
+              className="md:hidden p-2 rounded-md text-gray-700 hover:text-blue-500"
+            >
+              <AiOutlineMenu size={24} />
+            </button>
           </div>
 
+          {/* Navigation Links (Desktop) */}
           <div className="hidden md:flex border-t border-gray-200 px-6">
             <div className="flex justify-between items-center max-w-7xl mx-auto w-full py-4">
               <div className="flex space-x-8">
@@ -87,110 +98,133 @@ const NavbarPage: React.FC = () => {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className="px-3 py-2 text-md text-gray-800 hover:text-blue-700 font-medium transition-colors"
+                    className={`px-3 py-2 text-md font-medium transition-all duration-200 ${
+                      pathname === item.href
+                        ? "text-blue-700 border-b-2 border-blue-700"
+                        : "text-gray-800 hover:text-blue-700 hover:border-b-2 hover:border-blue-700"
+                    }`}
                   >
                     {item.label}
                   </Link>
                 ))}
               </div>
-              <Link
-                href="/sign-in"
-                className="bg-[#272fcc] hover:bg-blue-800 rounded-md text-white px-6 py-3 font-semibold transition-colors"
-              >
-                Sign in
-              </Link>
             </div>
           </div>
         </nav>
       </section>
 
-      {/* Compact Navbar (Fixed when scrolling) */}
-      {showCompact && (
-        <nav className="fixed top-0 left-0 w-full z-50 bg-white border-b border-gray-300 shadow-sm transition-all duration-300">
-          <div className="max-w-7xl mx-auto px-6 py-3 flex justify-between items-center">
-            <Link href="/">
-              <Image src="/logo.png" alt="Logo" width={140} height={40} />
-            </Link>
-
-            {/* Centered Navigation Links */}
-            <div className="hidden md:flex flex-1 justify-center space-x-8">
-              {navItems.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="text-gray-700 hover:text-blue-500 text-md font-medium transition-colors"
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </div>
-
-            {/* Visible Sign-in Button */}
-            <div className="hidden md:flex">
-              <Link
-                href="/sign-in"
-                className="bg-[#272fcc] hover:bg-blue-800 rounded-md text-white px-5 py-2 font-semibold transition-colors"
-              >
-                Sign in
+      {/* ====== Compact Fixed Navbar ====== */}
+      <AnimatePresence>
+        {showCompact && (
+          <motion.nav
+            initial={{ y: -80, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: -80, opacity: 0 }}
+            transition={{ duration: 0.4 }}
+            className="fixed top-0 left-0 w-full z-50 bg-white border-b border-gray-300 shadow-sm"
+          >
+            <div className="max-w-7xl mx-auto px-6 py-3 flex justify-between items-center">
+              <Link href="/" aria-label="Home">
+                <Image src="/logo.png" alt="Logo" width={140} height={40} />
               </Link>
-            </div>
 
-            <div className="md:hidden flex items-center">
+              {/* Centered Navigation Links */}
+              <div className="hidden md:flex flex-1 justify-center space-x-8">
+                {navItems.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={`text-md font-medium transition-all ${
+                      pathname === item.href
+                        ? "text-blue-600 border-b-2 border-blue-600"
+                        : "text-gray-700 hover:text-blue-500 hover:border-b-2 hover:border-blue-500"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+
+              {/* Mobile Menu Button */}
               <button
                 onClick={toggleMenu}
-                className="p-2 rounded-md text-gray-700 hover:text-blue-500"
+                aria-label="Open menu"
+                className="md:hidden p-2 rounded-md text-gray-700 hover:text-blue-500"
               >
                 <AiOutlineMenu size={24} />
               </button>
             </div>
-          </div>
-        </nav>
-      )}
+          </motion.nav>
+        )}
+      </AnimatePresence>
 
-      {/* Mobile Sidebar Menu */}
-      <div
-        className={`fixed top-0 left-0 h-full bg-white z-50 w-80 shadow-lg transform transition-transform duration-300 ease-in-out ${
-          isMobileMenuOpen ? "translate-x-0" : "-translate-x-full"
-        }`}
-      >
-        <div className="p-6">
-          <div className="flex items-center justify-between py-2 mb-8">
-            <Image src="/logo.png" alt="Logo" width={120} height={32} />
-            <button
+      {/* ====== Mobile Sidebar ====== */}
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <>
+            {/* Sidebar Panel */}
+            <motion.aside
+              initial={{ x: -300, opacity: 0 }}
+              animate={{ x: 0, opacity: 1 }}
+              exit={{ x: -300, opacity: 0 }}
+              transition={{ duration: 0.3, ease: "easeInOut" }} // 👈 No bounce, just smooth slide
+              className="fixed top-0 left-0 h-full bg-white z-50 w-80 shadow-xl focus:outline-none"
+              role="dialog"
+              aria-modal="true"
+            >
+              <div className="p-6">
+                <div className="flex items-center justify-between mb-8">
+                  <Image src="/logo.png" alt="Logo" width={120} height={32} />
+                  <button
+                    onClick={toggleMenu}
+                    aria-label="Close menu"
+                    className="p-2 text-gray-600 hover:text-gray-900"
+                  >
+                    <AiOutlineClose size={24} />
+                  </button>
+                </div>
+
+                <nav className="space-y-2">
+                  {navItems.map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className={`block px-2 py-3 text-lg font-medium ${
+                        pathname === item.href
+                          ? "text-blue-700"
+                          : "text-gray-700 hover:text-blue-700"
+                      }`}
+                      onClick={() => setIsMobileMenuOpen(false)}
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </nav>
+
+                <div className="mt-8">
+                  <Link
+                    href="/"
+                    className="block w-full text-center bg-[#272fcc] hover:bg-blue-800 text-white py-3 font-semibold transition-colors rounded-md"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    Get A Quote
+                  </Link>
+                </div>
+              </div>
+            </motion.aside>
+
+            {/* Overlay */}
+            <motion.div
+              className="fixed inset-0 bg-black/50 z-40"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3 }}
               onClick={toggleMenu}
-              aria-label="Close menu"
-              className="p-2 text-gray-600 hover:text-gray-900"
-            >
-              <AiOutlineClose size={24} />
-            </button>
-          </div>
-          <nav className="space-y-2">
-            {navItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="block px-2 py-3 text-gray-700 hover:text-blue-700 text-lg font-medium"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-          <div className="mt-8">
-            <Link
-              href="/sign-in"
-              className="block w-full text-center bg-[#272fcc] hover:bg-blue-800 text-white py-3 font-semibold transition-colors rounded-md"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              Sign-in
-            </Link>
-          </div>
-        </div>
-      </div>
-
-      {isMobileMenuOpen && (
-        <div className="fixed inset-0 bg-black/60 z-40" onClick={toggleMenu} />
-      )}
+            />
+          </>
+        )}
+      </AnimatePresence>
     </>
   );
 };

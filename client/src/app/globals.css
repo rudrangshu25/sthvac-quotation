@@ -587,6 +587,8 @@ html {
   animation-delay: -0.1s;
 }
 
+
+/* Marquee Animations Client Section */
 @keyframes marquee-left {
   0% {
     transform: translateX(0);
@@ -608,9 +610,9 @@ html {
 }
 
 .animate-marquee-left {
-  animation: marquee-left 50s linear infinite;
+  animation: marquee-left 60s linear infinite;
 }
 
 .animate-marquee-right {
-  animation: marquee-right 50s linear infinite;
+  animation: marquee-right 60s linear infinite;
 }
