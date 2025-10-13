@@ -49,7 +49,7 @@ const ContactPage = () => {
 
   return (
     
-    <section className="relative min-h-screen w-full overflow-hidden bg-gray-50">
+    <section className="relative min-h-screen w-full overflow-hidden bg-white">
       <ContactHero />
       {/* Background Gradient */}
       <div className="absolute inset-0 -z-10 bg-gradient-to-br from-blue-50 via-white to-cyan-50" />

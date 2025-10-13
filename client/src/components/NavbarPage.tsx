@@ -39,7 +39,7 @@ const NavbarPage: React.FC = () => {
   return (
     <>
       {/* ====== Hero Section ====== */}
-      <section ref={heroRef} className="min-h-[20vh] md:min-h-[0vh] bg-white">
+      <section ref={heroRef} className="min-h-[2vh] md:min-h-[0vh] bg-white">
         <nav className="w-full" role="navigation">
           <div className="flex items-center justify-between px-6 py-5 max-w-7xl mx-auto">
             {/* Logo */}
