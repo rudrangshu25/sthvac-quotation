@@ -25,7 +25,7 @@ const TermsOfServicePage = () => {
                 Agreement to Terms
               </h2>
               <p className="text-gray-700 leading-relaxed">
-                By accessing our website, scheduling a service, or engaging with ST HVAC Sales & Services ("Company", "we", "us", "our"), you agree to be bound by these Terms of Service. If you disagree with any part of the terms, you may not access our services.
+                By accessing our website, scheduling a service, or engaging with ST HVAC Sales & Services (&quot;Company&quot;, &quot;we&quot;, &quot;us&quot;, &quot;our&quot;), you agree to be bound by these Terms of Service. If you disagree with any part of the terms, you may not access our services.
               </p>
             </section>
 
@@ -58,7 +58,7 @@ const TermsOfServicePage = () => {
                 Scheduling and Cancellations
               </h2>
               <p className="text-gray-700 leading-relaxed">
-                Appointments can be scheduled through our website or by phone. We require at least 24 hours' notice for any cancellation or rescheduling. Cancellations made with less than 24 hours' notice may be subject to a cancellation fee of ₹500.
+                Appointments can be scheduled through our website or by phone. We require at least 24 hours&apos; notice for any cancellation or rescheduling. Cancellations made with less than 24 hours&apos; notice may be subject to a cancellation fee of ₹500.
               </p>
             </section>
 
@@ -71,7 +71,7 @@ const TermsOfServicePage = () => {
                 We provide a workmanship warranty of 90 days on all repairs and installations. This covers the labor performed by our technicians.
               </p>
               <p className="text-gray-700 leading-relaxed">
-                Parts and equipment are covered by the manufacturer's warranty, and we will facilitate claims on your behalf where possible. This warranty does not cover issues arising from misuse, neglect, or pre-existing conditions of your HVAC system.
+                Parts and equipment are covered by the manufacturer&apos;s warranty, and we will facilitate claims on your behalf where possible. This warranty does not cover issues arising from misuse, neglect, or pre-existing conditions of your HVAC system.
               </p>
             </section>
 
