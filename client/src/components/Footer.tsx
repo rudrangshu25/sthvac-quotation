@@ -6,11 +6,11 @@ import Link from "next/link";
 import {
   FaFacebookF,
   FaInstagram,
-  FaTwitter,
   FaMapMarkerAlt,
   FaPhoneAlt,
   FaEnvelope,
 } from "react-icons/fa";
+import { FaXTwitter } from "react-icons/fa6";
 
 const Footer = () => {
   return (
@@ -54,7 +54,7 @@ const Footer = () => {
                   className="w-10 h-10 bg-gray-800 hover:bg-gray-700 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110 hover:-translate-y-1 shadow-md"
                   aria-label="Twitter"
                 >
-                  <FaTwitter className="w-5 h-5 text-white" />
+                  <FaXTwitter className="w-5 h-5 text-white" />
                 </a>
               </div>
             </div>

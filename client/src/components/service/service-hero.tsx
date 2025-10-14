@@ -11,7 +11,7 @@ const ServiceHero = () => {
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/gallery4.jpg"
+          src="/pic3.jpg"
           alt="HVAC Professional Services Background"
           fill
           className="object-cover"

@@ -51,9 +51,9 @@ const AboutTeaser = () => {
           >
             {/* Main Professional Image */}
             <div className="relative">
-              <div className="relative w-full sm:w-5/6 h-[300px] sm:h-[400px] lg:h-[500px] xl:h-[600px] rounded-lg overflow-hidden shadow-lg mx-auto lg:mx-0">
+              <div className="relative w-full sm:w-5/6 h-[300px] sm:h-[400px] lg:h-[500px] xl:h-[600px] rounded-2xl overflow-hidden shadow-lg mx-auto lg:mx-0">
                 <Image
-                  src="/about1.jpg"
+                  src="/pic1.jpg"
                   alt="Professional HVAC Technician at Work"
                   fill
                   className="object-cover"
@@ -160,7 +160,7 @@ const AboutTeaser = () => {
                 href="/about"
                 className="inline-flex items-center gap-2 px-8 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors duration-300"
               >
-                Learn More About Us
+                Learn More About Our Company
                 <svg
                   className="w-4 h-4"
                   fill="none"

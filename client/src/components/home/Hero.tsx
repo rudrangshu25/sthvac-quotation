@@ -16,7 +16,7 @@ const Hero: React.FC = () => {
     { text: "Easy...", className: "text-cyan-400 font-bold" },
   ];
 
-  const backgrounds = ["/hvac1.jpg", "/hvac2.jpg", "/gallery3.jpg"];
+  const backgrounds = ["/hvac1.jpg", "/hvac2.jpg", "/gallery3.jpg","/pic3.jpg"];
 
   useEffect(() => {
     setIsLoaded(true);

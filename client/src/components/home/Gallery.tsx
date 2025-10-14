@@ -15,7 +15,7 @@ const photoGallery = [
   },
   {
     id: 2,
-    src: "/gallery1.jpg",
+    src: "/pic3.jpg",
     title: "VRV System Setup",
     description:
       "Modern VRV air conditioning installation offering energy-efficient temperature control for large office spaces.",
@@ -23,7 +23,7 @@ const photoGallery = [
   },
   {
     id: 3,
-    src: "/gallery2.jpg",
+    src: "/pic1.jpg",
     title: "Ducting and Airflow Design",
     description:
       "Precision ducting layout ensuring balanced airflow and enhanced indoor air quality across multiple zones.",

@@ -11,7 +11,7 @@ export function SpecialtySection() {
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0">
           <Image
-            src="/gallery5.jpg"
+            src="/pic3.jpg"
             alt="HVAC Background"
             fill
             priority
