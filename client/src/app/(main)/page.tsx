@@ -17,6 +17,7 @@ const Homepage = () => {
       <SpecialtySection />
       <Gallery />
       <Client />
+      
     </div>
   );
 }

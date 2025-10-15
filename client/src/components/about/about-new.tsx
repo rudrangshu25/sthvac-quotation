@@ -26,7 +26,7 @@ const AboutSection = () => {
               className="lg:col-span-5 relative"
             >
               {/* Background Border */}
-              <div className="absolute -bottom-10 -right-0 w-[88%] h-[94%] rounded-xl bg-[#19dcca]"></div>
+              <div className="absolute -bottom-10 -right-0 w-[88%] h-[94%] rounded-xl bg-blue-500"></div>
 
               {/* Image in front */}
               <div className="relative h-[500px] lg:h-[600px] w-11/12 overflow-hidden shadow-xl z-10">
@@ -48,10 +48,10 @@ const AboutSection = () => {
             viewport={{ once: true }}
             className="lg:col-span-7"
           >
-            {/* Eyebrow to mirror the reference style */}
-            <p className="text-muted-foreground uppercase tracking-wide text-sm mb-3">
+            
+            <span className="text-blue-600 font-medium text-sm uppercase tracking-wider">
               About Us
-            </p>
+            </span>
             {/* Title styled similarly to the reference’s bold heading */}
             <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">
               Read About Our Company

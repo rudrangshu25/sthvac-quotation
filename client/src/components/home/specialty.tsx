@@ -52,8 +52,8 @@ export function SpecialtySection() {
           viewport={{ once: true }}
           className="max-w-3xl mx-auto"
         >
-          <div className="bg-white rounded-2xl p-8 shadow-2xl border border-blue-300/40">
-            <p className="text-black text-lg leading-relaxed mb-6">
+          <div className="bg-blue-600 rounded-2xl p-8 shadow-2xl border border-blue-300/40">
+            <p className="text-white font-semibold text-lg leading-relaxed mb-6">
               Our all locations are staffed by trained and well-equipped
               personnel. Rapid response and speedy results can be counted on.
               Easy access is further enhanced through Service Solutions

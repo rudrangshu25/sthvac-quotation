@@ -3,6 +3,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
+import Link from 'next/link';
 
 export function WhatWeOfferSection() {
   const services = [
@@ -156,9 +157,11 @@ export function WhatWeOfferSection() {
                     {service.description}
                   </p>
                   {/* Action Button */}
+                  <Link href={`/services/${service.category.toLowerCase()}`}>
                   <button className="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-lg font-semibold transition-colors duration-300 mt-auto text-sm sm:text-base">
                     Learn More
                   </button>
+                  </Link>
                 </div>
               </div>
             </motion.div>
@@ -206,9 +209,11 @@ export function WhatWeOfferSection() {
                     {service.description}
                   </p>
                   {/* Action Button */}
+                  <Link href={`/services/${service.category.toLowerCase()}`}>
                   <button className="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-lg font-semibold transition-colors duration-300 mt-auto text-sm sm:text-base">
                     Learn More
                   </button>
+                  </Link>
                 </div>
               </div>
             </motion.div>

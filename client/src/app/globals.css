@@ -657,3 +657,37 @@ html {
     height: 100px;
   }
 }
+
+
+
+/* Base styles for Embla Carousel */
+.embla {
+  overflow: hidden;
+}
+
+.embla__container {
+  display: flex;
+}
+
+.embla__slide {
+  flex: 0 0 100%;
+  /* Default to full width for mobile */
+  min-width: 0;
+  padding-left: 1rem;
+  /* Gutter between slides */
+}
+
+/* Adjust slide width for different breakpoints */
+@media (min-width: 768px) {
+  .embla__slide {
+    flex: 0 0 50%;
+    /* Two slides on medium screens */
+  }
+}
+
+@media (min-width: 1024px) {
+  .embla__slide {
+    flex: 0 0 33.3333%;
+    /* Three slides on large screens */
+  }
+}

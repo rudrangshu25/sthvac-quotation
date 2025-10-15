@@ -50,7 +50,7 @@ export function WhyChooseUsSection() {
             {/* Header */}
             <div className="space-y-6">
               <h2 className="text-4xl md:text-5xl font-bold text-gray-900 leading-tight">
-                Why You Will Choose Us?
+                Why You Will <span className="text-blue-600">Choose</span> Us?
               </h2>
               <p className="text-gray-600 text-lg leading-relaxed">
                 We are committed to providing our customers with the best
@@ -69,7 +69,7 @@ export function WhyChooseUsSection() {
                   viewport={{ once: true }}
                   className="flex items-start gap-3"
                 >
-                  <div className="flex-shrink-0 mt-0.5 text-blue-700">
+                  <div className="flex-shrink-0 mt-0.5 text-blue-600">
                     <CheckCircle className="w-6 h-6" />
                   </div>
                   <p className="text-gray-600 leading-relaxed">{reason}</p>
@@ -87,7 +87,7 @@ export function WhyChooseUsSection() {
             >
               <Link
                 href="/about"
-                className="inline-block px-8 py-3 border-2 border-blue-700 text-blue-800 font-semibold rounded-lg hover:bg-blue-700 hover:text-white transition-all duration-300 transform hover:scale-105"
+                className="inline-block px-8 py-3 border-2 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 hover:text-white transition-all duration-300 transform hover:scale-105"
               >
                 About Us
               </Link>

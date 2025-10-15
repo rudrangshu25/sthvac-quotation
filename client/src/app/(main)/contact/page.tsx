@@ -54,7 +54,7 @@ const ContactPage = () => {
       {/* Background Gradient */}
       <div className="absolute inset-0 -z-10 bg-gradient-to-br from-blue-50 via-white to-cyan-50" />
 
-      <div className="mx-auto max-w-6xl px-4 pt-32 lg:pt-36 pb-24 sm:px-6 lg:px-8 text-center">
+      <div className="mx-auto max-w-6xl px-4 pt-20 lg:pt-24 pb-24 sm:px-6 lg:px-8 text-center">
         <motion.div
           initial="hidden"
           whileInView="visible"

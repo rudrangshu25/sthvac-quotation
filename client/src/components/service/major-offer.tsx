@@ -98,7 +98,7 @@ const MajorOffer = () => {
           className="text-center mb-16"
         >
           <h2 className="text-3xl md:text-5xl font-bold text-gray-900 mb-4">
-            Our <span className="text-blue-600">Other Major Offerings</span>
+            Our <span className="text-blue-600">Services</span>
           </h2>
           <p className="text-gray-600 max-w-3xl mx-auto text-lg">
             Explore our range of technology services designed to enhance
@@ -145,10 +145,6 @@ const MajorOffer = () => {
                   </p>
                 </div>
 
-                {/* Read More Button */}
-                <button className="bg-blue-600 text-white px-5 py-2 rounded-md font-medium hover:bg-white hover:text-blue-600 transition-all">
-                  Read More
-                </button>
 
                 {/* Hover Background */}
                 <div className="absolute inset-0 bg-blue-600 opacity-0 group-hover:opacity-100 rounded-xl transition-opacity duration-300 -z-10"></div>
