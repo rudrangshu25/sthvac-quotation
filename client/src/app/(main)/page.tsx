@@ -5,6 +5,7 @@ import AboutTeaser from '@/components/home/About_Teaser'
 import {WhyChooseUsSection} from '@/components/home/why-choose-us'
 import {SpecialtySection} from '@/components/home/specialty'
 import {WhatWeOfferSection} from '@/components/home/what-we-offer'
+import GoogleReviews from '@/components/home/reviews'
 import React from 'react'
 
 const Homepage = () => {
@@ -17,6 +18,7 @@ const Homepage = () => {
       <SpecialtySection />
       <Gallery />
       <Client />
+      <GoogleReviews />
       
     </div>
   );

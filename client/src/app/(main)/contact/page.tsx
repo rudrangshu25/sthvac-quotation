@@ -43,7 +43,7 @@ const ContactPage = () => {
     {
       icon: <Mail size={24} className="text-white" />,
       title: "Email",
-      value:"customersupport@sthvacservices.com",
+      value:"customersupport@sthvacservices.com / sthvacsalesservices@gmail.com",
     },
   ];
 
