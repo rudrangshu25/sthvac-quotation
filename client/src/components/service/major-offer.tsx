@@ -20,56 +20,56 @@ const MajorOffer = () => {
       icon: Cpu,
       title: "HVAC PROJECTS",
       description:
-        "We offer fully serviced IT support which gives our clients the foundations they need to be most productive.",
+        "We deliver end-to-end HVAC projects tailored to your specific needs and requirements.",
     },
     {
       id: 2,
       icon: Settings,
       title: "Chiller System Overhauling",
       description:
-        "We pair the right technology solutions to your business needs.",
+        "Our team specializes in comprehensive chiller system overhauls to enhance performance and efficiency.",
     },
     {
       id: 3,
       icon: Shield,
       title: "Spare Parts",
       description:
-        "Our top priority is implementing technology solutions that address cybersecurity risks.",
+        "We provide high-quality spare parts to ensure the longevity and reliability of your HVAC systems.",
     },
     {
       id: 4,
       icon: Cloud,
       title: "Retrofit jobs",
       description:
-        "Cloud adoption is growing globally. We ensure your solution is reliable, scalable, and cost-efficient.",
+        "Upgrade and modernize your existing HVAC systems with our expert retrofit services.",
     },
     {
       id: 5,
       icon: Network,
       title: "Chiller Automation Systems",
       description:
-        "We design and manage secure, high-performance networks to ensure  connectivity.",
+        "Optimize your chiller operations with our advanced automation solutions.",
     },
     {
       id: 6,
       icon: Wrench,
       title: "Air conditioning materials",
       description:
-        "Keep systems running smoothly with maintenance and  monitoring services.",
+        "We supply a wide range of air conditioning materials to meet all your installation and maintenance needs.",
     },
     {
       id: 7,
       icon: Server,
       title: "Comfort Cooling Solutions",
       description:
-        "We provide reliable server and data center management to maximize uptime and performance.",
+        "Tailored cooling solutions designed to provide optimal comfort in any environment.",
     },
     {
       id: 8,
       icon: Code,
       title: "Mechanical Ventilation",
       description:
-        "Custom software solutions tailored to your business workflow for better productivity and automation.",
+        "Efficient mechanical ventilation systems to ensure fresh air circulation and improved indoor air quality.",
     },
   ];
 
