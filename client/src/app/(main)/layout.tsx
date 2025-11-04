@@ -2,6 +2,7 @@ import NavbarPage from "../../components/NavbarPage";
 import Footer from "../../components/Footer";
 import ScrollToTop from "../../components/ui/scroll-top-arrow";
 
+
 export default function MainLayout({
   children,
 }: {

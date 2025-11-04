@@ -27,7 +27,7 @@ const Hero: React.FC = () => {
   }, [backgrounds.length]);
 
   return (
-    <section className="relative min-h-[80vh] sm:min-h-[100vh] lg:min-h-screen rounded-xl sm:rounded-3xl mx-2 sm:mx-4 md:mx-8 lg:mx-14 flex items-center justify-center overflow-hidden">
+    <section className="relative min-h-[60vh] sm:min-h-[90vh] lg:min-h-screen rounded-xl sm:rounded-3xl mx-2 sm:mx-4 md:mx-8 lg:mx-14 flex items-center justify-center overflow-hidden">
       {/* Background with Parallax Effect */}
       <div className="absolute inset-0 bg-scroll md:bg-fixed">
         {backgrounds.map((bg, index) => (
@@ -54,14 +54,14 @@ const Hero: React.FC = () => {
       <div
         className={`relative z-10 w-full max-w-6xl mx-auto px-3 sm:px-6 transition-all duration-1000 ${
           isLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-        }`}
+        }`} 
       >
-        <div className="grid lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-12 items-center py-6 sm:py-16 md:py-20 lg:py-0">
+        <div className="grid lg:grid-cols-2 gap-4 sm:gap-8 lg:gap-10 items-center py-6 sm:py-16 md:py-20 lg:py-0">
           {/* Left Column - Content */}
           <div className="text-center lg:text-left space-y-4 sm:space-y-6 lg:space-y-8">
-            <h1 className="text-4xl sm:text-5xl md:text-5xl lg:text-6xl font-bold leading-tight px-2 sm:px-0">
-              <span className="text-blue-500 text-pretty">
-                S T HVAC SALES & SERVICES
+            <h1 className="text-4xl mb-10 sm:text-5xl md:text-5xl lg:text-6xl font-bold leading-tight px-2 sm:px-0">
+              <span className="text-teal-400 text-pretty font-serif">
+                S T HVAC SALES AND SERVICES
               </span>
             </h1>
 
@@ -69,7 +69,7 @@ const Hero: React.FC = () => {
             <div className="text-2xl md:text-3xl lg:text-4xl flex justify-center lg:justify-start px-2 sm:px-0">
               <TypewriterEffectSmooth
                 words={words}
-                className="text-2xl md:text-3xl lg:text-4xl"
+                className="text-2xl md:text-3xl lg:text-5xl"
                 cursorClassName="bg-blue-500"
               />
             </div>
