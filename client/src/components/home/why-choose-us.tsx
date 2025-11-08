@@ -26,17 +26,18 @@ export function WhyChooseUsSection() {
             viewport={{ once: true }}
             className="relative flex justify-center lg:justify-start"
           >
-
             {/* Image in front */}
-            <div className="w-full h-40 sm:w-96 sm:h-96 lg:w-[28rem] lg:h-[25rem]">
-              <Image
-                src="/tech3.webp"
-                alt="Why Choose Us"
-                fill
-                className="object-cover"
-                priority
-              />
-            </div>
+            
+              <div className="relative w-full h-[400px] lg:h-[600px] rounded-2xl">
+                <Image
+                  src="/tech11.png"
+                  alt="Professional HVAC Services"
+                  fill
+                  className="object-contain"
+                  priority
+                />
+              </div>
+            
           </motion.div>
 
           {/* Right Column - Content */}

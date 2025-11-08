@@ -6,7 +6,7 @@ import React from 'react'
 import { motion } from 'framer-motion'
 
 const AboutTeaser = () => {
- const keyFeatures = [
+  const keyFeatures = [
     {
       title: "Licensed Professionals",
       description: "Our team consists of fully licensed HVAC technicians with extensive industry experience and ongoing training.",
@@ -38,10 +38,10 @@ const AboutTeaser = () => {
 
 
   return (
-    <section className="py-16 lg:py-24 bg-white">
+    <section className="py-16 lg:py-20 bg-gray-50">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          {/* Left Content - Professional Images */}
+          {/* Left Content - Illustration */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -49,34 +49,17 @@ const AboutTeaser = () => {
             viewport={{ once: true }}
             className="relative order-2 lg:order-1"
           >
-            {/* Main Professional Image */}
             <div className="relative">
-              <div className="relative w-full sm:w-5/6 h-[300px] sm:h-[400px] lg:h-[500px] xl:h-[600px] rounded-2xl overflow-hidden shadow-lg mx-auto lg:mx-0">
+              <div className="relative w-full h-[400px] lg:h-[600px] rounded-2xl">
                 <Image
-                  src="/pic1.jpg"
-                  alt="Professional HVAC Technician at Work"
+                  src="/tech10.png"
+                  alt="Professional HVAC Services"
                   fill
-                  className="object-cover"
+                  className="object-contain"
                   priority
                 />
               </div>
             </div>
-
-            {/* Secondary Professional Image - Hidden on mobile, visible on larger screens */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              viewport={{ once: true }}
-              className="absolute top-2/3 sm:top-3/4 right-0 sm:right-6 w-3/5 sm:w-4/6 h-[180px] sm:h-[220px] lg:h-[240px] rounded-lg overflow-hidden shadow-lg hidden sm:block"
-            >
-              <Image
-                src="/about2.jpg"
-                alt="HVAC System Installation"
-                fill
-                className="object-cover"
-              />
-            </motion.div>
           </motion.div>
 
           {/* Right Content */}
@@ -85,17 +68,16 @@ const AboutTeaser = () => {
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
-            className="space-y-6 lg:space-y-8 order-1 lg:order-2 text-center lg:text-left"
+            className="space-y-6 lg:space-y-8 order-1 lg:order-2"
           >
-            {/* Professional Section Label */}
+            {/* Section Label */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
               viewport={{ once: true }}
-              className="flex items-center space-x-2 justify-center lg:justify-start"
+              className="flex items-center space-x-2"
             >
-              <div className="w-8 lg:w-12 h-px bg-blue-600"></div>
               <span className="text-blue-600 font-medium text-sm uppercase tracking-wider">
                 About Our Company
               </span>
