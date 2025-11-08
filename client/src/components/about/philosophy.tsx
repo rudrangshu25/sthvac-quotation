@@ -58,16 +58,14 @@ const Philosophy = () => {
             viewport={{ once: true }}
             className="lg:col-span-5 relative"
           >
-            {/* Background Border */}
-            <div className="absolute -bottom-10 -left-10 w-[88%] h-[94%] rounded-xl bg-[#19dcca]"></div>
-
             {/* Image in front */}
-            <div className="relative h-[500px] lg:h-[600px] w-11/12 overflow-hidden shadow-xl z-10">
+            <div className="relative w-full h-72 pb-[75%] lg:pb-[100%]">
               <Image
-                src="/about1.jpg"
-                alt="Professional HVAC Worker"
+                src="/tech6.png"
+                alt="Our Philosophy"
                 fill
-                className="object-cover rounded-xl"
+                className="object-cover object-center"
+                priority
               />
             </div>
           </motion.div>

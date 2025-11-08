@@ -54,36 +54,33 @@ const Hero: React.FC = () => {
       <div
         className={`relative z-10 w-full max-w-6xl mx-auto px-3 sm:px-6 transition-all duration-1000 ${
           isLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-        }`} 
+        }`}
       >
         <div className="grid lg:grid-cols-2 gap-4 sm:gap-8 lg:gap-10 items-center py-6 sm:py-16 md:py-20 lg:py-0">
           {/* Left Column - Content */}
-          <div className="text-center lg:text-left space-y-4 sm:space-y-6 lg:space-y-8">
-            <h1 className="text-4xl mb-10 sm:text-5xl md:text-5xl lg:text-6xl font-bold leading-tight px-2 sm:px-0">
-              <span className="text-teal-400 text-pretty font-serif">
-                S T HVAC SALES AND SERVICES
-              </span>
+          <div className="text-center lg:text-left space-y-6">
+            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-teal-400 leading-tight">
+              Ultimate Comfort, Effortless Living
             </h1>
 
-            {/* UPDATED FONT SIZE BELOW */}
-            <div className="text-2xl md:text-3xl lg:text-4xl flex justify-center lg:justify-start px-2 sm:px-0">
+            <div className="flex justify-center lg:justify-start">
               <TypewriterEffectSmooth
                 words={words}
-                className="text-2xl md:text-3xl lg:text-5xl"
+                className="text-2xl sm:text-3xl lg:text-4xl"
                 cursorClassName="bg-blue-500"
               />
             </div>
 
-            <p className="text-base lg:text-lg text-gray-300 leading-relaxed max-w-lg mx-auto lg:mx-0 px-2 sm:px-0">
+            <p className="text-lg text-gray-300 leading-relaxed max-w-2xl">
               Expert heating, cooling, and air quality solutions. From emergency
               repairs to complete system installations, we deliver reliable
               comfort for your home and business.
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start px-2 sm:px-0 pt-2 sm:pt-4">
+            <div className="flex justify-center lg:justify-start pt-4">
               <Link
                 href="/about"
-                className="px-6 py-3 sm:px-8 sm:py-4 bg-blue-600 text-white rounded-lg font-semibold transition-all duration-300 flex items-center justify-center gap-3 shadow-lg hover:shadow-xl transform hover:-translate-y-1 text-base"
+                className="px-8 py-4 bg-blue-600 text-white rounded-lg font-semibold transition-all duration-300 hover:-translate-y-1"
               >
                 Learn More
               </Link>

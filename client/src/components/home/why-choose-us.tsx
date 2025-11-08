@@ -15,7 +15,7 @@ export function WhyChooseUsSection() {
   ];
 
   return (
-    <section className="py-16 lg:py-36 bg-white">
+    <section className="py-16 lg:py-10 bg-white">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* Left Column - Image */}
@@ -26,15 +26,15 @@ export function WhyChooseUsSection() {
             viewport={{ once: true }}
             className="relative flex justify-center lg:justify-start"
           >
-            <div className="absolute -bottom-10 -right-0 w-[88%] h-[94%] bg-[#19dcca] rounded-xl"></div>
 
             {/* Image in front */}
-            <div className="relative rounded-xl h-[500px] lg:h-[600px] w-11/12 overflow-hidden shadow-xl z-10">
+            <div className="w-full h-40 sm:w-96 sm:h-96 lg:w-[28rem] lg:h-[25rem]">
               <Image
-                src="/gallery4.jpg"
-                alt="Professional HVAC Worker"
+                src="/tech3.webp"
+                alt="Why Choose Us"
                 fill
                 className="object-cover"
+                priority
               />
             </div>
           </motion.div>

@@ -2,74 +2,58 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import {
-  Cpu,
-  Shield,
-  Cloud,
-  Wrench,
-  Network,
-  Settings,
-  Server,
-  Code,
-} from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
 
 const MajorOffer = () => {
   const offers = [
     {
       id: 1,
-      icon: Cpu,
-      title: "HVAC PROJECTS",
+      image: "/HVAC-systems.jpg",
+      title: "HVAC Installation",
       description:
-        "We deliver end-to-end HVAC projects tailored to your specific needs and requirements.",
+        "Professional HVAC installation services delivering optimal comfort and energy efficiency for your space.",
+      link: "/service/hvac-installation"
     },
     {
       id: 2,
-      icon: Settings,
-      title: "Chiller System Overhauling",
+      image: "/chillers.jpg",
+      title: "HVAC Maintenance & Repair",
       description:
-        "Our team specializes in comprehensive chiller system overhauls to enhance performance and efficiency.",
+        "Comprehensive maintenance and repair services to keep your HVAC systems running efficiently year-round.",
+      link: "/service/hvac-maintenance-repair"
     },
     {
       id: 3,
-      icon: Shield,
-      title: "Spare Parts",
+      image: "/repair.png",
+      title: "Air Conditioning Services",
       description:
-        "We provide high-quality spare parts to ensure the longevity and reliability of your HVAC systems.",
+        "Complete air conditioning solutions for residential, commercial, and industrial spaces with expert installation and maintenance.",
+      link: "/service/air-conditioning"
     },
     {
       id: 4,
-      icon: Cloud,
-      title: "Retrofit jobs",
+      image: "/air-conditioner.jpg",
+      title: "Ventilation Services",
       description:
-        "Upgrade and modernize your existing HVAC systems with our expert retrofit services.",
+        "Expert ventilation solutions for enhanced indoor air quality and optimal airflow in any facility.",
+      link: "/service/ventilation"
     },
     {
       id: 5,
-      icon: Network,
-      title: "Chiller Automation Systems",
+      image: "/hvac2.jpg",
+      title: "Duct Work Services",
       description:
-        "Optimize your chiller operations with our advanced automation solutions.",
+        "Professional ductwork solutions ensuring efficient airflow and temperature control for your HVAC systems.",
+      link: "/service/duct-work"
     },
     {
       id: 6,
-      icon: Wrench,
-      title: "Air conditioning materials",
+      image: "/building-flush.jpg",
+      title: "Chiller Piping Work",
       description:
-        "We supply a wide range of air conditioning materials to meet all your installation and maintenance needs.",
-    },
-    {
-      id: 7,
-      icon: Server,
-      title: "Comfort Cooling Solutions",
-      description:
-        "Tailored cooling solutions designed to provide optimal comfort in any environment.",
-    },
-    {
-      id: 8,
-      icon: Code,
-      title: "Mechanical Ventilation",
-      description:
-        "Efficient mechanical ventilation systems to ensure fresh air circulation and improved indoor air quality.",
+        "Complete chiller piping solutions ensuring efficient water circulation and optimal cooling performance.",
+      link: "/service/chiller-piping"
     },
   ];
 
@@ -87,7 +71,7 @@ const MajorOffer = () => {
   };
 
   return (
-    <section className="py-20 bg-white overflow-visible">
+    <section className="py-20 bg-gradient-to-b from-gray-50 to-white overflow-visible">
       <div className="w-full max-w-[80rem] mx-auto px-4">
         {/* Header */}
         <motion.div
@@ -97,12 +81,11 @@ const MajorOffer = () => {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h2 className="text-3xl md:text-5xl font-bold text-gray-900 mb-4">
+          <h2 className="text-4xl md:text-5xl font-bold mb-4 relative inline-block">
             Our <span className="text-blue-600">Services</span>
           </h2>
-          <p className="text-gray-600 max-w-3xl mx-auto text-lg">
-            Explore our range of technology services designed to enhance
-            productivity and business efficiency.
+          <p className="text-gray-600 max-w-3xl mx-auto text-lg mt-6">
+            Comprehensive HVAC solutions for your comfort and efficiency
           </p>
         </motion.div>
 
@@ -111,46 +94,67 @@ const MajorOffer = () => {
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 justify-items-center"
+          viewport={{ once: true }}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10"
         >
-          {offers.map((offer) => {
-            const IconComponent = offer.icon;
-            return (
-              <motion.div
-                key={offer.id}
-                variants={itemVariants}
-                whileHover={{
-                  y: -6,
-                  transition: { duration: 0.3 },
-                }}
-                className="group relative bg-white border border-gray-200 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 p-8 text-center w-full max-w-[18rem] h-[22rem] flex flex-col justify-between"
-              >
-                {/* Icon */}
-                <div>
-                  <div className="flex justify-center mb-6">
-                    <div className="bg-gray-100 rounded-full w-16 h-16 flex items-center justify-center group-hover:bg-blue-100 transition-all duration-300">
-                      <IconComponent className="w-8 h-8 text-blue-600" />
-                    </div>
+          {offers.map((offer) => (
+            <motion.div
+              key={offer.id}
+              variants={itemVariants}
+              className="group relative bg-white rounded-2xl overflow-hidden transform hover:-translate-y-2 transition-all duration-300"
+              style={{
+                boxShadow: '0 4px 20px rgba(0, 0, 0, 0.05)',
+              }}
+            >
+              {/* Image Container */}
+              <div className="relative h-52 w-full">
+                <Image
+                  src={offer.image}
+                  alt={offer.title}
+                  fill
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/20 to-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              </div>
+
+              {/* Content Container */}
+              <div className="p-6">
+                <h3 className="text-xl font-semibold text-gray-900 mb-3 group-hover:text-blue-600 transition-colors duration-300">
+                  {offer.title}
+                </h3>
+                <p className="text-gray-600 mb-6 line-clamp-2 text-sm">
+                  {offer.description}
+                </p>
+                
+                {/* Learn More Link */}
+                <Link 
+                  href={offer.link}
+                  className="inline-flex items-center text-blue-600 hover:text-blue-700 transition-colors duration-300 group/link"
+                >
+                  <span className="font-medium">Learn More</span>
+                  <div className="ml-2 transform translate-x-0 group-hover/link:translate-x-1 transition-transform duration-300">
+                    <svg 
+                      xmlns="http://www.w3.org/2000/svg" 
+                      className="h-5 w-5" 
+                      fill="none" 
+                      viewBox="0 0 24 24" 
+                      stroke="currentColor"
+                    >
+                      <path 
+                        strokeLinecap="round" 
+                        strokeLinejoin="round" 
+                        strokeWidth={2} 
+                        d="M13 7l5 5-5 5M6 7l5 5-5 5" 
+                      />
+                    </svg>
                   </div>
+                </Link>
 
-                  {/* Title */}
-                  <h3 className="text-xl font-semibold text-gray-900 mb-4 group-hover:text-white transition-colors duration-300">
-                    {offer.title}
-                  </h3>
-
-                  {/* Description */}
-                  <p className="text-gray-600 group-hover:text-gray-200 transition-colors duration-300">
-                    {offer.description}
-                  </p>
-                </div>
-
-
-                {/* Hover Background */}
-                <div className="absolute inset-0 bg-blue-600 opacity-0 group-hover:opacity-100 rounded-xl transition-opacity duration-300 -z-10"></div>
-              </motion.div>
-            );
-          })}
+                {/* Border Accent */}
+                <div className="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-blue-600 to-teal-400 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
+              </div>
+            </motion.div>
+          ))}
         </motion.div>
       </div>
     </section>

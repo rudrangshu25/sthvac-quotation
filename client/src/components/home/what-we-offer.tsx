@@ -156,12 +156,6 @@ export function WhatWeOfferSection() {
                   <p className="text-gray-600 mb-3 sm:mb-4 leading-relaxed flex-1 text-sm sm:text-base">
                     {service.description}
                   </p>
-                  {/* Action Button */}
-                  <Link href="/service">
-                  <button className="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-lg font-semibold transition-colors duration-300 mt-auto text-sm sm:text-base">
-                    Learn More
-                  </button>
-                  </Link>
                 </div>
               </div>
             </motion.div>
@@ -208,12 +202,6 @@ export function WhatWeOfferSection() {
                   <p className="text-gray-600 mb-3 sm:mb-4 leading-relaxed flex-1 text-sm sm:text-base">
                     {service.description}
                   </p>
-                  {/* Action Button */}
-                  <Link href="/service">
-                  <button className="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-lg font-semibold transition-colors duration-300 mt-auto text-sm sm:text-base">
-                    Learn More
-                  </button>
-                  </Link>
                 </div>
               </div>
             </motion.div>

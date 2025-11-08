@@ -25,16 +25,12 @@ const AboutSection = () => {
               viewport={{ once: true }}
               className="lg:col-span-5 relative"
             >
-              {/* Background Border */}
-              <div className="absolute -bottom-10 -right-0 w-[88%] h-[94%] rounded-xl bg-blue-500"></div>
-
-              {/* Image in front */}
-              <div className="relative h-[500px] lg:h-[600px] w-11/12 overflow-hidden shadow-xl z-10">
+              <div className="relative w-full h-0 pb-[75%] lg:pb-[100%]">
                 <Image
-                  src="/about2.jpg"
+                  src="/tech5.png"
                   alt="Professional HVAC Worker"
                   fill
-                  className="object-cover rounded-xl"
+                  className="object-cover object-center"
                 />
               </div>
             </motion.div>
@@ -48,10 +44,6 @@ const AboutSection = () => {
             viewport={{ once: true }}
             className="lg:col-span-7"
           >
-            
-            <span className="text-blue-600 font-medium text-sm uppercase tracking-wider">
-              About Us
-            </span>
             {/* Title styled similarly to the reference’s bold heading */}
             <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">
               Read About Our Company

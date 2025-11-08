@@ -5,62 +5,75 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 
 export function SpecialtySection() {
+  {/* List of Indian cities we service */}
+  const cities = [
+    "Ahmedabad","Bengaluru","Chennai","Delhi",
+    "Hyderabad","Kolkata","Mumbai","Pune",
+  ];
+
+  // chunk the cities into 4 columns for display
+  const columns = [[], [], [], []] as string[][];
+  cities.forEach((c, i) => columns[i % 4].push(c));
+
   return (
-    <section className="relative py-16 lg:py-24 overflow-hidden">
-     
+    <section className="relative py-16 lg:py-28 overflow-hidden">
+      {/* Map background from public/map.png */}
       <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0">
-          <Image
-            src="/pic3.jpg"
-            alt="HVAC Background"
-            fill
-            priority
-            className="object-cover object-center"
-            quality={100}
-            style={{
-              backgroundAttachment: "fixed", 
-            }}
-          />
-          <div className="absolute center inset-0 bg-gradient-to-b from-black/70 to-transparent"></div>
-        </div>
+        <Image
+          src="/map.png"
+          alt="Service area map"
+          fill
+          priority
+          className="object-contain object-center opacity-30 pointer-events-none"
+          quality={100}
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-white/0 via-white/10 to-white/20"></div>
       </div>
 
-      
-      <div className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
-        {/* Section Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-            Our <span className="text-blue-500">Specialty</span> Within
-          </h2>
-          <p className="text-gray-200 text-lg max-w-2xl mx-auto">
-            Delivering excellence in HVAC solutions with trained professionals
-            and rapid response times
-          </p>
-        </motion.div>
-
-        {/* Paragraph Section */}
-        <motion.div
-          initial={{ opacity: 0, x: 50 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          viewport={{ once: true }}
-          className="max-w-3xl mx-auto"
-        >
-          <div className="bg-blue-600 rounded-2xl p-8 shadow-2xl border border-blue-300/40">
-            <p className="text-white font-semibold text-lg leading-relaxed mb-6">
-              Our all locations are staffed by trained and well-equipped
-              personnel. Rapid response and speedy results can be counted on.
-              Easy access is further enhanced through Service Solutions
-              Providers, minimizing down-time and ensuring quick satisfaction.
+      <div className="relative z-10 container mx-auto px-6 lg:px-8 max-w-7xl">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+          {/* Left: Heading */}
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+            className="pt-8 lg:pt-16"
+          >
+            <p className="text-sm font-semibold text-blue-600 uppercase tracking-wider mb-4">
+              Our Service Areas
             </p>
-          </div>
-        </motion.div>
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 leading-tight">
+              Where Can We <br /> Service You?
+            </h2>
+            <p className="mt-6 text-gray-700 max-w-lg">
+              We provide HVAC installation, maintenance and repair services across a wide range of cities. See if we service your area below.
+            </p>
+          </motion.div>
+
+          {/* Right: City columns */}
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6 }}
+            viewport={{ once: true }}
+            className="pt-8 lg:pt-20"
+          >
+            <div className="bg-transparent backdrop-blur-sm  p-6 lg:p-10">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm md:text-lg font-normal text-[#051D3E]">
+                {columns.map((col, idx) => (
+                  <ul key={idx} className="space-y-6">
+                    {col.map((city) => (
+                      <li key={city} className="hover:text-blue-600 transition-colors">
+                        {city}
+                      </li>
+                    ))}
+                  </ul>
+                ))}
+              </div>
+            </div>
+          </motion.div>
+        </div>
       </div>
     </section>
   );

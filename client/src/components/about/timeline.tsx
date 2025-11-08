@@ -179,7 +179,7 @@ const Timeline: React.FC<TimelineProps> = ({
                     <h3 className="text-lg font-bold text-gray-900 mb-3 group-hover:text-blue-600 transition-colors">
                       {event.title}
                     </h3>
-                    <p className="text-gray-600 text-sm leading-relaxed">
+                    <p className="text-white text-sm leading-relaxed">
                       {event.description}
                     </p>
                   </div>

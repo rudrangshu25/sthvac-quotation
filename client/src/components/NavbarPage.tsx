@@ -38,19 +38,12 @@ const NavbarPage: React.FC = () => {
 
   return (
     <>
-      {/* ====== Hero Section ====== */}
       <section ref={heroRef} className="min-h-[2vh] md:min-h-[0vh] bg-white">
         <nav className="w-full" role="navigation">
           <div className="flex items-center justify-between px-6 py-5 max-w-7xl mx-auto">
             {/* Logo */}
             <Link href="/" aria-label="Home">
-              <Image
-                src="/logo.png"
-                alt="Logo"
-                width={180}
-                height={50}
-                priority
-              />
+              <Image src="/logo8.png" alt="Logo" width={160} height={40} />
             </Link>
 
             {/* Contact Info (Desktop) */}
@@ -123,9 +116,9 @@ const NavbarPage: React.FC = () => {
             transition={{ duration: 0.4 }}
             className="fixed top-0 left-0 w-full z-50 bg-white border-b border-gray-300 shadow-sm"
           >
-            <div className="max-w-7xl mx-auto px-6 py-3 flex justify-between items-center">
+            <div className="max-w-7xl mx-auto px-10 py-3 flex justify-between items-center">
               <Link href="/" aria-label="Home">
-                <Image src="/logo.png" alt="Logo" width={140} height={40} />
+                <Image src="/logo8.png" alt="Logo" width={140} height={40} />
               </Link>
 
               {/* Centered Navigation Links */}
@@ -174,7 +167,14 @@ const NavbarPage: React.FC = () => {
             >
               <div className="p-6">
                 <div className="flex items-center justify-between mb-8">
-                  <Image src="/logo.png" alt="Logo" width={120} height={32} />
+                  <Link href="/" aria-label="Home">
+                    <Image
+                      src="/logo8.png"
+                      alt="Logo"
+                      width={100}
+                      height={40}
+                    />
+                  </Link>
                   <button
                     onClick={toggleMenu}
                     aria-label="Close menu"
@@ -184,15 +184,15 @@ const NavbarPage: React.FC = () => {
                   </button>
                 </div>
 
-                <nav className="space-y-2">
+                <nav className="space-y-4">
                   {navItems.map((item) => (
                     <Link
                       key={item.href}
                       href={item.href}
-                      className={`block px-2 py-3 text-lg font-medium ${
+                      className={`block px-2 py-3 text-lg font-medium text-center ${
                         pathname === item.href
-                          ? "text-blue-700"
-                          : "text-gray-700 hover:text-blue-700"
+                          ? "text-blue-700 bg-blue-50 rounded-lg"
+                          : "text-gray-700 hover:text-blue-700 hover:bg-blue-50 rounded-lg transition-all duration-300"
                       }`}
                       onClick={() => setIsMobileMenuOpen(false)}
                     >
