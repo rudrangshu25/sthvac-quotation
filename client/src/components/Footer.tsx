@@ -85,23 +85,29 @@ const Footer = () => {
           {/* Column 3: Services */}
           <div>
             <h4 className="text-xl font-bold mb-6">Our Services</h4>
-            <ul className="space-y-3 text-gray-700">
+            <ul className="space-y-3">
               {[
-                "HVAC Installation",
-                "Maintenance & Repair",
-                "Air Conditioning",
-                "Heating Systems",
-                "Ventilation",
-                "Ductwork",
-              ].map((service, i) => (
-                <li
-                  key={i}
-                  className="hover:text-blue-500 cursor-pointer transition-all duration-300 hover:-translate-y-0.5"
-                >
-                  {service}
+                { name: "HVAC Projects", link: "/service#hvac-projects" },
+                { name: "Chiller System Overhauling", link: "/service#chiller-overhauling" },
+                { name: "Spare Parts", link: "/service#spare-parts" },
+                { name: "Retrofit Jobs", link: "/service#retrofit-jobs" },
+                { name: "Chiller Automation Systems", link: "/service#chiller-automation" },
+                { name: "Air Conditioning Materials", link: "/service#air-conditioning-materials" },
+                { name: "Comfort Cooling Solutions", link: "/service#comfort-cooling" },
+                { name: "Mechanical Ventilation", link: "/service#mechanical-ventilation" },
+              ].map((item, i) => (
+                <li key={i}>
+                  <Link
+
+                    href={item.link}
+                    className="inline-block text-black hover:text-blue-500 transition-all duration-300 hover:-translate-y-0.5"
+                  >   
+                    {item.name}
+                  </Link>
                 </li>
               ))}
             </ul>
+
           </div>
 
           {/* Column 4: Contact Info - UPDATED ICONS */}

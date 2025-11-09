@@ -27,7 +27,7 @@ const Hero: React.FC = () => {
   }, [backgrounds.length]);
 
   return (
-    <section className="relative min-h-[60vh] sm:min-h-[90vh] lg:min-h-screen rounded-xl sm:rounded-3xl mx-2 sm:mx-4 md:mx-8 lg:mx-14 flex items-center justify-center overflow-hidden">
+    <section className="relative min-h-[60vh] sm:min-h-[90vh] lg:min-h-screen rounded-xl sm:rounded-3xl mx-2 sm:mx-4 md:mx-8 lg:mx-10 flex items-center justify-center overflow-hidden">
       {/* Background with Parallax Effect */}
       <div className="absolute inset-0 bg-scroll md:bg-fixed">
         {backgrounds.map((bg, index) => (

@@ -11,7 +11,7 @@ const AboutHero = () => {
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/hvac1.jpg"
+          src="/tech19.png"
           alt="HVAC Professional Services Background"
           fill
           className="object-cover"
