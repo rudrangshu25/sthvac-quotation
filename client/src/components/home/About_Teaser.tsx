@@ -38,8 +38,8 @@ const AboutTeaser = () => {
 
 
   return (
-    <section className="py-16 lg:py-20 bg-gray-50">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section className="py-10 lg:py-20 bg-gray-50">
+      <div className="mx-auto max-w-7xl px-6 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* Left Content - Illustration */}
           <motion.div
@@ -50,9 +50,9 @@ const AboutTeaser = () => {
             className="relative order-2 lg:order-1"
           >
             <div className="relative">
-              <div className="relative w-full h-[400px] lg:h-[600px] rounded-2xl">
+              <div className="relative w-full h-[300px] lg:h-[600px] rounded-2xl">
                 <Image
-                  src="/tech10.png"
+                  src="/tech20.png"
                   alt="Professional HVAC Services"
                   fill
                   className="object-contain"

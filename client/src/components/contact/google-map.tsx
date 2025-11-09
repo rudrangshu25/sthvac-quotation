@@ -4,7 +4,7 @@ import React from "react";
 
 const GoogleMap = () => {
   return (
-    <section className="py-10 px-5 bg-gray-50">
+    <section className="py-4 px-4">
       <div className="max-w-5xl mx-auto text-center">
         <h2 className="text-5xl font-semibold mb-2 text-gray-800">Our office</h2>
         <p className="text-gray-600 mb-6">
