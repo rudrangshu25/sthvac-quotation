@@ -56,7 +56,7 @@ const Hero: React.FC = () => {
           isLoaded ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
         }`}
       >
-        <div className="grid lg:grid-cols-2 gap-4 sm:gap-8 lg:gap-10 items-center py-6 sm:py-18 md:py-20 lg:py-0">
+        <div className="grid lg:grid-cols-2 gap-4 sm:gap-8 lg:gap-10 items-center py-6 sm:py-20 md:py-20 lg:py-0">
           {/* Left Column - Content */}
           <div className="text-center lg:text-left space-y-6">
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-teal-400 leading-tight">
