@@ -107,7 +107,7 @@ const AirConditioningServicesPage = () => {
         >
           <h1 className="text-4xl md:text-5xl font-bold mb-6">Air Conditioning Services</h1>
           <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-            We provide complete air conditioning solutions designed to deliver comfort, efficiency, 
+            At S T HVAC Sales & Services, We provide complete air conditioning solutions designed to deliver comfort, efficiency, 
             and reliability for residential, commercial, and industrial spaces. From installation 
             and maintenance to repair and system upgrades, our expert team ensures your indoor 
             environment remains cool, clean, and energy-efficient throughout the year.
