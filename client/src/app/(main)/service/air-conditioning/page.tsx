@@ -6,84 +6,52 @@ import { motion } from "framer-motion";
 const AirConditioningServicesPage = () => {
   const services = [
     {
-      title: "Installation & Commissioning",
+      number: "01",
+      title: "Site Evaluation & System Design",
       details: [
-        "Supply and installation of split ACs, ductable systems, cassette units, VRV/VRF systems, package units, and central AC systems",
-        "Site surveys, load calculations, and customized system design to meet space requirements",
-        "Professional installation of indoor/outdoor units, copper piping, insulation, drainage lines, and electrical connections",
-        "Proper testing, gas charging, system balancing, and commissioning as per industry standards",
+        "Detailed assessment of building layout, load calculations, ventilation requirements, and customer preferences.",
+        "Customized HVAC system design to ensure proper airflow, temperature control, and energy efficiency.",
       ],
-      icon: (
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth={2}
-          d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
-        />
-      ),
     },
     {
-      title: "Preventive Maintenance",
+      number: "02",
+      title: "Professional Equipment Installation",
       details: [
-        "Scheduled maintenance services to enhance cooling efficiency and extend the lifespan of AC systems",
-        "Cleaning of air filters, cooling coils, drain pans, and blower units",
-        "Checking refrigerant levels, electrical circuits, thermostat functions, and overall system performance",
+        "Installation of split units, ductable systems, VRV/VRF systems, chillers, air handling units (AHUs), fresh air units, exhaust systems, and more.",
+        "Proper placement, mounting, and secure fitting of indoor and outdoor units as per manufacturer guidelines and safety standards.",
       ],
-      icon: (
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth={2}
-          d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"
-        />
-      ),
     },
     {
-      title: "Repair & Troubleshooting",
+      number: "03",
+      title: "Ducting & Piping Works",
       details: [
-        "Quick response to system breakdowns, cooling issues, unusual noises, or water leakage",
-        "Diagnosis and repair of compressor faults, fan motor issues, circuit board failures, sensor errors, or gas leaks",
-        "Replacement of damaged parts using high-quality, genuine spares",
+        "Fabrication and installation of insulated ducting, copper piping, drainage lines, and refrigerant connections ensuring leak-proof performance.",
+        "Use of high-quality materials to prevent thermal losses and ensure long service life.",
       ],
-      icon: (
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth={2}
-          d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"
-        />
-      ),
     },
     {
-      title: "System Upgrade & Retrofit",
+      number: "04",
+      title: "Electrical & Control Wiring",
       details: [
-        "Energy-efficient upgrades for old or underperforming systems",
-        "Conversion to eco-friendly refrigerants and smart automation controls",
-        "Duct modification and system redesign to improve airflow and cooling capacity",
+        "Safe and compliant installation of electrical power supply, control panels, thermostats, and automation systems.",
+        "Integration of advanced control systems such as BMS (Building Management System) or smart home solutions.",
       ],
-      icon: (
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth={2}
-          d="M13 10V3L4 14h7v7l9-11h-7z"
-        />
-      ),
     },
     {
-      title: "Annual Maintenance Contracts (AMC)",
+      number: "05",
+      title: "Testing, Commissioning & Handover",
       details: [
-        "Comprehensive AMC plans for homes, offices, shops, hospitals, hotels, and industrial facilities",
-        "Includes routine inspections, cleaning, preventive repairs, and priority service support",
+        "System pressure testing, vacuuming, gas charging, and performance verification.",
+        "Final inspection to ensure smooth operation, energy efficiency, and compliance with safety and industry standards.",
+        "Handover with operational training and documentation.",
       ],
-      icon: (
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth={2}
-          d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
-        />
-      ),
+    },
+    {
+      number: "06",
+      title: "Post-Installation Support",
+      details: [
+        "Warranty support, maintenance guidance, and periodic service plans available to ensure long-term system reliability.",
+      ],
     },
   ];
 
@@ -96,56 +64,74 @@ const AirConditioningServicesPage = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white py-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header Section */}
+    <div className="min-h-screen bg-white">
+      {/* Hero Section with Background Image */}
+      <div className="relative h-[60vh] min-h-[500px] flex items-center justify-center overflow-hidden">
+        {/* Background Image */}
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: "url('/air-conditioner.jpg')" }}
+        />
+
+        {/* White Overlay */}
+        <div className="absolute inset-0 bg-white/80" />
+
+        {/* Content */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-16"
+          transition={{ duration: 0.8 }}
+          className="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto"
         >
-          <h1 className="text-4xl md:text-5xl font-bold mb-6">Air Conditioning Services</h1>
-          <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-            At S T HVAC Sales & Services, We provide complete air conditioning solutions designed to deliver comfort, efficiency, 
-            and reliability for residential, commercial, and industrial spaces. From installation 
-            and maintenance to repair and system upgrades, our expert team ensures your indoor 
+          <h1 className="text-5xl md:text-7xl font-serif font-normal mb-8 text-gray-900 leading-tight">
+            Air Conditioning Services
+          </h1>
+          <p className="text-lg md:text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
+            At S T HVAC Sales & Services, We provide complete air conditioning solutions designed to deliver comfort, efficiency,
+            and reliability for residential, commercial, and industrial spaces. From installation
+            and maintenance to repair and system upgrades, our expert team ensures your indoor
             environment remains cool, clean, and energy-efficient throughout the year.
           </p>
         </motion.div>
+      </div>
 
-        {/* Services Section */}
+      {/* Services Section */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        {/* Services Grid */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="grid gap-8 md:grid-cols-2 lg:grid-cols-3 mb-16"
+          className="grid gap-12 md:grid-cols-2 lg:grid-cols-3 mb-16"
         >
           {services.map((service, index) => (
-            <div
+            <motion.div
               key={index}
-              className="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+              className="bg-white rounded-lg p-8 hover:shadow-lg transition-all duration-300"
             >
-              <div className="flex items-center mb-4">
-                <svg
-                  className="w-8 h-8 text-blue-500 mr-3"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  {service.icon}
-                </svg>
-                <h3 className="text-xl font-semibold text-blue-600">{service.title}</h3>
+              {/* Number */}
+              <div className="text-7xl font-serif font-light text-gray-200 mb-8">
+                {service.number}
               </div>
-              <ul className="space-y-3">
+
+              {/* Title */}
+              <h3 className="text-2xl font-serif font-normal text-gray-900 mb-6 leading-tight">
+                {service.title}
+              </h3>
+
+              {/* Details */}
+              <ul className="space-y-4">
                 {service.details.map((detail, idx) => (
-                  <li key={idx} className="text-gray-600 flex items-start">
-                    <span className="mr-2 text-blue-500">•</span>
-                    <span>{detail}</span>
+                  <li key={idx} className="text-gray-600 flex items-start text-sm leading-relaxed">
+                    <span className="mr-3 text-gray-400 mt-1">•</span>
+                    <span className="text-gray-500">{detail}</span>
                   </li>
                 ))}
               </ul>
-            </div>
+            </motion.div>
           ))}
         </motion.div>
 
@@ -154,31 +140,49 @@ const AirConditioningServicesPage = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.4 }}
-          className="bg-blue-50 rounded-xl p-8 mb-16"
+          className="mt-20 bg-gray-50 py-16 px-8 md:px-16 mb-16"
         >
-          <h2 className="text-3xl font-bold mb-8 text-center">Why Choose Us?</h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {whyChooseUs.map((reason, index) => (
-              <div
-                key={index}
-                className="flex items-center bg-white p-4 rounded-lg shadow"
-              >
-                <svg
-                  className="w-6 h-6 text-blue-500 mr-3 flex-shrink-0"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
+          <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-start">
+            {/* Left Side - Title and Description */}
+            <div>
+              <h2 className="text-4xl md:text-5xl font-serif font-normal mb-6 text-gray-900">
+                Why Choose Us?
+              </h2>
+              <div className="w-16 h-0.5 bg-gray-300 mb-6"></div>
+              <p className="text-gray-600 leading-relaxed">
+                Our commitment to excellence ensures that every installation meets the highest standards of quality and efficiency.
+              </p>
+            </div>
+
+            {/* Right Side - List Items */}
+            <div className="space-y-6">
+              {whyChooseUs.map((reason, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, x: 20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.5, delay: 0.5 + index * 0.1 }}
+                  className="flex items-start gap-4"
                 >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M5 13l4 4L19 7"
-                  />
-                </svg>
-                <span className="text-gray-700">{reason}</span>
-              </div>
-            ))}
+                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-white flex items-center justify-center mt-1">
+                    <svg
+                      className="w-4 h-4 text-gray-600"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M5 13l4 4L19 7"
+                      />
+                    </svg>
+                  </div>
+                  <p className="text-gray-700 text-lg leading-relaxed">{reason}</p>
+                </motion.div>
+              ))}
+            </div>
           </div>
         </motion.div>
 

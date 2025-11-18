@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 const HVACMaintenanceRepairPage = () => {
   const maintenanceServices = [
     {
+      number: "01",
       title: "Preventive Maintenance",
       details: [
         "Scheduled inspections and servicing of HVAC systems to avoid equipment failure",
@@ -14,6 +15,7 @@ const HVACMaintenanceRepairPage = () => {
       ],
     },
     {
+      number: "02",
       title: "Performance Optimization",
       details: [
         "Calibration of system settings for optimal cooling/heating efficiency",
@@ -22,6 +24,7 @@ const HVACMaintenanceRepairPage = () => {
       ],
     },
     {
+      number: "03",
       title: "Comprehensive System Inspection",
       details: [
         "Detailed inspection of compressors, condensers, evaporators, AHUs, ductwork, and safety controls",
@@ -33,6 +36,7 @@ const HVACMaintenanceRepairPage = () => {
 
   const repairServices = [
     {
+      number: "04",
       title: "Emergency Breakdown Repair",
       details: [
         "24/7 trouble response for system failures or unexpected malfunctions",
@@ -40,6 +44,7 @@ const HVACMaintenanceRepairPage = () => {
       ],
     },
     {
+      number: "05",
       title: "Component Repair and Replacement",
       details: [
         "Repair or replacement of worn-out parts such as motors, fans, sensors, belts, filters, valves, and control boards",
@@ -47,6 +52,7 @@ const HVACMaintenanceRepairPage = () => {
       ],
     },
     {
+      number: "06",
       title: "Refrigerant Leak Detection & Charging",
       details: [
         "Detection and sealing of refrigerant leaks",
@@ -72,23 +78,39 @@ const HVACMaintenanceRepairPage = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white py-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-white">
+      {/* Hero Section with Background Image */}
+      <div className="relative h-[60vh] min-h-[500px] flex items-center justify-center overflow-hidden">
+        {/* Background Image */}
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: "url('/repair.png')" }}
+        />
+
+        {/* White Overlay */}
+        <div className="absolute inset-0 bg-white/80" />
+
+        {/* Content */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="text-center mb-16"
+          transition={{ duration: 0.8 }}
+          className="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto"
         >
-          <h1 className="text-4xl md:text-5xl font-bold mb-6">HVAC Maintenance & Repair Services</h1>
-          <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-            We provide comprehensive HVAC maintenance and repair services to ensure your heating, 
-            ventilation, and air conditioning systems operate efficiently, safely, and reliably 
-            throughout the year. Our expert technicians help extend the life of your equipment, 
+          <h1 className="text-5xl md:text-7xl font-serif font-normal mb-8 text-gray-900 leading-tight">
+            HVAC Maintenance & Repair Services
+          </h1>
+          <p className="text-lg md:text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
+            We provide comprehensive HVAC maintenance and repair services to ensure your heating,
+            ventilation, and air conditioning systems operate efficiently, safely, and reliably
+            throughout the year. Our expert technicians help extend the life of your equipment,
             reduce energy costs, prevent unexpected breakdowns, and create a comfortable indoor environment.
           </p>
         </motion.div>
+      </div>
 
+      {/* Services Section */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         {/* Maintenance Services Section */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -97,22 +119,35 @@ const HVACMaintenanceRepairPage = () => {
           className="mb-16"
         >
           <h2 className="text-3xl font-bold mb-8 text-center">Maintenance Services</h2>
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-3">
             {maintenanceServices.map((service, index) => (
-              <div
+              <motion.div
                 key={index}
-                className="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow"
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                className="bg-white rounded-lg p-8 hover:shadow-lg transition-all duration-300"
               >
-                <h3 className="text-xl font-semibold mb-4 text-blue-600">{service.title}</h3>
-                <ul className="space-y-3">
+                {/* Number */}
+                <div className="text-7xl font-serif font-light text-gray-200 mb-8">
+                  {service.number}
+                </div>
+
+                {/* Title */}
+                <h3 className="text-2xl font-serif font-normal text-gray-900 mb-6 leading-tight">
+                  {service.title}
+                </h3>
+
+                {/* Details */}
+                <ul className="space-y-4">
                   {service.details.map((detail, idx) => (
-                    <li key={idx} className="text-gray-600 flex items-start">
-                      <span className="mr-2 text-blue-500">•</span>
-                      <span>{detail}</span>
+                    <li key={idx} className="text-gray-600 flex items-start text-sm leading-relaxed">
+                      <span className="mr-3 text-gray-400 mt-1">•</span>
+                      <span className="text-gray-500">{detail}</span>
                     </li>
                   ))}
                 </ul>
-              </div>
+              </motion.div>
             ))}
           </div>
         </motion.div>
@@ -125,22 +160,35 @@ const HVACMaintenanceRepairPage = () => {
           className="mb-16"
         >
           <h2 className="text-3xl font-bold mb-8 text-center">Repair Services</h2>
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-3">
             {repairServices.map((service, index) => (
-              <div
+              <motion.div
                 key={index}
-                className="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow"
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: (index + 3) * 0.1 }}
+                className="bg-white rounded-lg p-8 hover:shadow-lg transition-all duration-300"
               >
-                <h3 className="text-xl font-semibold mb-4 text-blue-600">{service.title}</h3>
-                <ul className="space-y-3">
+                {/* Number */}
+                <div className="text-7xl font-serif font-light text-gray-200 mb-8">
+                  {service.number}
+                </div>
+
+                {/* Title */}
+                <h3 className="text-2xl font-serif font-normal text-gray-900 mb-6 leading-tight">
+                  {service.title}
+                </h3>
+
+                {/* Details */}
+                <ul className="space-y-4">
                   {service.details.map((detail, idx) => (
-                    <li key={idx} className="text-gray-600 flex items-start">
-                      <span className="mr-2 text-blue-500">•</span>
-                      <span>{detail}</span>
+                    <li key={idx} className="text-gray-600 flex items-start text-sm leading-relaxed">
+                      <span className="mr-3 text-gray-400 mt-1">•</span>
+                      <span className="text-gray-500">{detail}</span>
                     </li>
                   ))}
                 </ul>
-              </div>
+              </motion.div>
             ))}
           </div>
         </motion.div>
@@ -150,31 +198,49 @@ const HVACMaintenanceRepairPage = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.6 }}
-          className="mb-16 bg-blue-50 rounded-xl p-8"
+          className="mt-20 bg-gray-50 py-16 px-8 md:px-16 mb-16"
         >
-          <h2 className="text-3xl font-bold mb-6 text-center">Why Choose Us?</h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {whyChooseUs.map((reason, index) => (
-              <div
-                key={index}
-                className="flex items-center bg-white p-4 rounded-lg shadow"
-              >
-                <svg
-                  className="w-6 h-6 text-blue-500 mr-3 flex-shrink-0"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
+          <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-start">
+            {/* Left Side - Title and Description */}
+            <div>
+              <h2 className="text-4xl md:text-5xl font-serif font-normal mb-6 text-gray-900">
+                Why Choose Us?
+              </h2>
+              <div className="w-16 h-0.5 bg-gray-300 mb-6"></div>
+              <p className="text-gray-600 leading-relaxed">
+                Our commitment to excellence ensures that every installation meets the highest standards of quality and efficiency.
+              </p>
+            </div>
+
+            {/* Right Side - List Items */}
+            <div className="space-y-6">
+              {whyChooseUs.map((reason, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, x: 20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.5, delay: 0.7 + index * 0.1 }}
+                  className="flex items-start gap-4"
                 >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M5 13l4 4L19 7"
-                  />
-                </svg>
-                <span className="text-gray-700">{reason}</span>
-              </div>
-            ))}
+                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-white flex items-center justify-center mt-1">
+                    <svg
+                      className="w-4 h-4 text-gray-600"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M5 13l4 4L19 7"
+                      />
+                    </svg>
+                  </div>
+                  <p className="text-gray-700 text-lg leading-relaxed">{reason}</p>
+                </motion.div>
+              ))}
+            </div>
           </div>
         </motion.div>
 
