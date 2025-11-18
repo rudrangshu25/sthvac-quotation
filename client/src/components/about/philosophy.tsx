@@ -97,9 +97,12 @@ export default function PhilosophySection() {
             Join thousands of satisfied customers who trust us to keep their
             spaces perfectly comfortable
           </p>
-          <button className="bg-white text-blue-600 font-semibold px-8 py-3 rounded-lg hover:bg-blue-50 transition-colors duration-200">
-            Schedule Your Consultation
-          </button>
+          <a
+            href="/contact"
+            className="inline-block bg-white text-blue-600 font-semibold px-8 py-3 rounded-lg hover:bg-blue-50 transition-colors duration-200"
+          >
+          Contact Us
+          </a>
         </div>
       </div>
     </section>

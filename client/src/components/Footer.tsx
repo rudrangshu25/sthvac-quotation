@@ -158,7 +158,7 @@ const Footer = () => {
                 Terms of Service
               </a>
               <a
-                href="#"
+                href="/sitemap"
                 className="inline-block text-gray-500 hover:text-blue-500 text-sm transition-all duration-300 hover:-translate-y-0.5"
               >
                 Sitemap

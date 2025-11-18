@@ -4,7 +4,7 @@ import Image from "next/image";
 
 const AboutSection = () => {
   return (
-    <section className="relative overflow-hidden py-12 sm:py-16 lg:py-24 bg-[#f7f9fa]">
+    <section className="relative overflow-hidden py-12 px-4 sm:py-16 lg:py-24 bg-[#f7f9fa]">
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
@@ -21,22 +21,15 @@ const AboutSection = () => {
               <div className="absolute -inset-4 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl opacity-10 blur-xl" />
 
               {/* Main image container */}
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl">
-                <div className="relative w-full aspect-[4/3] sm:aspect-[3/4] lg:aspect-square">
-                  <Image
-                    src="/tech5.png"
-                    alt="Professional HVAC Worker"
-                    fill
-                    className="object-cover object-center"
-                    priority
-                  />
-                  {/* Overlay gradient for better text contrast if needed */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent" />
-                </div>
+              <div className="relative w-full h-[400px] lg:h-[600px] rounded-2xl overflow-hidden">
+                <Image
+                  src="/tech5.png"
+                  alt="Professional HVAC Worker"
+                  fill
+                  className="object-cover object-center"
+                  priority
+                />
               </div>
-
-              {/* Decorative corner accent */}
-              <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-blue-600 rounded-2xl -z-10 hidden sm:block" />
             </div>
           </motion.div>
 
@@ -48,19 +41,6 @@ const AboutSection = () => {
             viewport={{ once: true, margin: "-100px" }}
             className="order-1 lg:order-2"
           >
-            {/* Section label */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-              viewport={{ once: true }}
-              className="inline-block mb-4"
-            >
-              <span className="inline-flex items-center px-4 py-1.5 rounded-full text-sm font-medium bg-blue-100 text-blue-700 border border-blue-200">
-                About Us
-              </span>
-            </motion.div>
-
             {/* Main heading */}
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-6 lg:mb-8 text-gray-900 leading-tight">
               Read About Our Company
@@ -73,7 +53,7 @@ const AboutSection = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.4 }}
                 viewport={{ once: true }}
-                className="text-base sm:text-lg leading-relaxed text-gray-700"
+                className="text-base sm:text-lg leading-relaxed text-gray-500 text-justify"
               >
                 We would like to take the opportunity to introduce ourselves for
                 installation & maintenance of your HVAC & LT Electrical System.
@@ -86,7 +66,7 @@ const AboutSection = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.5 }}
                 viewport={{ once: true }}
-                className="text-base sm:text-lg leading-relaxed text-gray-700"
+                className="text-base sm:text-lg leading-relaxed text-gray-500 text-justify"
               >
                 Our Super skilled, Semi Skilled and Skilled Technicians will be
                 equipped with all tools and tackles to meet the demand on time.
@@ -97,7 +77,7 @@ const AboutSection = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.6 }}
                 viewport={{ once: true }}
-                className="text-base sm:text-lg leading-relaxed text-gray-700"
+                className="text-base sm:text-lg leading-relaxed text-gray-500 text-justify"
               >
                 We are committed to you in the strategic design and seamless
                 execution of innovative, state-of-the-art technology HVAC
@@ -112,7 +92,7 @@ const AboutSection = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.7 }}
                 viewport={{ once: true }}
-                className="text-base sm:text-lg leading-relaxed text-gray-700"
+                className="text-base sm:text-lg leading-relaxed text-gray-500 text-justify"
               >
                 Starting from Supply, Installation, Commissioning & Testing
                 (SITC), field and warranty support to on going help desk,

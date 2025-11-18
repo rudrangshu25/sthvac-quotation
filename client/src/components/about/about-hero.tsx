@@ -84,7 +84,7 @@ const AboutHero = () => {
           </motion.h1>
           {/* Breadcrumb */}
           <p className="text-lg text-white">
-            <Link href="/" className="hover:text-blue-300">
+            <Link href="/" className="hover:text-teal-500">
               Home
             </Link>{" "}
             {">"} About
