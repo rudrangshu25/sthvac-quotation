@@ -40,7 +40,7 @@ const ContactPage = () => {
   ];
 
   return (
-    <section className="relative min-h-screen w-full overflow-hidden bg-white">
+    <section className="relative min-h-screen w-full overflow-hidden bg-[#f7f9fa]">
       {/* Hero */}
       <ContactHero />
 

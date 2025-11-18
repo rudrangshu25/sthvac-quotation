@@ -630,12 +630,13 @@ html {
 
 .custom-shape-divider-bottom-1760370451 {
   position: absolute;
-  bottom: 0;
+  bottom: -1px;
   left: 0;
   width: 100%;
   overflow: hidden;
   line-height: 0;
   transform: rotate(180deg);
+  z-index: 5;
 }
 
 .custom-shape-divider-bottom-1760370451 svg {
@@ -647,14 +648,30 @@ html {
 }
 
 .custom-shape-divider-bottom-1760370451 .shape-fill {
-  fill: #ffff;
+  fill: #f7f9fa;
+}
+
+/** For tablet devices **/
+@media (max-width: 1024px) {
+  .custom-shape-divider-bottom-1760370451 svg {
+    width: calc(180% + 1.3px);
+    height: 130px;
+  }
 }
 
 /** For mobile devices **/
 @media (max-width: 767px) {
   .custom-shape-divider-bottom-1760370451 svg {
-    width: calc(171% + 1.3px);
-    height: 100px;
+    width: calc(220% + 1.3px);
+    height: 80px;
+  }
+}
+
+/** For small mobile devices **/
+@media (max-width: 480px) {
+  .custom-shape-divider-bottom-1760370451 svg {
+    width: calc(280% + 1.3px);
+    height: 95px;
   }
 }
 

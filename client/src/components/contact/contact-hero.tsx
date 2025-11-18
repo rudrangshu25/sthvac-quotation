@@ -11,14 +11,16 @@ const ContactHero = () => {
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/gallery5.jpg"
+          src="/hvac2.jpg"
           alt="HVAC Professional Services Background"
           fill
           className="object-cover"
           priority
           sizes="100vw"
         />
-        <div className="absolute center inset-0 bg-gradient-to-br from-black/70 to-transparent"></div>
+        {/* Multi-layered Overlay for better text readability */}
+        <div className="absolute inset-0 bg-gradient-to-br from-black/80 via-black/60 to-black/40"></div>
+        <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
       </div>
       <div className="custom-shape-divider-bottom-1760370451">
         <svg

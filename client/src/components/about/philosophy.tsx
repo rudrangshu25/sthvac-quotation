@@ -1,78 +1,107 @@
-"use client";
+import { Thermometer, Zap, Shield, CheckCircle2 } from "lucide-react";
 
-import React from 'react';
-import { motion } from 'framer-motion';
-import Image from 'next/image';
+const philosophyPillars = [
+  {
+    icon: Thermometer,
+    title: "Precision Climate Control",
+    description:
+      "We engineer intelligent systems that maintain optimal comfort year-round, adapting to your unique needs with advanced technology and expert calibration.",
+    points: [
+      "Smart temperature management",
+      "Energy-efficient solutions",
+      "24/7 optimal comfort",
+    ],
+  },
+  {
+    icon: Zap,
+    title: "Reliability & Performance",
+    description:
+      "Every system we install is built to last. From installation to maintenance, we ensure consistent performance and minimal disruptions to your daily life.",
+    points: [
+      "Professional installation",
+      "Preventive maintenance",
+      "Rapid response support",
+    ],
+  },
+  {
+    icon: Shield,
+    title: "Integrity & Trust",
+    description:
+      "We operate with complete transparency. No hidden fees, honest assessments, and straightforward solutions—because your trust is our most valuable asset.",
+    points: [
+      "Transparent pricing",
+      "Honest recommendations",
+      "Certified technicians",
+    ],
+  },
+];
 
-const Philosophy = () => {
-  const philosophyContent = {
-    title: "Our Philosophy",
-    paragraphs: [
-      "Being always there for our customers. Excellent support and service is the backbone of ST HVAC. It's one of our distinguishing features and strength. Just as you can rely on ST HVAC SERVICES for our valued commitments and solutions which never fail. For thorough reliability and responsiveness, ST HVAC SERVICES is managed through a highly efficient Personnel. Continuous Visit of Engineers and Disciplinary Staffs will be done as committed.",
-      "As one of India's largest chains in organized repair, we also extends direct to customer's service and support. To offer a great working environment for employees, clients, vendors and stakeholders by sustaining long-term growth and customer satisfaction.",
-      "We offer high-quality services at unbeatable prices and give you a pleasant and satisfying personalized experience that suits your business requirements. We possess a deep understanding of the needs of modern businesses. We understand what you need to stand out from the crowd. Using innovation and technology, we will make sure that you leave your competition miles behind.",
-      "We operates across India. More than 150+ support vendor and logistics to reach every corner in India. We are one of the strongest player in the market to serve quality support with guaranteed SLA because we only focus on what we are good in.",
-      "We are happy to announce that now we are the service partner of more than 12+ brands and still signing."
-    ]
-  };
+export default function PhilosophySection() {
   return (
-    <section className="relative overflow-hidden py-20 lg:py-24 ">
-      {/* Background */}
-      <div className="absolute inset-0 bg-white" />
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Main Content Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-24  items-start">
-          {/* Left Content - Text */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            viewport={{ once: true }}
-            className="lg:col-span-7 space-y-8"
-          >
-            {/* Content */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              viewport={{ once: true }}
-            >
-              <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">
-                {philosophyContent.title}
-              </h2>
-              <div className="space-y-5 leading-relaxed text-muted-foreground">
-                {philosophyContent.paragraphs.map((paragraph, index) => (
-                  <p key={index} className="text-base">
-                    {paragraph}
-                  </p>
-                ))}
-              </div>
-            </motion.div>
-          </motion.div>
+    <section className="py-16 md:py-24 px-4 bg-white">
+      <div className="max-w-6xl mx-auto">
+        {/* Section Header */}
+        <div className="text-center mb-16 md:mb-20">
+          <h2 className="text-3xl md:text-5xl font-bold text-slate-900 mb-4 text-balance">
+            Our Core Philosophy
+          </h2>
+          <p className="text-lg text-slate-600 max-w-2xl mx-auto text-balance">
+            Three principles guide everything we do
+          </p>
+        </div>
 
-          {/* Right Content - Image */}
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className="lg:col-span-5 relative"
-          >
-            {/* Image in front */}
-            <div className="relative w-full h-72 pb-[75%] lg:pb-[100%]">
-              <Image
-                src="/tech6.png"
-                alt="Our Philosophy"
-                fill
-                className="object-cover object-center"
-                priority
-              />
-            </div>
-          </motion.div>
+        {/* Pillars Grid */}
+        <div className="grid md:grid-cols-3 gap-8 mb-16">
+          {philosophyPillars.map((pillar, index) => {
+            const Icon = pillar.icon;
+            return (
+              <div
+                key={index}
+                className="group bg-white border-2 border-slate-100 rounded-xl p-8 hover:border-blue-500 hover:shadow-lg transition-all duration-300"
+              >
+                {/* Icon */}
+                <div className="w-14 h-14 bg-blue-100 rounded-lg flex items-center justify-center mb-6 group-hover:bg-blue-500 transition-colors">
+                  <Icon className="w-7 h-7 text-blue-600 group-hover:text-white transition-colors" />
+                </div>
+
+                {/* Title */}
+                <h3 className="text-xl md:text-2xl font-bold text-slate-900 mb-3">
+                  {pillar.title}
+                </h3>
+
+                {/* Description */}
+                <p className="text-slate-600 mb-6 leading-relaxed">
+                  {pillar.description}
+                </p>
+
+                {/* Bullet Points */}
+                <ul className="space-y-3">
+                  {pillar.points.map((point, idx) => (
+                    <li key={idx} className="flex items-start gap-3">
+                      <CheckCircle2 className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
+                      <span className="text-slate-700 text-sm">{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* CTA Section */}
+        <div className="bg-gradient-to-r from-blue-600 to-blue-700 rounded-xl p-8 md:p-12 text-center text-white">
+          <h3 className="text-2xl md:text-3xl font-bold mb-4 text-balance">
+            Experience the Difference
+          </h3>
+          <p className="text-blue-100 mb-6 max-w-2xl mx-auto text-balance leading-relaxed">
+            Join thousands of satisfied customers who trust us to keep their
+            spaces perfectly comfortable
+          </p>
+          <button className="bg-white text-blue-600 font-semibold px-8 py-3 rounded-lg hover:bg-blue-50 transition-colors duration-200">
+            Schedule Your Consultation
+          </button>
         </div>
       </div>
     </section>
   );
-};
-
-export default Philosophy;
+}

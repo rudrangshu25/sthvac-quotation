@@ -71,7 +71,7 @@ const MajorOffer = () => {
   };
 
   return (
-    <section className="py-20 bg-gradient-to-b from-gray-50 to-white overflow-visible">
+    <section className="py-2 lg:py-16 bg-gradient-to-b from-gray-50 to-white overflow-visible">
       <div className="w-full max-w-[80rem] mx-auto px-4">
         {/* Header */}
         <motion.div
