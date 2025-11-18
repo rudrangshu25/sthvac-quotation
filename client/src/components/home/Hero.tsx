@@ -94,9 +94,9 @@ const Hero: React.FC = () => {
           <button
             key={index}
             onClick={() => setCurrentBg(index)}
-            className={`w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full transition-all duration-300 ${
+            className={`w-1 h-1 sm:w-2.5 sm:h-2.5 rounded-full transition-all duration-300 ${
               index === currentBg
-                ? "bg-blue-600 w-6 sm:w-8"
+                ? "bg-blue-600 w-4 sm:w-8"
                 : "bg-white/40 hover:bg-white/60"
             }`}
             aria-label={`Switch to background ${index + 1}`}
