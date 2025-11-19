@@ -4,7 +4,7 @@ import Image from "next/image";
 
 const AboutSection = () => {
   return (
-    <section className="relative overflow-hidden py-12 px-4 sm:py-16 lg:py-24 bg-[#f7f9fa]">
+    <section className="relative overflow-hidden py-6 px-4 sm:py-8 lg:py-24 bg-[#f7f9fa]">
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">

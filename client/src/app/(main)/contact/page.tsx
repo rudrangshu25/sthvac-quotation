@@ -48,7 +48,7 @@ const ContactPage = () => {
       <div className="absolute inset-0 -z-10 bg-gradient-to-br from-blue-50 via-white to-cyan-50" />
 
       {/* Main content */}
-      <div className="mx-auto max-w-6xl px-6 py-16 md:py-24 grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+      <div className="mx-auto max-w-6xl px-6 py-6 md:py-16 grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
         {/* Left Column - Contact Info */}
         <motion.div
           initial="hidden"
@@ -85,7 +85,7 @@ const ContactPage = () => {
             ))}
           </div>
         </motion.div>
-      <GoogleMap />
+        <GoogleMap />
       </div>
     </section>
   );

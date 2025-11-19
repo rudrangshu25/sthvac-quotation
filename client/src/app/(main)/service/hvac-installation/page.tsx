@@ -66,7 +66,7 @@ const HVACInstallationPage = () => {
   return (
     <div className="min-h-screen bg-white">
       {/* Hero Section with Background Image */}
-      <div className="relative h-[60vh] min-h-[500px] flex items-center justify-center overflow-hidden">
+      <div className="relative h-auto min-h-[400px] md:h-[60vh] md:min-h-[500px] flex items-center justify-center overflow-hidden py-20 md:py-0">
         {/* Background Image */}
         <div
           className="absolute inset-0 bg-cover bg-center"
@@ -83,10 +83,10 @@ const HVACInstallationPage = () => {
           transition={{ duration: 0.8 }}
           className="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto"
         >
-          <h1 className="text-5xl md:text-7xl font-serif font-normal mb-8 text-gray-900 leading-tight">
+          <h1 className="text-4xl md:text-5xl lg:text-7xl font-serif font-normal mb-6 md:mb-8 text-gray-900 leading-tight">
             HVAC Installation Services
           </h1>
-          <p className="text-lg md:text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
+          <p className="text-base md:text-lg lg:text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
             We provide professional HVAC installation services designed to deliver optimal comfort,
             energy efficiency, and long-lasting performance. Whether for residential, commercial,
             or industrial applications, our experienced team ensures seamless installation of heating,
@@ -96,29 +96,28 @@ const HVACInstallationPage = () => {
       </div>
 
       {/* Services Section */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-
-        <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-3">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+        <div className="grid gap-8 md:gap-12 md:grid-cols-2 lg:grid-cols-3 mb-12 md:mb-16">
           {services.map((service, index) => (
             <motion.div
               key={index}
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="bg-white rounded-lg p-8 hover:shadow-lg transition-all duration-300"
+              className="bg-white rounded-lg p-6 md:p-8 hover:shadow-lg transition-all duration-300 border border-gray-100 md:border-none"
             >
               {/* Number */}
-              <div className="text-7xl font-serif font-light text-gray-200 mb-8">
+              <div className="text-5xl md:text-7xl font-serif font-light text-gray-200 mb-6 md:mb-8">
                 {service.number}
               </div>
 
               {/* Title */}
-              <h3 className="text-2xl font-serif font-normal text-gray-900 mb-6 leading-tight">
+              <h3 className="text-xl md:text-2xl font-serif font-normal text-gray-900 mb-4 md:mb-6 leading-tight">
                 {service.title}
               </h3>
 
               {/* Details */}
-              <ul className="space-y-4">
+              <ul className="space-y-3 md:space-y-4">
                 {service.details.map((detail, idx) => (
                   <li key={idx} className="text-gray-600 flex items-start text-sm leading-relaxed">
                     <span className="mr-3 text-gray-400 mt-1">•</span>
@@ -135,22 +134,22 @@ const HVACInstallationPage = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.5 }}
-          className="mt-20 bg-gray-50 py-16 px-8 md:px-16"
+          className="mt-12 md:mt-20 bg-gray-50 py-12 md:py-16 px-6 md:px-16 mb-12 md:mb-16 rounded-2xl"
         >
-          <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-start">
+          <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-8 md:gap-12 items-start">
             {/* Left Side - Title and Description */}
             <div>
-              <h2 className="text-4xl md:text-5xl font-serif font-normal mb-6 text-gray-900">
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-serif font-normal mb-4 md:mb-6 text-gray-900">
                 Why Choose Us?
               </h2>
-              <div className="w-16 h-0.5 bg-gray-300 mb-6"></div>
-              <p className="text-gray-600 leading-relaxed">
+              <div className="w-16 h-0.5 bg-gray-300 mb-4 md:mb-6"></div>
+              <p className="text-gray-600 leading-relaxed text-sm md:text-base">
                 Our commitment to excellence ensures that every installation meets the highest standards of quality and efficiency.
               </p>
             </div>
 
             {/* Right Side - List Items */}
-            <div className="space-y-6">
+            <div className="space-y-4 md:space-y-6">
               {whyChooseUs.map((reason, index) => (
                 <motion.div
                   key={index}
@@ -174,7 +173,7 @@ const HVACInstallationPage = () => {
                       />
                     </svg>
                   </div>
-                  <p className="text-gray-700 text-lg leading-relaxed">{reason}</p>
+                  <p className="text-gray-700 text-base md:text-lg leading-relaxed">{reason}</p>
                 </motion.div>
               ))}
             </div>
@@ -185,15 +184,15 @@ const HVACInstallationPage = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.7 }}
-          className="mt-16 text-center"
+          className="mt-12 md:mt-16 text-center"
         >
-          <h2 className="text-2xl font-bold mb-4">Ready to Get Started?</h2>
-          <p className="text-gray-600 mb-6">
+          <h2 className="text-2xl md:text-3xl font-bold mb-4">Ready to Get Started?</h2>
+          <p className="text-gray-600 mb-6 text-sm md:text-base">
             Contact us today for a free consultation and quote for your HVAC installation needs.
           </p>
           <a
             href="/contact"
-            className="inline-block bg-blue-600 text-white px-8 py-3 rounded-full hover:bg-blue-700 transition-colors"
+            className="inline-block bg-blue-600 text-white px-8 py-3 rounded-full hover:bg-blue-700 transition-colors text-sm md:text-base"
           >
             Contact Us
           </a>

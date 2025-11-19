@@ -3,7 +3,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
-import Link  from 'next/link';
+import Link from 'next/link';
 
 const ServiceHero = () => {
   return (
@@ -83,7 +83,7 @@ const ServiceHero = () => {
             Service
           </motion.h1>
           {/* Breadcrumb */}
-          <p className="text-lg text-white">
+          <p className="text-lg text-white font-semibold italic">
             <Link href="/" className="hover:text-teal-500">
               Home
             </Link>{" "}

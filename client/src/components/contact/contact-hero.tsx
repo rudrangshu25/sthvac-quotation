@@ -83,7 +83,7 @@ const ContactHero = () => {
             Contact Us
           </motion.h1>
           {/* Breadcrumb */}
-          <p className="text-lg text-white">
+          <p className="text-lg text-white font-semibold italic">
             <Link href="/" className="hover:text-teal-500">
               Home
             </Link>{" "}

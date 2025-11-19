@@ -90,7 +90,7 @@ const Hero: React.FC = () => {
                 href="/about"
                 className="group relative px-8 py-4 bg-white text-blue-900 rounded-full font-bold shadow-lg hover:shadow-blue-500/30 transition-all duration-300 hover:-translate-y-1 overflow-hidden"
               >
-                <span className="relative z-10">Get Started</span>
+                <span className="relative z-10">Learn More</span>
                 <div className="absolute inset-0 bg-blue-50 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300" />
               </Link>
             </div>
