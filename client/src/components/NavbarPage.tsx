@@ -2,27 +2,61 @@
 
 import React, { useEffect, useState, useRef } from "react";
 import { AiOutlineMenu, AiOutlineClose } from "react-icons/ai";
+import { FiChevronDown, FiChevronRight } from "react-icons/fi";
 import { FaMapMarkerAlt, FaEnvelope } from "react-icons/fa";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { usePathname } from "next/navigation";
 
-type NavItem = { href: string; label: string };
+type NavItem = {
+  href?: string;
+  label: string;
+  children?: NavItem[];
+};
+
 const navItems: NavItem[] = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
-  { href: "/service", label: "Services" },
+  {
+    label: "Services",
+    children: [
+      { href: "/service", label: "All Services" },
+      {
+        label: "View Service Details",
+        children: [
+          { href: "/service/air-conditioning", label: "Air Conditioning" },
+          { href: "/service/chiller-piping", label: "Chiller Piping" },
+          { href: "/service/duct-work", label: "Duct Work" },
+          { href: "/service/hvac-installation", label: "HVAC Installation" },
+          { href: "/service/hvac-maintenance-repair", label: "HVAC Maintenance & Repair" },
+          { href: "/service/ventilation", label: "Ventilation" },
+        ],
+      },
+    ],
+  },
   { href: "/contact", label: "Contact" },
 ];
 
 const NavbarPage: React.FC = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [showCompact, setShowCompact] = useState(false);
+
+  // State for mobile accordions
+  const [expandedMobileItems, setExpandedMobileItems] = useState<string[]>([]);
+
   const heroRef = useRef<HTMLElement>(null);
   const pathname = usePathname();
 
   const toggleMenu = () => setIsMobileMenuOpen((prev) => !prev);
+
+  const toggleMobileItem = (label: string) => {
+    setExpandedMobileItems((prev) =>
+      prev.includes(label)
+        ? prev.filter((item) => item !== label)
+        : [...prev, label]
+    );
+  };
 
   useEffect(() => {
     if (!heroRef.current) return;
@@ -35,6 +69,127 @@ const NavbarPage: React.FC = () => {
     observer.observe(heroRef.current);
     return () => observer.disconnect();
   }, []);
+
+  // Recursive component for Desktop Dropdown
+  const DesktopNavItem = ({ item, depth = 0 }: { item: NavItem; depth?: number }) => {
+    const [isOpen, setIsOpen] = useState(false);
+    const hasChildren = item.children && item.children.length > 0;
+
+    return (
+      <div
+        className="relative group"
+        onMouseEnter={() => setIsOpen(true)}
+        onMouseLeave={() => setIsOpen(false)}
+      >
+        {item.href ? (
+          <Link
+            href={item.href}
+            className={`px-3 py-2 text-md font-medium transition-all duration-200 flex items-center gap-1 ${pathname === item.href
+              ? "text-blue-700 border-b-2 border-blue-700"
+              : "text-gray-800 hover:text-blue-700 hover:border-b-2 hover:border-blue-700"
+              }`}
+          >
+            {item.label}
+            {hasChildren && <FiChevronDown size={16} />}
+          </Link>
+        ) : (
+          <button
+            className={`px-3 py-2 text-md font-medium transition-all duration-200 flex items-center gap-1 cursor-default ${"text-gray-800 hover:text-blue-700"
+              }`}
+          >
+            {item.label}
+            {hasChildren && (depth > 0 ? <FiChevronRight size={16} /> : <FiChevronDown size={16} />)}
+          </button>
+        )}
+
+        {/* Dropdown Menu */}
+        <AnimatePresence>
+          {hasChildren && isOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 10 }}
+              transition={{ duration: 0.2 }}
+              className={`absolute ${depth === 0 ? "top-full left-0" : "top-0 left-full"
+                } w-64 bg-white shadow-lg border border-gray-100 rounded-md py-2 z-50`}
+            >
+              {item.children!.map((child, idx) => (
+                <div key={idx} className="px-4 py-2 hover:bg-gray-50">
+                  <DesktopNavItem item={child} depth={depth + 1} />
+                </div>
+              ))}
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    );
+  };
+
+  // Recursive component for Mobile Accordion
+  const MobileNavItem = ({ item, depth = 0 }: { item: NavItem; depth?: number }) => {
+    const hasChildren = item.children && item.children.length > 0;
+    const isExpanded = expandedMobileItems.includes(item.label);
+
+    return (
+      <div className="w-full">
+        {item.href && !hasChildren ? (
+          <Link
+            href={item.href}
+            className={`block px-2 py-3 text-lg font-medium text-center ${pathname === item.href
+              ? "text-blue-700 bg-blue-50 rounded-lg"
+              : "text-gray-700 hover:text-blue-700 hover:bg-blue-50 rounded-lg transition-all duration-300"
+              }`}
+            onClick={() => setIsMobileMenuOpen(false)}
+          >
+            {item.label}
+          </Link>
+        ) : (
+          <div className="flex flex-col items-center">
+            {item.href ? (
+              <Link
+                href={item.href}
+                className="block px-2 py-3 text-lg font-medium text-center text-gray-700 hover:text-blue-700"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                {item.label}
+              </Link>
+            ) : (
+              <button
+                onClick={() => toggleMobileItem(item.label)}
+                className="flex items-center justify-center gap-2 px-2 py-3 text-lg font-medium text-gray-700 hover:text-blue-700 w-full"
+              >
+                {item.label}
+                <motion.span
+                  animate={{ rotate: isExpanded ? 180 : 0 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <FiChevronDown size={20} />
+                </motion.span>
+              </button>
+            )}
+
+            <AnimatePresence>
+              {hasChildren && isExpanded && (
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  className="overflow-hidden w-full bg-gray-50 rounded-lg"
+                >
+                  {item.children!.map((child, idx) => (
+                    <div key={idx} className="pl-4 border-l-2 border-gray-200 ml-4 my-1">
+                      <MobileNavItem item={child} depth={depth + 1} />
+                    </div>
+                  ))}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        )}
+      </div>
+    );
+  };
+
 
   return (
     <>
@@ -87,18 +242,8 @@ const NavbarPage: React.FC = () => {
           <div className="hidden md:flex border-t border-gray-200 px-6">
             <div className="flex justify-between items-center max-w-7xl mx-auto w-full py-4">
               <div className="flex space-x-8">
-                {navItems.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className={`px-3 py-2 text-md font-medium transition-all duration-200 ${
-                      pathname === item.href
-                        ? "text-blue-700 border-b-2 border-blue-700"
-                        : "text-gray-800 hover:text-blue-700 hover:border-b-2 hover:border-blue-700"
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
+                {navItems.map((item, idx) => (
+                  <DesktopNavItem key={idx} item={item} />
                 ))}
               </div>
             </div>
@@ -123,18 +268,8 @@ const NavbarPage: React.FC = () => {
 
               {/* Centered Navigation Links */}
               <div className="hidden md:flex flex-1 justify-center space-x-8">
-                {navItems.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className={`text-md font-medium transition-all ${
-                      pathname === item.href
-                        ? "text-blue-600 border-b-2 border-blue-600"
-                        : "text-gray-700 hover:text-blue-500 hover:border-b-2 hover:border-blue-500"
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
+                {navItems.map((item, idx) => (
+                  <DesktopNavItem key={idx} item={item} />
                 ))}
               </div>
 
@@ -160,8 +295,8 @@ const NavbarPage: React.FC = () => {
               initial={{ x: -300, opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}
               exit={{ x: -300, opacity: 0 }}
-              transition={{ duration: 0.3, ease: "easeInOut" }} // 👈 No bounce, just smooth slide
-              className="fixed top-0 left-0 h-full bg-white z-50 w-80 shadow-xl focus:outline-none"
+              transition={{ duration: 0.3, ease: "easeInOut" }}
+              className="fixed top-0 left-0 h-full bg-white z-50 w-80 shadow-xl focus:outline-none overflow-y-auto"
               role="dialog"
               aria-modal="true"
             >
@@ -185,19 +320,8 @@ const NavbarPage: React.FC = () => {
                 </div>
 
                 <nav className="space-y-4">
-                  {navItems.map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      className={`block px-2 py-3 text-lg font-medium text-center ${
-                        pathname === item.href
-                          ? "text-blue-700 bg-blue-50 rounded-lg"
-                          : "text-gray-700 hover:text-blue-700 hover:bg-blue-50 rounded-lg transition-all duration-300"
-                      }`}
-                      onClick={() => setIsMobileMenuOpen(false)}
-                    >
-                      {item.label}
-                    </Link>
+                  {navItems.map((item, idx) => (
+                    <MobileNavItem key={idx} item={item} />
                   ))}
                 </nav>
 
