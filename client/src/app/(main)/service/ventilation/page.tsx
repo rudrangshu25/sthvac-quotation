@@ -99,7 +99,7 @@ const VentilationServicesPage = () => {
             Ventilation Services
           </h1>
           <p className="text-base md:text-lg lg:text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
-            We provide reliable and efficient ventilation solutions that enhance indoor air quality,
+            At S T HVAC, we provide reliable and efficient ventilation solutions that enhance indoor air quality,
             ensure proper airflow, and promote a healthy and comfortable environment. Our services
             cater to residential, commercial, and industrial facilities, ensuring compliance with
             safety standards and energy efficiency guidelines.

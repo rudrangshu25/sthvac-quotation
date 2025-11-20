@@ -147,7 +147,7 @@ const ChillerPipingServicesPage = () => {
             Chiller Piping Work Services
           </h1>
           <p className="text-base md:text-lg lg:text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
-            At S T HVAC Sales & Services, We offer end-to-end chiller piping solutions designed to ensure efficient chilled water
+            At S T HVAC, we offer end-to-end chiller piping solutions designed to ensure efficient chilled water
             circulation, optimal cooling performance, and long-term system reliability. Our skilled
             team specializes in the design, fabrication, installation, and maintenance of chiller
             piping systems for commercial, industrial, and institutional projects.

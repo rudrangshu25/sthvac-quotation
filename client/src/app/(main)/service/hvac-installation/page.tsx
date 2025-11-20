@@ -87,7 +87,7 @@ const HVACInstallationPage = () => {
             HVAC Installation Services
           </h1>
           <p className="text-base md:text-lg lg:text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
-            We provide professional HVAC installation services designed to deliver optimal comfort,
+            At S T HVAC, we provide professional HVAC installation services designed to deliver optimal comfort,
             energy efficiency, and long-lasting performance. Whether for residential, commercial,
             or industrial applications, our experienced team ensures seamless installation of heating,
             ventilation, and air conditioning systems tailored to your specific requirements.

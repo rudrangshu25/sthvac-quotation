@@ -87,7 +87,7 @@ const AirConditioningServicesPage = () => {
             Air Conditioning Services
           </h1>
           <p className="text-base md:text-lg lg:text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
-            At S T HVAC Sales & Services, We provide complete air conditioning solutions designed to deliver comfort, efficiency,
+            At S T HVAC, we provide complete air conditioning solutions designed to deliver comfort, efficiency,
             and reliability for residential, commercial, and industrial spaces. From installation
             and maintenance to repair and system upgrades, our expert team ensures your indoor
             environment remains cool, clean, and energy-efficient throughout the year.

@@ -139,7 +139,7 @@ const DuctWorkServicesPage = () => {
             Duct Work Services
           </h1>
           <p className="text-base md:text-lg lg:text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
-            At S T HVAC Sales & Services, We specialize in the design, fabrication, installation, and maintenance of high-quality
+            At S T HVAC, we specialize in the design, fabrication, installation, and maintenance of high-quality
             duct systems for HVAC and ventilation applications. Our ductwork solutions ensure
             efficient airflow, temperature control, and energy savings for residential, commercial,
             and industrial spaces.

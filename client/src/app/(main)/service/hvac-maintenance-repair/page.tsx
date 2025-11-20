@@ -101,7 +101,7 @@ const HVACMaintenanceRepairPage = () => {
             HVAC Maintenance & Repair Services
           </h1>
           <p className="text-base md:text-lg lg:text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
-            We provide comprehensive HVAC maintenance and repair services to ensure your heating,
+            At S T HVAC, we provide comprehensive HVAC maintenance and repair services to ensure your heating,
             ventilation, and air conditioning systems operate efficiently, safely, and reliably
             throughout the year. Our expert technicians help extend the life of your equipment,
             reduce energy costs, prevent unexpected breakdowns, and create a comfortable indoor environment.
