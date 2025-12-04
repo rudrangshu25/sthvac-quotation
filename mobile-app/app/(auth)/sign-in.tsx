@@ -8,6 +8,7 @@ import {
   ScrollView,
   View,
   Image,
+  Alert,
 } from 'react-native';
 import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -15,6 +16,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { ThemedView } from '@/components/themed-view';
 import { ThemedText } from '@/components/themed-text';
 import { useThemeColor } from '@/hooks/use-theme-color';
+import { login } from '@/services/authService';
 
 export default function LoginScreen() {
   const [email, setEmail] = useState('');
@@ -29,18 +31,42 @@ export default function LoginScreen() {
 
   const handleLogin = async () => {
     if (!email || !password) {
-      alert('Please fill in all fields');
+      Alert.alert('Validation Error', 'Please fill in all fields');
+      return;
+    }
+
+    // Basic email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      Alert.alert('Validation Error', 'Please enter a valid email address');
       return;
     }
 
     setIsLoading(true);
     
-    // Simulate API call
-    setTimeout(() => {
+    try {
+      const response = await login({ email: email.trim(), password });
+      
+      // Login successful
+      Alert.alert(
+        'Success',
+        `Welcome back, ${response.employee.name}!`,
+        [
+          {
+            text: 'OK',
+            onPress: () => router.replace('/(root)' as any),
+          },
+        ]
+      );
+    } catch (error: any) {
+      // Login failed
+      Alert.alert(
+        'Login Failed',
+        error.message || 'Unable to login. Please check your credentials and try again.'
+      );
+    } finally {
       setIsLoading(false);
-      // Navigate to main app after successful login
-      router.replace('/(tabs)');
-    }, 1500);
+    }
   };
 
   const handleForgotPassword = () => {
@@ -194,7 +220,7 @@ export default function LoginScreen() {
               <ThemedText style={styles.signupText}>
                 Don't have an account?{' '}
               </ThemedText>
-              <TouchableOpacity>
+              <TouchableOpacity onPress={() => router.push('/(auth)/sign-up')}>
                 <ThemedText style={[styles.signupLink, { color: tintColor }]}>
                   Sign Up
                 </ThemedText>

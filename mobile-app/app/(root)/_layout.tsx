@@ -1,0 +1,30 @@
+import { Stack, Redirect } from 'expo-router';
+import { useAuth } from '@/contexts/AuthContext';
+import { View, ActivityIndicator } from 'react-native';
+import { useThemeColor } from '@/hooks/use-theme-color';
+
+export default function RootLayout() {
+  const { isAuthenticated, isLoading } = useAuth();
+  const tintColor = useThemeColor({}, 'tint');
+
+  // Show loading spinner while checking auth status
+  if (isLoading) {
+    return (
+      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+        <ActivityIndicator size="large" color={tintColor} />
+      </View>
+    );
+  }
+
+  // If user is not authenticated, redirect to sign-in
+  if (!isAuthenticated) {
+    return <Redirect href="/(auth)/sign-in" />;
+  }
+
+  // Show protected screens
+  return (
+    <Stack screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="index" />
+    </Stack>
+  );
+}
