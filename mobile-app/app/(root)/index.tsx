@@ -8,6 +8,7 @@ import {
   RefreshControl,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
 import { useAuth } from '@/contexts/AuthContext';
 import { ThemedView } from '@/components/themed-view';
 import { ThemedText } from '@/components/themed-text';
@@ -100,11 +101,12 @@ export default function HomeScreen() {
           <View style={styles.quickActionsGrid}>
             <TouchableOpacity
               style={[styles.actionCard, { borderColor: iconColor }]}
+              onPress={() => router.push('/(root)/buisness-info')}
             >
               <View style={[styles.actionIcon, { backgroundColor: tintColor }]}>
-                <Ionicons name="calendar-outline" size={28} color="#fff" />
+                <Ionicons name="business-outline" size={28} color="#fff" />
               </View>
-              <ThemedText style={styles.actionTitle}>Schedule</ThemedText>
+              <ThemedText style={styles.actionTitle}>Business Info</ThemedText>
             </TouchableOpacity>
 
             <TouchableOpacity

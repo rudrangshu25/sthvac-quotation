@@ -16,9 +16,10 @@ import { Ionicons } from '@expo/vector-icons';
 import { ThemedView } from '@/components/themed-view';
 import { ThemedText } from '@/components/themed-text';
 import { useThemeColor } from '@/hooks/use-theme-color';
-import { login } from '@/services/authService';
+import { useAuth } from '@/contexts/AuthContext';
 
 export default function LoginScreen() {
+  const { login } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -43,21 +44,12 @@ export default function LoginScreen() {
     }
 
     setIsLoading(true);
-    
+
     try {
-      const response = await login({ email: email.trim(), password });
-      
-      // Login successful
-      Alert.alert(
-        'Success',
-        `Welcome back, ${response.employee.name}!`,
-        [
-          {
-            text: 'OK',
-            onPress: () => router.replace('/(root)' as any),
-          },
-        ]
-      );
+      await login(email.trim(), password);
+
+      // Login successful - navigation will happen automatically via AuthContext
+      // The (auth) layout will redirect to (root) when isAuthenticated becomes true
     } catch (error: any) {
       // Login failed
       Alert.alert(
