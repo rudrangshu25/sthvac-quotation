@@ -30,14 +30,14 @@ export default function HomeScreen() {
   };
 
   const discoverItems = [
-    { id: 1, title: 'Quotation', subtitle: 'Manage all quotations', icon: 'document-text' },
-    { id: 2, title: 'Invoice', subtitle: 'Manage all invoices', icon: 'receipt' },
-    { id: 3, title: 'Purchase Order', subtitle: 'Manage all purchase orders', icon: 'cart' },
-    { id: 4, title: 'Proforma Invoice', subtitle: 'Manage all proforma invoices', icon: 'document' },
-    { id: 5, title: 'Delivery Note', subtitle: 'Manage all delivery notes / challans', icon: 'car' },
-    { id: 6, title: 'Receipt', subtitle: 'Manage all receipts', icon: 'card' },
-    { id: 7, title: 'Settings', subtitle: 'Manage app settings', icon: 'settings' },
-    { id: 8, title: 'Contact Us', subtitle: 'Get in touch with us', icon: 'mail' },
+    { id: 1, title: 'Quotation', subtitle: 'Manage all quotations', icon: 'document-text', route: null },
+    { id: 2, title: 'Invoice', subtitle: 'Manage all invoices', icon: 'receipt', route: null },
+    { id: 3, title: 'Purchase Order', subtitle: 'Manage all purchase orders', icon: 'cart', route: null },
+    { id: 4, title: 'Proforma Invoice', subtitle: 'Manage all proforma invoices', icon: 'document', route: null },
+    { id: 5, title: 'Delivery Note', subtitle: 'Manage all delivery notes / challans', icon: 'car', route: null },
+    { id: 6, title: 'Receipt', subtitle: 'Manage all receipts', icon: 'card', route: null },
+    { id: 7, title: 'Settings', subtitle: 'Manage app settings', icon: 'settings', route: '/(root)/settings' },
+    { id: 8, title: 'Contact Us', subtitle: 'Get in touch with us', icon: 'mail', route: null },
   ];
 
   return (
@@ -65,7 +65,10 @@ export default function HomeScreen() {
             <TouchableOpacity style={styles.headerIconButton}>
               <Ionicons name="logo-youtube" size={24} color="#FF0000" />
             </TouchableOpacity>
-            <TouchableOpacity style={styles.headerIconButton}>
+            <TouchableOpacity 
+              style={styles.headerIconButton}
+              onPress={() => router.push('/(root)/settings')}
+            >
               <Ionicons name="settings-outline" size={24} color={iconColor} />
             </TouchableOpacity>
           </View>
@@ -110,6 +113,7 @@ export default function HomeScreen() {
               <TouchableOpacity
                 key={item.id}
                 style={styles.discoverCard}
+                onPress={() => item.route && router.push(item.route as any)}
               >
                 <View style={[styles.discoverIconContainer, { backgroundColor: '#333' }]}>
                   <Ionicons name={item.icon as any} size={24} color="#fff" />

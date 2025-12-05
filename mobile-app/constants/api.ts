@@ -14,7 +14,7 @@ const getBaseUrl = (): string => {
   // Development URLs based on platform
   if (Platform.OS === 'android') {
     // Android emulator uses 10.0.2.2 to access host machine's localhost
-    return 'http://10.0.2.2:5000';
+    return 'http://192.168.29.76:5000';
   }
 
   // For iOS simulator and web, localhost works fine
