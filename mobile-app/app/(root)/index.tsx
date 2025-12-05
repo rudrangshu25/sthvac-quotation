@@ -4,7 +4,6 @@ import {
   View,
   ScrollView,
   TouchableOpacity,
-  Image,
   RefreshControl,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -25,15 +24,21 @@ export default function HomeScreen() {
 
   const onRefresh = async () => {
     setRefreshing(true);
-    // Add refresh logic here
     setTimeout(() => {
       setRefreshing(false);
     }, 2000);
   };
 
-  const handleLogout = () => {
-    logout();
-  };
+  const discoverItems = [
+    { id: 1, title: 'Quotation', subtitle: 'Manage all quotations', icon: 'document-text' },
+    { id: 2, title: 'Invoice', subtitle: 'Manage all invoices', icon: 'receipt' },
+    { id: 3, title: 'Purchase Order', subtitle: 'Manage all purchase orders', icon: 'cart' },
+    { id: 4, title: 'Proforma Invoice', subtitle: 'Manage all proforma invoices', icon: 'document' },
+    { id: 5, title: 'Delivery Note', subtitle: 'Manage all delivery notes / challans', icon: 'car' },
+    { id: 6, title: 'Receipt', subtitle: 'Manage all receipts', icon: 'card' },
+    { id: 7, title: 'Settings', subtitle: 'Manage app settings', icon: 'settings' },
+    { id: 8, title: 'Contact Us', subtitle: 'Get in touch with us', icon: 'mail' },
+  ];
 
   return (
     <ThemedView style={styles.container}>
@@ -50,159 +55,69 @@ export default function HomeScreen() {
         {/* Header */}
         <View style={styles.header}>
           <View style={styles.headerLeft}>
-            <View style={[styles.avatar, { backgroundColor: tintColor }]}>
-              <ThemedText style={styles.avatarText}>
-                {user?.name?.charAt(0).toUpperCase() || 'U'}
-              </ThemedText>
-            </View>
-            <View style={styles.headerInfo}>
-              <ThemedText type="subtitle" style={styles.greeting}>
-                Welcome back!
-              </ThemedText>
+            <View>
+              <ThemedText style={styles.welcomeText}>Welcome</ThemedText>
               <ThemedText style={styles.userName}>{user?.name || 'User'}</ThemedText>
+ 
             </View>
           </View>
-          <TouchableOpacity
-            style={[styles.logoutButton, { backgroundColor: tintColor }]}
-            onPress={handleLogout}
-          >
-            <Ionicons name="log-out-outline" size={24} color="#fff" />
+          <View style={styles.headerRight}>
+            <TouchableOpacity style={styles.headerIconButton}>
+              <Ionicons name="logo-youtube" size={24} color="#FF0000" />
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.headerIconButton}>
+              <Ionicons name="settings-outline" size={24} color={iconColor} />
+            </TouchableOpacity>
+          </View>
+        </View>
+
+        {/* Top Navigation */}
+        <View style={styles.topNavigation}>
+          <TouchableOpacity style={styles.navItem} onPress={() => router.push('/(root)/buisness-info')}>
+            <View style={[styles.navIconContainer, { backgroundColor: '#f5f5f5' }]}>
+              <Ionicons name="business" size={28} color="#333" />
+            </View>
+            <ThemedText style={styles.navLabel}>BUSINESS</ThemedText>
+          </TouchableOpacity>
+
+          <TouchableOpacity style={styles.navItem}>
+            <View style={[styles.navIconContainer, { backgroundColor: '#f5f5f5' }]}>
+              <Ionicons name="person" size={28} color="#333" />
+            </View>
+            <ThemedText style={styles.navLabel}>CUSTOMER</ThemedText>
+          </TouchableOpacity>
+
+          <TouchableOpacity style={styles.navItem}>
+            <View style={[styles.navIconContainer, { backgroundColor: '#f5f5f5' }]}>
+              <Ionicons name="cube" size={28} color="#333" />
+            </View>
+            <ThemedText style={styles.navLabel}>PRODUCT</ThemedText>
+          </TouchableOpacity>
+
+          <TouchableOpacity style={styles.navItem}>
+            <View style={[styles.navIconContainer, { backgroundColor: '#f5f5f5' }]}>
+              <Ionicons name="calendar" size={28} color="#333" />
+            </View>
+            <ThemedText style={styles.navLabel}>TERMS</ThemedText>
           </TouchableOpacity>
         </View>
 
-        {/* Welcome Card */}
-        <View style={[styles.card, styles.welcomeCard]}>
-          <View style={[styles.cardIcon, { backgroundColor: tintColor }]}>
-            <Ionicons name="snow-outline" size={40} color="#fff" />
-          </View>
-          <ThemedText type="title" style={styles.cardTitle}>
-            ST HVAC Services
-          </ThemedText>
-          <ThemedText style={styles.cardSubtitle}>
-            Heating, Ventilation & Air Conditioning
-          </ThemedText>
-          <View style={styles.statsContainer}>
-            <View style={styles.statItem}>
-              <ThemedText style={styles.statNumber}>25+</ThemedText>
-              <ThemedText style={styles.statLabel}>Years Experience</ThemedText>
-            </View>
-            <View style={styles.statItem}>
-              <ThemedText style={styles.statNumber}>1000+</ThemedText>
-              <ThemedText style={styles.statLabel}>Happy Clients</ThemedText>
-            </View>
-          </View>
-        </View>
-
-        {/* Quick Actions */}
+        {/* Discover Section */}
         <View style={styles.section}>
-          <ThemedText type="subtitle" style={styles.sectionTitle}>
-            Quick Actions
-          </ThemedText>
-          <View style={styles.quickActionsGrid}>
-            <TouchableOpacity
-              style={[styles.actionCard, { borderColor: iconColor }]}
-              onPress={() => router.push('/(root)/buisness-info')}
-            >
-              <View style={[styles.actionIcon, { backgroundColor: tintColor }]}>
-                <Ionicons name="business-outline" size={28} color="#fff" />
-              </View>
-              <ThemedText style={styles.actionTitle}>Business Info</ThemedText>
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              style={[styles.actionCard, { borderColor: iconColor }]}
-            >
-              <View style={[styles.actionIcon, { backgroundColor: tintColor }]}>
-                <Ionicons name="clipboard-outline" size={28} color="#fff" />
-              </View>
-              <ThemedText style={styles.actionTitle}>Tasks</ThemedText>
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              style={[styles.actionCard, { borderColor: iconColor }]}
-            >
-              <View style={[styles.actionIcon, { backgroundColor: tintColor }]}>
-                <Ionicons name="document-text-outline" size={28} color="#fff" />
-              </View>
-              <ThemedText style={styles.actionTitle}>Reports</ThemedText>
-            </TouchableOpacity>
-
-            <TouchableOpacity
-              style={[styles.actionCard, { borderColor: iconColor }]}
-            >
-              <View style={[styles.actionIcon, { backgroundColor: tintColor }]}>
-                <Ionicons name="people-outline" size={28} color="#fff" />
-              </View>
-              <ThemedText style={styles.actionTitle}>Team</ThemedText>
-            </TouchableOpacity>
-          </View>
-        </View>
-
-        {/* Employee Info */}
-        <View style={styles.section}>
-          <ThemedText type="subtitle" style={styles.sectionTitle}>
-            Your Information
-          </ThemedText>
-          <View style={[styles.card, styles.infoCard]}>
-            <View style={styles.infoRow}>
-              <View style={styles.infoItem}>
-                <Ionicons name="mail-outline" size={20} color={iconColor} />
-                <View style={styles.infoTextContainer}>
-                  <ThemedText style={styles.infoLabel}>Email</ThemedText>
-                  <ThemedText style={styles.infoValue}>{user?.email}</ThemedText>
+          <ThemedText style={styles.sectionTitle}>Discover</ThemedText>
+          <View style={styles.discoverGrid}>
+            {discoverItems.map((item) => (
+              <TouchableOpacity
+                key={item.id}
+                style={styles.discoverCard}
+              >
+                <View style={[styles.discoverIconContainer, { backgroundColor: '#333' }]}>
+                  <Ionicons name={item.icon as any} size={24} color="#fff" />
                 </View>
-              </View>
-            </View>
-
-            <View style={styles.infoRow}>
-              <View style={styles.infoItem}>
-                <Ionicons name="id-card-outline" size={20} color={iconColor} />
-                <View style={styles.infoTextContainer}>
-                  <ThemedText style={styles.infoLabel}>Employee ID</ThemedText>
-                  <ThemedText style={styles.infoValue}>{user?.employeeId}</ThemedText>
-                </View>
-              </View>
-            </View>
-
-            {user?.department && (
-              <View style={styles.infoRow}>
-                <View style={styles.infoItem}>
-                  <Ionicons name="business-outline" size={20} color={iconColor} />
-                  <View style={styles.infoTextContainer}>
-                    <ThemedText style={styles.infoLabel}>Department</ThemedText>
-                    <ThemedText style={styles.infoValue}>{user.department}</ThemedText>
-                  </View>
-                </View>
-              </View>
-            )}
-
-            <View style={styles.infoRow}>
-              <View style={styles.infoItem}>
-                <Ionicons name="shield-checkmark-outline" size={20} color={iconColor} />
-                <View style={styles.infoTextContainer}>
-                  <ThemedText style={styles.infoLabel}>Role</ThemedText>
-                  <ThemedText style={styles.infoValue}>
-                    {user?.role ? user.role.charAt(0).toUpperCase() + user.role.slice(1) : 'Employee'}
-                  </ThemedText>
-                </View>
-              </View>
-            </View>
-          </View>
-        </View>
-
-        {/* Recent Activity */}
-        <View style={styles.section}>
-          <ThemedText type="subtitle" style={styles.sectionTitle}>
-            Recent Activity
-          </ThemedText>
-          <View style={[styles.card, styles.activityCard]}>
-            <View style={styles.activityItem}>
-              <View style={[styles.activityDot, { backgroundColor: tintColor }]} />
-              <View style={styles.activityContent}>
-                <ThemedText style={styles.activityTitle}>Account Created</ThemedText>
-                <ThemedText style={styles.activityTime}>Welcome to ST HVAC!</ThemedText>
-              </View>
-            </View>
+                <ThemedText style={styles.discoverTitle}>{item.title}</ThemedText>
+                <ThemedText style={styles.discoverSubtitle}>{item.subtitle}</ThemedText>
+              </TouchableOpacity>
+            ))}
           </View>
         </View>
       </ScrollView>
@@ -215,177 +130,108 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   scrollContent: {
-    paddingVertical: 20,
+    paddingBottom: 20,
   },
   header: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingHorizontal: 24,
-    marginBottom: 24,
+    paddingHorizontal: 20,
+    paddingTop: 60,
+    paddingBottom: 20,
   },
   headerLeft: {
-    flexDirection: 'row',
-    alignItems: 'center',
     flex: 1,
   },
-  avatar: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginRight: 16,
-  },
-  avatarText: {
-    color: '#fff',
-    fontSize: 24,
+  welcomeText: {
+    fontSize: 28,
     fontWeight: 'bold',
-  },
-  headerInfo: {
-    flex: 1,
-  },
-  greeting: {
-    fontSize: 16,
-    marginBottom: 4,
+    marginBottom: 2,
   },
   userName: {
-    fontSize: 20,
+    fontSize: 16,
     fontWeight: '600',
+    marginBottom: 2,
+    opacity: 0.8,
   },
-  logoutButton: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
+  companyText: {
+    fontSize: 14,
+    opacity: 0.6,
+  },
+  headerRight: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
+  headerIconButton: {
+    width: 40,
+    height: 40,
     justifyContent: 'center',
     alignItems: 'center',
   },
-  section: {
-    paddingHorizontal: 24,
-    marginBottom: 24,
-  },
-  sectionTitle: {
-    marginBottom: 16,
-  },
-  card: {
-    borderRadius: 16,
-    padding: 20,
-    marginHorizontal: 24,
-    marginBottom: 24,
-  },
-  welcomeCard: {
-    alignItems: 'center',
-  },
-  cardIcon: {
-    width: 80,
-    height: 80,
-    borderRadius: 20,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginBottom: 16,
-  },
-  cardTitle: {
-    marginBottom: 8,
-    textAlign: 'center',
-  },
-  cardSubtitle: {
-    opacity: 0.7,
-    textAlign: 'center',
-    marginBottom: 24,
-  },
-  statsContainer: {
+  topNavigation: {
     flexDirection: 'row',
     justifyContent: 'space-around',
-    width: '100%',
-    paddingTop: 16,
-    borderTopWidth: 1,
-    borderTopColor: 'rgba(128, 128, 128, 0.2)',
+    paddingHorizontal: 16,
+    paddingVertical: 20,
+    marginBottom: 10,
   },
-  statItem: {
+  navItem: {
+    alignItems: 'center',
+    gap: 8,
+  },
+  navIconContainer: {
+    width: 60,
+    height: 60,
+    borderRadius: 16,
+    justifyContent: 'center',
     alignItems: 'center',
   },
-  statNumber: {
-    fontSize: 24,
-    fontWeight: 'bold',
-    marginBottom: 4,
+  navLabel: {
+    fontSize: 10,
+    fontWeight: '600',
+    letterSpacing: 0.5,
   },
-  statLabel: {
-    fontSize: 12,
-    opacity: 0.7,
+  section: {
+    paddingHorizontal: 20,
   },
-  quickActionsGrid: {
+  sectionTitle: {
+    fontSize: 20,
+    fontWeight: '600',
+    marginBottom: 16,
+  },
+  discoverGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: 16,
   },
-  actionCard: {
+  discoverCard: {
     width: '47%',
-    borderWidth: 1,
+    backgroundColor: '#fff',
     borderRadius: 16,
-    padding: 20,
-    alignItems: 'center',
+    padding: 16,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+    elevation: 3,
   },
-  actionIcon: {
-    width: 56,
-    height: 56,
-    borderRadius: 14,
+  discoverIconContainer: {
+    width: 48,
+    height: 48,
+    borderRadius: 12,
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 12,
   },
-  actionTitle: {
-    fontSize: 14,
+  discoverTitle: {
+    fontSize: 16,
     fontWeight: '600',
+    marginBottom: 4,
   },
-  infoCard: {
-    gap: 16,
-  },
-  infoRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  infoItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    flex: 1,
-  },
-  infoTextContainer: {
-    marginLeft: 12,
-    flex: 1,
-  },
-  infoLabel: {
+  discoverSubtitle: {
     fontSize: 12,
-    opacity: 0.7,
-    marginBottom: 4,
-  },
-  infoValue: {
-    fontSize: 16,
-    fontWeight: '500',
-  },
-  activityCard: {
-    gap: 16,
-  },
-  activityItem: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-  },
-  activityDot: {
-    width: 12,
-    height: 12,
-    borderRadius: 6,
-    marginTop: 4,
-    marginRight: 12,
-  },
-  activityContent: {
-    flex: 1,
-  },
-  activityTitle: {
-    fontSize: 16,
-    fontWeight: '500',
-    marginBottom: 4,
-  },
-  activityTime: {
-    fontSize: 14,
-    opacity: 0.7,
+    opacity: 0.6,
+    lineHeight: 16,
   },
 });
