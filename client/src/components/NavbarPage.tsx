@@ -324,16 +324,6 @@ const NavbarPage: React.FC = () => {
                     <MobileNavItem key={idx} item={item} />
                   ))}
                 </nav>
-
-                <div className="mt-8">
-                  <Link
-                    href="/"
-                    className="block w-full text-center bg-[#272fcc] hover:bg-blue-800 text-white py-3 font-semibold transition-colors rounded-md"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                  >
-                    Get A Quote
-                  </Link>
-                </div>
               </div>
             </motion.aside>
 

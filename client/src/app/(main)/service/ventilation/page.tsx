@@ -125,7 +125,7 @@ const VentilationServicesPage = () => {
               className="bg-white rounded-lg p-6 md:p-8 hover:shadow-lg transition-all duration-300 border border-gray-100 md:border-none"
             >
               {/* Number */}
-              <div className="text-5xl md:text-7xl font-serif font-light text-gray-200 mb-6 md:mb-8">
+              <div className="text-5xl md:text-7xl font-serif font-light text-blue-300 mb-6 md:mb-8">
                 {service.number}
               </div>
 
@@ -137,7 +137,7 @@ const VentilationServicesPage = () => {
               {/* Details */}
               <ul className="space-y-3 md:space-y-4">
                 {service.details.map((detail, idx) => (
-                  <li key={idx} className="text-gray-600 flex items-start text-sm leading-relaxed">
+                  <li key={idx} className="text-gray-600 flex items-start text-base md:text-lg leading-relaxed">
                     <span className="mr-3 text-gray-400 mt-1">•</span>
                     <span className="text-gray-500">{detail}</span>
                   </li>
