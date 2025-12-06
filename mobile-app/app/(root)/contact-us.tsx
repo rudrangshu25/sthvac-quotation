@@ -16,8 +16,8 @@ export default function ContactUsScreen() {
   const iconColor = useThemeColor({}, 'icon');
 
   const handleWhatsApp = () => {
-    const phoneNumber = '919510962986'; // Remove + and spaces
-    const message = 'Hello, I need help with a project';
+    const phoneNumber = "918240792802";
+    const message = 'Hello, I need help with problems related to Quotation Maker App.';
     const url = `whatsapp://send?phone=${phoneNumber}&text=${encodeURIComponent(message)}`;
     Linking.openURL(url).catch(() => {
       alert('Make sure WhatsApp is installed on your device');
@@ -25,7 +25,7 @@ export default function ContactUsScreen() {
   };
 
   const handleCall = () => {
-    Linking.openURL('tel:+919510962986');
+    Linking.openURL("tel:+918240792802");
   };
 
   const handleEmail = () => {
@@ -35,12 +35,12 @@ export default function ContactUsScreen() {
   return (
     <ThemedView style={styles.container}>
       {/* Header */}
-      <View style={[styles.header, { backgroundColor: '#333' }]}>
+      <View style={[styles.header, { backgroundColor: "#fff" }]}>
         <TouchableOpacity
           style={styles.backButton}
           onPress={() => router.back()}
         >
-          <Ionicons name="arrow-back" size={24} color="#fff" />
+          <Ionicons name="arrow-back" size={24} color="#000" />
         </TouchableOpacity>
         <ThemedText style={styles.headerTitle}>Contact Us</ThemedText>
         <View style={styles.placeholder} />
@@ -60,7 +60,8 @@ export default function ContactUsScreen() {
             </ThemedText>
 
             <ThemedText style={styles.description}>
-              For any custom requirement or any issues related to the app, Please contact us.
+              For any custom requirement or any issues related to the app,
+              Please contact us.
             </ThemedText>
 
             {/* Support PIN Button */}
@@ -76,20 +77,26 @@ export default function ContactUsScreen() {
               onPress={handleWhatsApp}
             >
               <ThemedText style={styles.chatButtonText}>Let's Chat</ThemedText>
-              <Ionicons name="logo-whatsapp" size={24} color="#fff" style={styles.whatsappIcon} />
+              <Ionicons
+                name="logo-whatsapp"
+                size={24}
+                color="#fff"
+                style={styles.whatsappIcon}
+              />
             </TouchableOpacity>
 
             {/* Company Info */}
             <View style={styles.companyInfo}>
-              <ThemedText style={styles.companyName}>Praxinfo</ThemedText>
+              <ThemedText style={styles.companyName}>
+                Quotation Maker
+              </ThemedText>
 
               {/* Phone */}
-              <TouchableOpacity
-                style={styles.contactItem}
-                onPress={handleCall}
-              >
+              <TouchableOpacity style={styles.contactItem} onPress={handleCall}>
                 <Ionicons name="call" size={20} color={iconColor} />
-                <ThemedText style={styles.contactText}>+919510962986</ThemedText>
+                <ThemedText style={styles.contactText}>
+                  +918240792802
+                </ThemedText>
               </TouchableOpacity>
 
               {/* Email */}
@@ -98,7 +105,9 @@ export default function ContactUsScreen() {
                 onPress={handleEmail}
               >
                 <Ionicons name="mail" size={20} color={iconColor} />
-                <ThemedText style={styles.contactText}>support@quotationmaker.app</ThemedText>
+                <ThemedText style={styles.contactText}>
+                  support@quotationmaker.app
+                </ThemedText>
               </TouchableOpacity>
             </View>
           </View>
@@ -110,7 +119,9 @@ export default function ContactUsScreen() {
               <View style={styles.phoneMockup}>
                 <View style={styles.phoneNotch} />
                 <View style={styles.phoneScreen}>
-                  <ThemedText style={styles.phoneTitle}>Get in touch</ThemedText>
+                  <ThemedText style={styles.phoneTitle}>
+                    Get in touch
+                  </ThemedText>
                   <View style={styles.phoneLine} />
                   <View style={styles.phoneLine} />
                   <View style={styles.phoneLine} />
@@ -151,7 +162,7 @@ const styles = StyleSheet.create({
     paddingTop: 50,
     paddingBottom: 16,
     elevation: 4,
-    shadowColor: '#000',
+    shadowColor: '#fff',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
@@ -162,7 +173,7 @@ const styles = StyleSheet.create({
   headerTitle: {
     fontSize: 20,
     fontWeight: '600',
-    color: '#fff',
+    color: '#000',
   },
   placeholder: {
     width: 40,
