@@ -26,7 +26,10 @@ export default function RootLayout() {
     <Stack screenOptions={{ headerShown: false }}>
       <Stack.Screen name="index" />
       <Stack.Screen name="buisness-info" />
+      <Stack.Screen name="profile" />
       <Stack.Screen name="settings" />
+      <Stack.Screen name="customers" />
+      <Stack.Screen name="add-customer" />
     </Stack>
   );
 }

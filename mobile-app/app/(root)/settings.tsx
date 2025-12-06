@@ -33,7 +33,7 @@ export default function SettingsScreen() {
   const textColor = useThemeColor({}, 'text');
   const tintColor = useThemeColor({}, 'tint');
   const iconColor = useThemeColor({}, 'icon');
-  const borderColor = useThemeColor({}, 'border') || '#e5e7eb';
+  const borderColor = '#e5e7eb';
 
   const handleLogout = () => {
     Alert.alert(
@@ -71,7 +71,7 @@ export default function SettingsScreen() {
           label: 'Profile',
           icon: 'person-outline',
           onPress: () => {
-            Alert.alert('Coming Soon', 'Profile page will be available soon.');
+            router.push('/(root)/profile');
           },
         },
         {

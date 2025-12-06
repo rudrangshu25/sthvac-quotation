@@ -83,7 +83,7 @@ export default function HomeScreen() {
             <ThemedText style={styles.navLabel}>BUSINESS</ThemedText>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.navItem}>
+          <TouchableOpacity style={styles.navItem} onPress={() => router.push('/(root)/customers')}>
             <View style={[styles.navIconContainer, { backgroundColor: '#f5f5f5' }]}>
               <Ionicons name="person" size={28} color="#333" />
             </View>

@@ -15,9 +15,10 @@ import { Ionicons } from '@expo/vector-icons';
 import { ThemedView } from '@/components/themed-view';
 import { ThemedText } from '@/components/themed-text';
 import { useThemeColor } from '@/hooks/use-theme-color';
-import { register } from '@/services/authService';
+import { useAuth } from '@/contexts/AuthContext';
 
 export default function SignUpScreen() {
+  const { register } = useAuth();
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -81,7 +82,7 @@ export default function SignUpScreen() {
     setIsLoading(true);
 
     try {
-      const response = await register({
+      await register({
         name: fullName.trim(),
         email: email.trim(),
         password,
@@ -90,10 +91,10 @@ export default function SignUpScreen() {
         department: department.trim() || undefined,
       });
 
-      // Registration successful
+      // Registration successful - AuthContext will handle state update
       Alert.alert(
         'Success',
-        `Welcome to ST HVAC, ${response.employee.name}! Your account has been created successfully.`,
+        `Welcome to ST HVAC! Your account has been created successfully.`,
         [
           {
             text: 'OK',
