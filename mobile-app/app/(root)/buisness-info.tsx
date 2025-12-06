@@ -125,9 +125,9 @@ export default function BusinessInfoScreen() {
   return (
     <ThemedView style={styles.container}>
       {/* Header */}
-      <View style={[styles.header, { backgroundColor: '#1A1A1A' }]}>
+      <View style={[styles.header, { backgroundColor: '#fff' }]}>
         <TouchableOpacity onPress={() => router.back()} style={styles.backButton}>
-          <Ionicons name="arrow-back" size={24} color="#fff" />
+          <Ionicons name="arrow-back" size={24} color={textColor} />
         </TouchableOpacity>
         <ThemedText style={styles.headerTitle}>Business Info</ThemedText>
         <View style={styles.headerSpacer} />
@@ -277,7 +277,7 @@ const styles = StyleSheet.create({
   headerTitle: {
     fontSize: 20,
     fontWeight: '600',
-    color: '#fff',
+    color: '#333',
   },
   headerSpacer: {
     width: 40,
