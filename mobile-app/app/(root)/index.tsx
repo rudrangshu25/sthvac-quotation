@@ -74,7 +74,7 @@ export default function HomeScreen() {
     { id: 5, title: 'Delivery Note', subtitle: 'Manage all delivery notes / challans', icon: 'car', route: null },
     { id: 6, title: 'Receipt', subtitle: 'Manage all receipts', icon: 'card', route: null },
     { id: 7, title: 'Settings', subtitle: 'Manage app settings', icon: 'settings', route: '/(root)/settings' },
-    { id: 8, title: 'Contact Us', subtitle: 'Get in touch with us', icon: 'mail', route: null },
+    { id: 8, title: 'Contact Us', subtitle: 'Get in touch with us', icon: 'mail', route: '/(root)/contact-us' },
   ];
 
   return (
@@ -134,7 +134,7 @@ export default function HomeScreen() {
             <ThemedText style={styles.navLabel}>PRODUCT</ThemedText>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.navItem}>
+          <TouchableOpacity style={styles.navItem} onPress={() => router.push('/(root)/terms')}>
             <View style={[styles.navIconContainer, { backgroundColor: '#f5f5f5' }]}>
               <Ionicons name="calendar" size={28} color="#333" />
             </View>

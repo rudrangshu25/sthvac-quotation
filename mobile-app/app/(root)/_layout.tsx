@@ -32,6 +32,9 @@ export default function RootLayout() {
       <Stack.Screen name="add-customer" />
       <Stack.Screen name="products" />
       <Stack.Screen name="add-product" />
+      <Stack.Screen name="terms" />
+      <Stack.Screen name="add-terms" />
+      <Stack.Screen name="contact-us" />
     </Stack>
   );
 }
