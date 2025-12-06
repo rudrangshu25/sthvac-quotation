@@ -1,10 +1,13 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import {
   StyleSheet,
   View,
   ScrollView,
   TouchableOpacity,
   RefreshControl,
+  BackHandler,
+  ToastAndroid,
+  Platform,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
@@ -16,11 +19,43 @@ import { useThemeColor } from '@/hooks/use-theme-color';
 export default function HomeScreen() {
   const { user, logout } = useAuth();
   const [refreshing, setRefreshing] = useState(false);
+  const backPressCount = useRef(0);
 
   const backgroundColor = useThemeColor({}, 'background');
   const textColor = useThemeColor({}, 'text');
   const tintColor = useThemeColor({}, 'tint');
   const iconColor = useThemeColor({}, 'icon');
+
+  useEffect(() => {
+    const backAction = () => {
+      if (backPressCount.current === 0) {
+        backPressCount.current = 1;
+        
+        // Show toast message
+        if (Platform.OS === 'android') {
+          ToastAndroid.show('Press back again to exit', ToastAndroid.SHORT);
+        }
+        
+        // Reset counter after 2 seconds
+        setTimeout(() => {
+          backPressCount.current = 0;
+        }, 2000);
+        
+        return true; // Prevent default back action
+      } else {
+        // Second press - exit app
+        BackHandler.exitApp();
+        return false;
+      }
+    };
+
+    const backHandler = BackHandler.addEventListener(
+      'hardwareBackPress',
+      backAction
+    );
+
+    return () => backHandler.remove();
+  }, []);
 
   const onRefresh = async () => {
     setRefreshing(true);
