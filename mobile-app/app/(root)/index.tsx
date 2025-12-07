@@ -74,7 +74,7 @@ export default function HomeScreen() {
     { id: 5, title: 'Purchase Order', subtitle: 'Manage all purchase orders', icon: 'cart', route: null },
     { id: 6, title: 'Proforma Invoice', subtitle: 'Manage all proforma invoices', icon: 'document', route: null },
     { id: 7, title: 'Delivery Note', subtitle: 'Manage all delivery notes / challans', icon: 'car', route: '/(root)/delivery-note' },
-    { id: 8, title: 'Receipt', subtitle: 'Manage all receipts', icon: 'card', route: null },
+    { id: 8, title: 'Receipt', subtitle: 'Manage all receipts', icon: 'card', route: '/(root)/receipt' },
     { id: 9, title: 'Settings', subtitle: 'Manage app settings', icon: 'settings', route: '/(root)/settings' },
     { id: 10, title: 'Contact Us', subtitle: 'Get in touch with us', icon: 'mail', route: '/(root)/contact-us' },
   ];
