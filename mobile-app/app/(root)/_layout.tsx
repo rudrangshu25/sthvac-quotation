@@ -35,6 +35,15 @@ export default function RootLayout() {
       <Stack.Screen name="terms" />
       <Stack.Screen name="add-terms" />
       <Stack.Screen name="contact-us" />
+      <Stack.Screen name="delivery-note" />
+      <Stack.Screen name="make-delivery-note" />
+      <Stack.Screen name="receipt" />
+      <Stack.Screen name="make-receipt" />
+      <Stack.Screen name="add-payment-info" />
+      <Stack.Screen name="add-purchase-order" />
+      <Stack.Screen name="add-performa-invoice" />
+      <Stack.Screen name="purchase" />
+      <Stack.Screen name="proforma" />
     </Stack>
   );
 }
