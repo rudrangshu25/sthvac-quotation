@@ -67,14 +67,16 @@ export default function HomeScreen() {
   };
 
   const discoverItems = [
-    { id: 1, title: 'Quotation', subtitle: 'Manage all quotations', icon: 'document-text', route: null },
-    { id: 2, title: 'Invoice', subtitle: 'Manage all invoices', icon: 'receipt', route: null },
-    { id: 3, title: 'Purchase Order', subtitle: 'Manage all purchase orders', icon: 'cart', route: null },
-    { id: 4, title: 'Proforma Invoice', subtitle: 'Manage all proforma invoices', icon: 'document', route: null },
-    { id: 5, title: 'Delivery Note', subtitle: 'Manage all delivery notes / challans', icon: 'car', route: null },
-    { id: 6, title: 'Receipt', subtitle: 'Manage all receipts', icon: 'card', route: null },
-    { id: 7, title: 'Settings', subtitle: 'Manage app settings', icon: 'settings', route: '/(root)/settings' },
-    { id: 8, title: 'Contact Us', subtitle: 'Get in touch with us', icon: 'mail', route: '/(root)/contact-us' },
+    { id: 1, title: 'Make Quotation', subtitle: 'Create quotations', icon: 'document-text', route: null },
+    { id: 2, title: 'Quotation List', subtitle: 'Manage all quotations', icon: 'documents', route: null },
+    { id: 3, title: 'Make Invoice', subtitle: 'Create invoices', icon: 'receipt', route: null },
+    { id: 4, title: 'Invoice List', subtitle: 'Manage all invoices', icon: 'receipt', route: null },
+    { id: 5, title: 'Purchase Order', subtitle: 'Manage all purchase orders', icon: 'cart', route: null },
+    { id: 6, title: 'Proforma Invoice', subtitle: 'Manage all proforma invoices', icon: 'document', route: null },
+    { id: 7, title: 'Delivery Note', subtitle: 'Manage all delivery notes / challans', icon: 'car', route: '/(root)/delivery-note' },
+    { id: 8, title: 'Receipt', subtitle: 'Manage all receipts', icon: 'card', route: null },
+    { id: 9, title: 'Settings', subtitle: 'Manage app settings', icon: 'settings', route: '/(root)/settings' },
+    { id: 10, title: 'Contact Us', subtitle: 'Get in touch with us', icon: 'mail', route: '/(root)/contact-us' },
   ];
 
   return (
