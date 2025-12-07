@@ -4,7 +4,7 @@
   "description": "ST HVAC Employee Authentication Server",
   "main": "server.ts",
   "scripts": {
-    "start": "node dist/server.js",
+    "start": "nodemon dist/server.js",
     "dev": "tsc && nodemon --exec ts-node server.ts",
     "build": "tsc",
     "test": "echo \"Error: no test specified\" && exit 1"
