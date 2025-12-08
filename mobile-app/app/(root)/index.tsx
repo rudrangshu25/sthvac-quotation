@@ -15,6 +15,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { ThemedView } from '@/components/themed-view';
 import { ThemedText } from '@/components/themed-text';
 import { useThemeColor } from '@/hooks/use-theme-color';
+import Toast from 'react-native-simple-toast';
 
 export default function HomeScreen() {
   const { user, logout } = useAuth();
@@ -36,6 +37,12 @@ export default function HomeScreen() {
           if (Platform.OS === 'android') {
             ToastAndroid.show('Press back again to exit', ToastAndroid.SHORT);
           }
+
+          if (Platform.OS === 'ios') {
+            // Example using react-native-simple-toast
+             Toast.show('Press back again to exit', Toast.SHORT);
+          }
+
           
           // Reset counter after 2 seconds
           setTimeout(() => {
@@ -67,8 +74,8 @@ export default function HomeScreen() {
   };
 
   const discoverItems = [
-    { id: 1, title: 'Make Quotation', subtitle: 'Create quotations', icon: 'document-text', route: null },
-    { id: 2, title: 'Quotation List', subtitle: 'Manage all quotations', icon: 'documents', route: null },
+    { id: 1, title: 'Make Quotation', subtitle: 'Create quotations', icon: 'document-text', route: '/(root)/make-quotation' },
+    { id: 2, title: 'Quotation List', subtitle: 'Manage all quotations', icon: 'documents', route: '/(root)/quotation-list' },
     { id: 3, title: 'Make Invoice', subtitle: 'Create invoices', icon: 'receipt', route: null },
     { id: 4, title: 'Invoice List', subtitle: 'Manage all invoices', icon: 'receipt', route: null },
     { id: 5, title: 'Purchase Order', subtitle: 'Manage all purchase orders', icon: 'cart', route: '/(root)/add-purchase-order' },

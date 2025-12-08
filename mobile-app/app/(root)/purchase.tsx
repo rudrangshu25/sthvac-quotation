@@ -15,9 +15,14 @@ import { Ionicons } from '@expo/vector-icons';
 import DateTimePicker from '@react-native-community/datetimepicker';
 
 export default function MakePurchaseOrder() {
+  const getCurrentDate = () => {
+    const today = new Date();
+    return `${String(today.getDate()).padStart(2, '0')}/${String(today.getMonth() + 1).padStart(2, '0')}/${today.getFullYear()}`;
+  };
+
   const [date, setDate] = useState(new Date());
   const [showDatePicker, setShowDatePicker] = useState(false);
-  const [purchaseOrderDate, setPurchaseOrderDate] = useState('07/12/2025');
+  const [purchaseOrderDate, setPurchaseOrderDate] = useState(getCurrentDate());
   const [purchaseOrderNo, setPurchaseOrderNo] = useState('');
   const [otherInfo, setOtherInfo] = useState('');
 
