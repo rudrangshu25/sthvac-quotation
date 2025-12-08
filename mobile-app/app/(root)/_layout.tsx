@@ -44,6 +44,10 @@ export default function RootLayout() {
       <Stack.Screen name="add-performa-invoice" />
       <Stack.Screen name="purchase" />
       <Stack.Screen name="proforma" />
+      <Stack.Screen name="make-quotation" />
+      <Stack.Screen name="quotation-list" />
+      <Stack.Screen name="make-invoice" />
+      <Stack.Screen name="invoice-list" />
     </Stack>
   );
 }

@@ -76,8 +76,8 @@ export default function HomeScreen() {
   const discoverItems = [
     { id: 1, title: 'Make Quotation', subtitle: 'Create quotations', icon: 'document-text', route: '/(root)/make-quotation' },
     { id: 2, title: 'Quotation List', subtitle: 'Manage all quotations', icon: 'documents', route: '/(root)/quotation-list' },
-    { id: 3, title: 'Make Invoice', subtitle: 'Create invoices', icon: 'receipt', route: null },
-    { id: 4, title: 'Invoice List', subtitle: 'Manage all invoices', icon: 'receipt', route: null },
+    { id: 3, title: 'Make Invoice', subtitle: 'Create invoices', icon: 'receipt', route: '/(root)/make-invoice' },
+    { id: 4, title: 'Invoice List', subtitle: 'Manage all invoices', icon: 'receipt', route: '/(root)/invoice-list' },
     { id: 5, title: 'Purchase Order', subtitle: 'Manage all purchase orders', icon: 'cart', route: '/(root)/add-purchase-order' },
     { id: 6, title: 'Proforma Invoice', subtitle: 'Manage all proforma invoices', icon: 'document', route: '/(root)/add-performa-invoice' },
     { id: 7, title: 'Delivery Note', subtitle: 'Manage all delivery notes / challans', icon: 'car', route: '/(root)/delivery-note' },
