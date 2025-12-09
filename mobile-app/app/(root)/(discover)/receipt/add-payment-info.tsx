@@ -34,7 +34,7 @@ export default function AddPaymentInfoScreen() {
 
     // Navigate back with payment info data
     router.push({
-      pathname: '/make-receipt',
+      pathname: '/(root)/(discover)/receipt/make-receipt',
       params: {
         paymentMode,
         referenceNo,
