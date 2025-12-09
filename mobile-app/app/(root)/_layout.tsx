@@ -40,9 +40,9 @@ export default function RootLayout() {
       <Stack.Screen name="receipt" />
       <Stack.Screen name="make-receipt" />
       <Stack.Screen name="add-payment-info" />
-      <Stack.Screen name="add-purchase-order" />
+      <Stack.Screen name="purchase-order" />
       <Stack.Screen name="add-performa-invoice" />
-      <Stack.Screen name="purchase" />
+      <Stack.Screen name="make-purchase-order" />
       <Stack.Screen name="proforma" />
       <Stack.Screen name="make-quotation" />
       <Stack.Screen name="quotation-list" />

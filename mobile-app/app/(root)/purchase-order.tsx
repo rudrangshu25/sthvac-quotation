@@ -58,7 +58,7 @@ export default function PurchaseOrderScreen() {
 
   const handleCreatePurchaseOrder = () => {
     // Navigate to create purchase order screen
-    router.push('/(root)/purchase');
+    router.push('/(root)/make-purchase-order');
   };
 
   const handleViewPurchaseOrder = (order: PurchaseOrder) => {
