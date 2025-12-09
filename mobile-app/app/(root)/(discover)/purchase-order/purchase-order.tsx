@@ -14,33 +14,23 @@ import { ThemedView } from '@/components/themed-view';
 import { ThemedText } from '@/components/themed-text';
 import { useThemeColor } from '@/hooks/use-theme-color';
 
-interface Quotation {
+interface PurchaseOrder {
   id: string;
-  quotationNumber: string;
+  poNumber: string;
   customerName: string;
   companyName: string;
   date: string;
   items: number;
   totalAmount: number;
-  status: 'pending' | 'accepted' | 'rejected';
+  status: 'pending' | 'approved' | 'cancelled';
 }
 
-export default function QuotationListScreen() {
-  const [quotations, setQuotations] = useState<Quotation[]>([
-    //Sample data - replace with actual API call
-    {
-      id: '1',
-      quotationNumber: 'QT-2024-001',
-      customerName: 'John Doe',
-      companyName: 'ABC Corporation',
-      date: '2024-12-07',
-      items: 5,
-      totalAmount: 15000,
-      status: 'pending',
-    },
+export default function PurchaseOrderScreen() {
+  const [purchaseOrders, setPurchaseOrders] = useState<PurchaseOrder[]>([
+    // Sample data - replace with actual API call
   ]);
   const [searchQuery, setSearchQuery] = useState('');
-  const [filteredQuotations, setFilteredQuotations] = useState<Quotation[]>(quotations);
+  const [filteredOrders, setFilteredOrders] = useState<PurchaseOrder[]>(purchaseOrders);
   const [isLoading, setIsLoading] = useState(false);
 
   const backgroundColor = useThemeColor({}, 'background');
@@ -49,67 +39,50 @@ export default function QuotationListScreen() {
   const cardBackground = '#ffffff';
 
   useEffect(() => {
-    filterQuotations();
-  }, [searchQuery, quotations]);
+    filterPurchaseOrders();
+  }, [searchQuery, purchaseOrders]);
 
-  const filterQuotations = () => {
+  const filterPurchaseOrders = () => {
     if (searchQuery.trim() === '') {
-      setFilteredQuotations(quotations);
+      setFilteredOrders(purchaseOrders);
     } else {
-      const filtered = quotations.filter(
-        (quotation) =>
-          quotation.customerName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          quotation.companyName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          quotation.quotationNumber.toLowerCase().includes(searchQuery.toLowerCase())
+      const filtered = purchaseOrders.filter(
+        (order) =>
+          order.customerName.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          order.companyName.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          order.poNumber.toLowerCase().includes(searchQuery.toLowerCase())
       );
-      setFilteredQuotations(filtered);
+      setFilteredOrders(filtered);
     }
   };
 
-  const handleCreateQuotation = () => {
-    // Navigate to create quotation screen
-    router.push('/(root)/make-quotation');
+  const handleCreatePurchaseOrder = () => {
+    // Navigate to create purchase order screen
+    router.push('/(root)/(discover)/purchase-order/make-purchase-order');
   };
 
-  const handleViewQuotation = (quotation: Quotation) => {
-    // Navigate to view/edit quotation screen
-    Alert.alert('View Quotation', `View details for ${quotation.quotationNumber}`);
+  const handleViewPurchaseOrder = (order: PurchaseOrder) => {
+    // Navigate to view/edit purchase order screen
+    Alert.alert('View Purchase Order', `View details for ${order.poNumber}`);
   };
 
   const handleFilter = () => {
-    Alert.alert('Filter', 'Filter options: All, Pending, Accepted, Rejected');
-  };
-
-  const getStatusColor = (status: string) => {
-    switch (status) {
-      case 'accepted':
-        return '#4CAF50';
-      case 'pending':
-        return '#FF9800';
-      case 'rejected':
-        return '#F44336';
-      default:
-        return '#999';
-    }
-  };
-
-  const getStatusLabel = (status: string) => {
-    return status.charAt(0).toUpperCase() + status.slice(1);
+    Alert.alert('Filter', 'Filter options: All, Pending, Approved, Cancelled');
   };
 
   return (
     <ThemedView style={styles.container}>
       {/* Header */}
-      <View style={[styles.header, { backgroundColor: '#fff' }]}>
+      <View style={[styles.header, { backgroundColor: '#ffffff' }]}>
         <TouchableOpacity
           style={styles.backButton}
           onPress={() => router.back()}
         >
-          <Ionicons name="arrow-back" size={24} color="#333" />
+          <Ionicons name="arrow-back" size={24} color="#000000" />
         </TouchableOpacity>
-        <ThemedText style={styles.headerTitle}>Quotation</ThemedText>
+        <ThemedText style={styles.headerTitle}>Purchase Order</ThemedText>
         <TouchableOpacity style={styles.menuButton} onPress={handleFilter}>
-          <Ionicons name="funnel-outline" size={24} color="#333" />
+          <Ionicons name="funnel-outline" size={24} color="#000000" />
         </TouchableOpacity>
       </View>
 
@@ -118,69 +91,53 @@ export default function QuotationListScreen() {
         <Ionicons name="search" size={20} color="#999" style={styles.searchIcon} />
         <TextInput
           style={styles.searchInput}
-          placeholder="Search by Name, Company OR Quotation#"
+          placeholder="Search by Name, Company OR Po#"
           placeholderTextColor="#999"
           value={searchQuery}
           onChangeText={setSearchQuery}
         />
       </View>
 
-      {/* Quotations List */}
-      <ScrollView style={styles.quotationsList} contentContainerStyle={styles.scrollContent}>
+      {/* Purchase Orders List */}
+      <ScrollView style={styles.ordersList} contentContainerStyle={styles.scrollContent}>
         {isLoading ? (
           <View style={styles.loadingContainer}>
             <ActivityIndicator size="large" color={tintColor} />
           </View>
-        ) : filteredQuotations.length === 0 ? (
+        ) : filteredOrders.length === 0 ? (
           <View style={styles.emptyContainer}>
             <Ionicons name="document-text-outline" size={80} color="#ccc" />
-            <ThemedText style={styles.emptyText}>You don't have any quotation</ThemedText>
+            <ThemedText style={styles.emptyText}>You don't have any purchase order</ThemedText>
           </View>
         ) : (
-          filteredQuotations.map((quotation) => (
+          filteredOrders.map((order) => (
             <TouchableOpacity
-              key={quotation.id}
-              style={[styles.quotationCard, { backgroundColor: cardBackground }]}
-              onPress={() => handleViewQuotation(quotation)}
+              key={order.id}
+              style={[styles.orderCard, { backgroundColor: cardBackground }]}
+              onPress={() => handleViewPurchaseOrder(order)}
             >
-              <View style={styles.quotationHeader}>
-                <View style={styles.quotationHeaderLeft}>
-                  <ThemedText style={styles.quotationNumber}>{quotation.quotationNumber}</ThemedText>
-                  <View style={[styles.statusBadge, { backgroundColor: getStatusColor(quotation.status) }]}>
-                    <ThemedText style={styles.statusText}>{getStatusLabel(quotation.status)}</ThemedText>
-                  </View>
-                </View>
-                <ThemedText style={styles.quotationDate}>{quotation.date}</ThemedText>
+              <View style={styles.orderHeader}>
+                <ThemedText style={styles.orderNumber}>{order.poNumber}</ThemedText>
+                <ThemedText style={styles.orderDate}>{order.date}</ThemedText>
               </View>
 
               <View style={styles.divider} />
 
-              <View style={styles.quotationDetails}>
+              <View style={styles.orderDetails}>
                 <View style={styles.detailsLeft}>
                   <View style={styles.detailRow}>
                     <Ionicons name="person-outline" size={16} color="#666" />
-                    <ThemedText style={styles.detailText}>{quotation.customerName}</ThemedText>
+                    <ThemedText style={styles.detailText}>{order.customerName}</ThemedText>
                   </View>
                   <View style={styles.detailRow}>
                     <Ionicons name="business-outline" size={16} color="#666" />
-                    <ThemedText style={styles.detailText}>{quotation.companyName}</ThemedText>
+                    <ThemedText style={styles.detailText}>{order.companyName}</ThemedText>
                   </View>
                 </View>
                 <TouchableOpacity style={styles.viewPdfButton}>
                   <Ionicons name="document-text-outline" size={16} color="#e91e63" />
                   <ThemedText style={styles.viewPdfText}>View PDF</ThemedText>
                 </TouchableOpacity>
-              </View>
-
-              <View style={styles.quotationFooter}>
-                <View style={styles.footerItem}>
-                  <ThemedText style={styles.footerLabel}>Items</ThemedText>
-                  <ThemedText style={styles.footerValue}>{quotation.items}</ThemedText>
-                </View>
-                <View style={styles.footerItem}>
-                  <ThemedText style={styles.footerLabel}>Total</ThemedText>
-                  <ThemedText style={styles.footerValue}>₹{quotation.totalAmount.toLocaleString()}</ThemedText>
-                </View>
               </View>
             </TouchableOpacity>
           ))
@@ -190,9 +147,9 @@ export default function QuotationListScreen() {
       {/* Floating Create Button */}
       <TouchableOpacity
         style={[styles.createButton, { backgroundColor: '#e91e63' }]}
-        onPress={handleCreateQuotation}
+        onPress={handleCreatePurchaseOrder}
       >
-        <ThemedText style={styles.createButtonText}>MAKE{'\n'}QUOTATION</ThemedText>
+        <ThemedText style={styles.createButtonText}>MAKE{'\n'}PURCHASE{'\n'}ORDER</ThemedText>
       </TouchableOpacity>
     </ThemedView>
   );
@@ -217,7 +174,7 @@ const styles = StyleSheet.create({
   headerTitle: {
     fontSize: 20,
     fontWeight: '600',
-    color: '#333',
+    color: '#000000',
     flex: 1,
     textAlign: 'center',
   },
@@ -232,7 +189,7 @@ const styles = StyleSheet.create({
     marginBottom: 8,
     paddingHorizontal: 16,
     paddingVertical: 12,
-    borderRadius: 12,
+    borderRadius: 25,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
@@ -247,7 +204,7 @@ const styles = StyleSheet.create({
     fontSize: 15,
     color: '#333',
   },
-  quotationsList: {
+  ordersList: {
     flex: 1,
     paddingHorizontal: 16,
   },
@@ -272,7 +229,7 @@ const styles = StyleSheet.create({
     marginTop: 16,
     textAlign: 'center',
   },
-  quotationCard: {
+  orderCard: {
     borderRadius: 12,
     padding: 16,
     marginBottom: 12,
@@ -282,34 +239,18 @@ const styles = StyleSheet.create({
     shadowRadius: 4,
     elevation: 3,
   },
-  quotationHeader: {
+  orderHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'flex-start',
+    alignItems: 'center',
     marginBottom: 12,
   },
-  quotationHeaderLeft: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  quotationNumber: {
+  orderNumber: {
     fontSize: 16,
     fontWeight: '600',
     color: '#333',
   },
-  statusBadge: {
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    borderRadius: 4,
-  },
-  statusText: {
-    fontSize: 11,
-    fontWeight: '600',
-    color: '#fff',
-  },
-  quotationDate: {
+  orderDate: {
     fontSize: 13,
     color: '#666',
   },
@@ -318,7 +259,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#e0e0e0',
     marginBottom: 12,
   },
-  quotationDetails: {
+  orderDetails: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'flex-start',
@@ -335,27 +276,6 @@ const styles = StyleSheet.create({
   },
   detailText: {
     fontSize: 14,
-    color: '#333',
-  },
-  quotationFooter: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-    marginTop: 12,
-    paddingTop: 12,
-    borderTopWidth: 1,
-    borderTopColor: '#e0e0e0',
-  },
-  footerItem: {
-    alignItems: 'center',
-  },
-  footerLabel: {
-    fontSize: 12,
-    color: '#666',
-    marginBottom: 4,
-  },
-  footerValue: {
-    fontSize: 16,
-    fontWeight: '600',
     color: '#333',
   },
   viewPdfButton: {

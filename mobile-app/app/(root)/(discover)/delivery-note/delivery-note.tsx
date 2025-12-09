@@ -14,23 +14,33 @@ import { ThemedView } from '@/components/themed-view';
 import { ThemedText } from '@/components/themed-text';
 import { useThemeColor } from '@/hooks/use-theme-color';
 
-interface PurchaseOrder {
+interface DeliveryNote {
   id: string;
-  poNumber: string;
+  deliveryNoteNumber: string;
   customerName: string;
   companyName: string;
   date: string;
   items: number;
   totalAmount: number;
-  status: 'pending' | 'approved' | 'cancelled';
+  status: 'pending' | 'delivered' | 'cancelled';
 }
 
-export default function PurchaseOrderScreen() {
-  const [purchaseOrders, setPurchaseOrders] = useState<PurchaseOrder[]>([
-    // Sample data - replace with actual API call
+export default function DeliveryNoteScreen() {
+  const [deliveryNotes, setDeliveryNotes] = useState<DeliveryNote[]>([
+    //Sample data - replace with actual API call
+    {
+      id: '1',
+      deliveryNoteNumber: 'DN-2024-001',
+      customerName: 'John Doe',
+      companyName: 'ABC Corporation',
+      date: '2024-12-07',
+      items: 5,
+      totalAmount: 15000,
+      status: 'pending',
+    },
   ]);
   const [searchQuery, setSearchQuery] = useState('');
-  const [filteredOrders, setFilteredOrders] = useState<PurchaseOrder[]>(purchaseOrders);
+  const [filteredNotes, setFilteredNotes] = useState<DeliveryNote[]>(deliveryNotes);
   const [isLoading, setIsLoading] = useState(false);
 
   const backgroundColor = useThemeColor({}, 'background');
@@ -39,50 +49,67 @@ export default function PurchaseOrderScreen() {
   const cardBackground = '#ffffff';
 
   useEffect(() => {
-    filterPurchaseOrders();
-  }, [searchQuery, purchaseOrders]);
+    filterDeliveryNotes();
+  }, [searchQuery, deliveryNotes]);
 
-  const filterPurchaseOrders = () => {
+  const filterDeliveryNotes = () => {
     if (searchQuery.trim() === '') {
-      setFilteredOrders(purchaseOrders);
+      setFilteredNotes(deliveryNotes);
     } else {
-      const filtered = purchaseOrders.filter(
-        (order) =>
-          order.customerName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          order.companyName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          order.poNumber.toLowerCase().includes(searchQuery.toLowerCase())
+      const filtered = deliveryNotes.filter(
+        (note) =>
+          note.customerName.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          note.companyName.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          note.deliveryNoteNumber.toLowerCase().includes(searchQuery.toLowerCase())
       );
-      setFilteredOrders(filtered);
+      setFilteredNotes(filtered);
     }
   };
 
-  const handleCreatePurchaseOrder = () => {
-    // Navigate to create purchase order screen
-    router.push('/(root)/make-purchase-order');
+  const handleCreateDeliveryNote = () => {
+    // Navigate to create delivery note screen
+    router.push('/(root)/(discover)/delivery-note/make-delivery-note');
   };
 
-  const handleViewPurchaseOrder = (order: PurchaseOrder) => {
-    // Navigate to view/edit purchase order screen
-    Alert.alert('View Purchase Order', `View details for ${order.poNumber}`);
+  const handleViewDeliveryNote = (note: DeliveryNote) => {
+    // Navigate to view/edit delivery note screen
+    Alert.alert('View Delivery Note', `View details for ${note.deliveryNoteNumber}`);
   };
 
   const handleFilter = () => {
-    Alert.alert('Filter', 'Filter options: All, Pending, Approved, Cancelled');
+    Alert.alert('Filter', 'Filter options: All, Pending, Delivered, Cancelled');
+  };
+
+  const getStatusColor = (status: string) => {
+    switch (status) {
+      case 'delivered':
+        return '#4CAF50';
+      case 'pending':
+        return '#FF9800';
+      case 'cancelled':
+        return '#F44336';
+      default:
+        return '#999';
+    }
+  };
+
+  const getStatusLabel = (status: string) => {
+    return status.charAt(0).toUpperCase() + status.slice(1);
   };
 
   return (
     <ThemedView style={styles.container}>
       {/* Header */}
-      <View style={[styles.header, { backgroundColor: '#ffffff' }]}>
+      <View style={[styles.header, { backgroundColor: '#fff' }]}>
         <TouchableOpacity
           style={styles.backButton}
           onPress={() => router.back()}
         >
-          <Ionicons name="arrow-back" size={24} color="#000000" />
+          <Ionicons name="arrow-back" size={24} color="#333" />
         </TouchableOpacity>
-        <ThemedText style={styles.headerTitle}>Purchase Order</ThemedText>
+        <ThemedText style={styles.headerTitle}>Delivery Note</ThemedText>
         <TouchableOpacity style={styles.menuButton} onPress={handleFilter}>
-          <Ionicons name="funnel-outline" size={24} color="#000000" />
+          <Ionicons name="funnel-outline" size={24} color="#333" />
         </TouchableOpacity>
       </View>
 
@@ -91,53 +118,69 @@ export default function PurchaseOrderScreen() {
         <Ionicons name="search" size={20} color="#999" style={styles.searchIcon} />
         <TextInput
           style={styles.searchInput}
-          placeholder="Search by Name, Company OR Po#"
+          placeholder="Search by Name, Company OR Delivery Note#"
           placeholderTextColor="#999"
           value={searchQuery}
           onChangeText={setSearchQuery}
         />
       </View>
 
-      {/* Purchase Orders List */}
-      <ScrollView style={styles.ordersList} contentContainerStyle={styles.scrollContent}>
+      {/* Delivery Notes List */}
+      <ScrollView style={styles.notesList} contentContainerStyle={styles.scrollContent}>
         {isLoading ? (
           <View style={styles.loadingContainer}>
             <ActivityIndicator size="large" color={tintColor} />
           </View>
-        ) : filteredOrders.length === 0 ? (
+        ) : filteredNotes.length === 0 ? (
           <View style={styles.emptyContainer}>
             <Ionicons name="document-text-outline" size={80} color="#ccc" />
-            <ThemedText style={styles.emptyText}>You don't have any purchase order</ThemedText>
+            <ThemedText style={styles.emptyText}>You don't have any delivery note</ThemedText>
           </View>
         ) : (
-          filteredOrders.map((order) => (
+          filteredNotes.map((note) => (
             <TouchableOpacity
-              key={order.id}
-              style={[styles.orderCard, { backgroundColor: cardBackground }]}
-              onPress={() => handleViewPurchaseOrder(order)}
+              key={note.id}
+              style={[styles.noteCard, { backgroundColor: cardBackground }]}
+              onPress={() => handleViewDeliveryNote(note)}
             >
-              <View style={styles.orderHeader}>
-                <ThemedText style={styles.orderNumber}>{order.poNumber}</ThemedText>
-                <ThemedText style={styles.orderDate}>{order.date}</ThemedText>
+              <View style={styles.noteHeader}>
+                <View style={styles.noteHeaderLeft}>
+                  <ThemedText style={styles.noteNumber}>{note.deliveryNoteNumber}</ThemedText>
+                  <View style={[styles.statusBadge, { backgroundColor: getStatusColor(note.status) }]}>
+                    <ThemedText style={styles.statusText}>{getStatusLabel(note.status)}</ThemedText>
+                  </View>
+                </View>
+                <ThemedText style={styles.noteDate}>{note.date}</ThemedText>
               </View>
 
               <View style={styles.divider} />
 
-              <View style={styles.orderDetails}>
+              <View style={styles.noteDetails}>
                 <View style={styles.detailsLeft}>
                   <View style={styles.detailRow}>
                     <Ionicons name="person-outline" size={16} color="#666" />
-                    <ThemedText style={styles.detailText}>{order.customerName}</ThemedText>
+                    <ThemedText style={styles.detailText}>{note.customerName}</ThemedText>
                   </View>
                   <View style={styles.detailRow}>
                     <Ionicons name="business-outline" size={16} color="#666" />
-                    <ThemedText style={styles.detailText}>{order.companyName}</ThemedText>
+                    <ThemedText style={styles.detailText}>{note.companyName}</ThemedText>
                   </View>
                 </View>
                 <TouchableOpacity style={styles.viewPdfButton}>
                   <Ionicons name="document-text-outline" size={16} color="#e91e63" />
                   <ThemedText style={styles.viewPdfText}>View PDF</ThemedText>
                 </TouchableOpacity>
+              </View>
+
+              <View style={styles.noteFooter}>
+                <View style={styles.footerItem}>
+                  <ThemedText style={styles.footerLabel}>Items</ThemedText>
+                  <ThemedText style={styles.footerValue}>{note.items}</ThemedText>
+                </View>
+                <View style={styles.footerItem}>
+                  <ThemedText style={styles.footerLabel}>Total</ThemedText>
+                  <ThemedText style={styles.footerValue}>₹{note.totalAmount.toLocaleString()}</ThemedText>
+                </View>
               </View>
             </TouchableOpacity>
           ))
@@ -147,9 +190,9 @@ export default function PurchaseOrderScreen() {
       {/* Floating Create Button */}
       <TouchableOpacity
         style={[styles.createButton, { backgroundColor: '#e91e63' }]}
-        onPress={handleCreatePurchaseOrder}
+        onPress={handleCreateDeliveryNote}
       >
-        <ThemedText style={styles.createButtonText}>MAKE{'\n'}PURCHASE{'\n'}ORDER</ThemedText>
+        <ThemedText style={styles.createButtonText}>MAKE{'\n'}DELIVERY{'\n'}NOTE</ThemedText>
       </TouchableOpacity>
     </ThemedView>
   );
@@ -174,7 +217,7 @@ const styles = StyleSheet.create({
   headerTitle: {
     fontSize: 20,
     fontWeight: '600',
-    color: '#000000',
+    color: '#333',
     flex: 1,
     textAlign: 'center',
   },
@@ -189,7 +232,7 @@ const styles = StyleSheet.create({
     marginBottom: 8,
     paddingHorizontal: 16,
     paddingVertical: 12,
-    borderRadius: 25,
+    borderRadius: 12,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
@@ -204,7 +247,7 @@ const styles = StyleSheet.create({
     fontSize: 15,
     color: '#333',
   },
-  ordersList: {
+  notesList: {
     flex: 1,
     paddingHorizontal: 16,
   },
@@ -229,7 +272,7 @@ const styles = StyleSheet.create({
     marginTop: 16,
     textAlign: 'center',
   },
-  orderCard: {
+  noteCard: {
     borderRadius: 12,
     padding: 16,
     marginBottom: 12,
@@ -239,18 +282,34 @@ const styles = StyleSheet.create({
     shadowRadius: 4,
     elevation: 3,
   },
-  orderHeader: {
+  noteHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'center',
+    alignItems: 'flex-start',
     marginBottom: 12,
   },
-  orderNumber: {
+  noteHeaderLeft: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  noteNumber: {
     fontSize: 16,
     fontWeight: '600',
     color: '#333',
   },
-  orderDate: {
+  statusBadge: {
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 4,
+  },
+  statusText: {
+    fontSize: 11,
+    fontWeight: '600',
+    color: '#fff',
+  },
+  noteDate: {
     fontSize: 13,
     color: '#666',
   },
@@ -259,7 +318,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#e0e0e0',
     marginBottom: 12,
   },
-  orderDetails: {
+  noteDetails: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'flex-start',
@@ -276,6 +335,27 @@ const styles = StyleSheet.create({
   },
   detailText: {
     fontSize: 14,
+    color: '#333',
+  },
+  noteFooter: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    marginTop: 12,
+    paddingTop: 12,
+    borderTopWidth: 1,
+    borderTopColor: '#e0e0e0',
+  },
+  footerItem: {
+    alignItems: 'center',
+  },
+  footerLabel: {
+    fontSize: 12,
+    color: '#666',
+    marginBottom: 4,
+  },
+  footerValue: {
+    fontSize: 16,
+    fontWeight: '600',
     color: '#333',
   },
   viewPdfButton: {

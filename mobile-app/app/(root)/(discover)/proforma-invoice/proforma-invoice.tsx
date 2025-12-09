@@ -58,7 +58,7 @@ export default function ProformaInvoiceScreen() {
 
   const handleCreateProformaInvoice = () => {
     // Navigate to create proforma invoice screen
-    router.push('/(root)/proforma');
+    router.push('/(root)/(discover)/proforma-invoice/make-proforma-invoice');
   };
 
   const handleViewProformaInvoice = (invoice: ProformaInvoice) => {

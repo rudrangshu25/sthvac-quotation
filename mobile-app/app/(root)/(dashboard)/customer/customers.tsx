@@ -57,7 +57,7 @@ export default function CustomerListScreen() {
   };
 
   const handleAddCustomer = () => {
-    router.push('/(root)/add-customer');
+    router.push('/(root)/(dashboard)/customer/add-customer');
   };
 
   const handleEditCustomer = (customer: Customer) => {

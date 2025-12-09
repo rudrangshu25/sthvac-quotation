@@ -101,7 +101,7 @@ export default function MakeReceiptScreen() {
   };
 
   const handleAddPaymentInfo = () => {
-    router.push('/add-payment-info');
+    router.push('/(root)/(discover)/receipt/add-payment-info');
   };
 
   const formatDate = (date: Date) => {

@@ -14,23 +14,23 @@ import { ThemedView } from '@/components/themed-view';
 import { ThemedText } from '@/components/themed-text';
 import { useThemeColor } from '@/hooks/use-theme-color';
 
-interface DeliveryNote {
+interface Quotation {
   id: string;
-  deliveryNoteNumber: string;
+  quotationNumber: string;
   customerName: string;
   companyName: string;
   date: string;
   items: number;
   totalAmount: number;
-  status: 'pending' | 'delivered' | 'cancelled';
+  status: 'pending' | 'accepted' | 'rejected';
 }
 
-export default function DeliveryNoteScreen() {
-  const [deliveryNotes, setDeliveryNotes] = useState<DeliveryNote[]>([
+export default function QuotationListScreen() {
+  const [quotations, setQuotations] = useState<Quotation[]>([
     //Sample data - replace with actual API call
     {
       id: '1',
-      deliveryNoteNumber: 'DN-2024-001',
+      quotationNumber: 'QT-2024-001',
       customerName: 'John Doe',
       companyName: 'ABC Corporation',
       date: '2024-12-07',
@@ -40,7 +40,7 @@ export default function DeliveryNoteScreen() {
     },
   ]);
   const [searchQuery, setSearchQuery] = useState('');
-  const [filteredNotes, setFilteredNotes] = useState<DeliveryNote[]>(deliveryNotes);
+  const [filteredQuotations, setFilteredQuotations] = useState<Quotation[]>(quotations);
   const [isLoading, setIsLoading] = useState(false);
 
   const backgroundColor = useThemeColor({}, 'background');
@@ -49,44 +49,44 @@ export default function DeliveryNoteScreen() {
   const cardBackground = '#ffffff';
 
   useEffect(() => {
-    filterDeliveryNotes();
-  }, [searchQuery, deliveryNotes]);
+    filterQuotations();
+  }, [searchQuery, quotations]);
 
-  const filterDeliveryNotes = () => {
+  const filterQuotations = () => {
     if (searchQuery.trim() === '') {
-      setFilteredNotes(deliveryNotes);
+      setFilteredQuotations(quotations);
     } else {
-      const filtered = deliveryNotes.filter(
-        (note) =>
-          note.customerName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          note.companyName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          note.deliveryNoteNumber.toLowerCase().includes(searchQuery.toLowerCase())
+      const filtered = quotations.filter(
+        (quotation) =>
+          quotation.customerName.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          quotation.companyName.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          quotation.quotationNumber.toLowerCase().includes(searchQuery.toLowerCase())
       );
-      setFilteredNotes(filtered);
+      setFilteredQuotations(filtered);
     }
   };
 
-  const handleCreateDeliveryNote = () => {
-    // Navigate to create delivery note screen
-    router.push('/(root)/make-delivery-note');
+  const handleCreateQuotation = () => {
+    // Navigate to create quotation screen
+    router.push('/(root)/(discover)/make-quotation/make-quotation');
   };
 
-  const handleViewDeliveryNote = (note: DeliveryNote) => {
-    // Navigate to view/edit delivery note screen
-    Alert.alert('View Delivery Note', `View details for ${note.deliveryNoteNumber}`);
+  const handleViewQuotation = (quotation: Quotation) => {
+    // Navigate to view/edit quotation screen
+    Alert.alert('View Quotation', `View details for ${quotation.quotationNumber}`);
   };
 
   const handleFilter = () => {
-    Alert.alert('Filter', 'Filter options: All, Pending, Delivered, Cancelled');
+    Alert.alert('Filter', 'Filter options: All, Pending, Accepted, Rejected');
   };
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'delivered':
+      case 'accepted':
         return '#4CAF50';
       case 'pending':
         return '#FF9800';
-      case 'cancelled':
+      case 'rejected':
         return '#F44336';
       default:
         return '#999';
@@ -107,7 +107,7 @@ export default function DeliveryNoteScreen() {
         >
           <Ionicons name="arrow-back" size={24} color="#333" />
         </TouchableOpacity>
-        <ThemedText style={styles.headerTitle}>Delivery Note</ThemedText>
+        <ThemedText style={styles.headerTitle}>Quotation</ThemedText>
         <TouchableOpacity style={styles.menuButton} onPress={handleFilter}>
           <Ionicons name="funnel-outline" size={24} color="#333" />
         </TouchableOpacity>
@@ -118,52 +118,52 @@ export default function DeliveryNoteScreen() {
         <Ionicons name="search" size={20} color="#999" style={styles.searchIcon} />
         <TextInput
           style={styles.searchInput}
-          placeholder="Search by Name, Company OR Delivery Note#"
+          placeholder="Search by Name, Company OR Quotation#"
           placeholderTextColor="#999"
           value={searchQuery}
           onChangeText={setSearchQuery}
         />
       </View>
 
-      {/* Delivery Notes List */}
-      <ScrollView style={styles.notesList} contentContainerStyle={styles.scrollContent}>
+      {/* Quotations List */}
+      <ScrollView style={styles.quotationsList} contentContainerStyle={styles.scrollContent}>
         {isLoading ? (
           <View style={styles.loadingContainer}>
             <ActivityIndicator size="large" color={tintColor} />
           </View>
-        ) : filteredNotes.length === 0 ? (
+        ) : filteredQuotations.length === 0 ? (
           <View style={styles.emptyContainer}>
             <Ionicons name="document-text-outline" size={80} color="#ccc" />
-            <ThemedText style={styles.emptyText}>You don't have any delivery note</ThemedText>
+            <ThemedText style={styles.emptyText}>You don't have any quotation</ThemedText>
           </View>
         ) : (
-          filteredNotes.map((note) => (
+          filteredQuotations.map((quotation) => (
             <TouchableOpacity
-              key={note.id}
-              style={[styles.noteCard, { backgroundColor: cardBackground }]}
-              onPress={() => handleViewDeliveryNote(note)}
+              key={quotation.id}
+              style={[styles.quotationCard, { backgroundColor: cardBackground }]}
+              onPress={() => handleViewQuotation(quotation)}
             >
-              <View style={styles.noteHeader}>
-                <View style={styles.noteHeaderLeft}>
-                  <ThemedText style={styles.noteNumber}>{note.deliveryNoteNumber}</ThemedText>
-                  <View style={[styles.statusBadge, { backgroundColor: getStatusColor(note.status) }]}>
-                    <ThemedText style={styles.statusText}>{getStatusLabel(note.status)}</ThemedText>
+              <View style={styles.quotationHeader}>
+                <View style={styles.quotationHeaderLeft}>
+                  <ThemedText style={styles.quotationNumber}>{quotation.quotationNumber}</ThemedText>
+                  <View style={[styles.statusBadge, { backgroundColor: getStatusColor(quotation.status) }]}>
+                    <ThemedText style={styles.statusText}>{getStatusLabel(quotation.status)}</ThemedText>
                   </View>
                 </View>
-                <ThemedText style={styles.noteDate}>{note.date}</ThemedText>
+                <ThemedText style={styles.quotationDate}>{quotation.date}</ThemedText>
               </View>
 
               <View style={styles.divider} />
 
-              <View style={styles.noteDetails}>
+              <View style={styles.quotationDetails}>
                 <View style={styles.detailsLeft}>
                   <View style={styles.detailRow}>
                     <Ionicons name="person-outline" size={16} color="#666" />
-                    <ThemedText style={styles.detailText}>{note.customerName}</ThemedText>
+                    <ThemedText style={styles.detailText}>{quotation.customerName}</ThemedText>
                   </View>
                   <View style={styles.detailRow}>
                     <Ionicons name="business-outline" size={16} color="#666" />
-                    <ThemedText style={styles.detailText}>{note.companyName}</ThemedText>
+                    <ThemedText style={styles.detailText}>{quotation.companyName}</ThemedText>
                   </View>
                 </View>
                 <TouchableOpacity style={styles.viewPdfButton}>
@@ -172,14 +172,14 @@ export default function DeliveryNoteScreen() {
                 </TouchableOpacity>
               </View>
 
-              <View style={styles.noteFooter}>
+              <View style={styles.quotationFooter}>
                 <View style={styles.footerItem}>
                   <ThemedText style={styles.footerLabel}>Items</ThemedText>
-                  <ThemedText style={styles.footerValue}>{note.items}</ThemedText>
+                  <ThemedText style={styles.footerValue}>{quotation.items}</ThemedText>
                 </View>
                 <View style={styles.footerItem}>
                   <ThemedText style={styles.footerLabel}>Total</ThemedText>
-                  <ThemedText style={styles.footerValue}>₹{note.totalAmount.toLocaleString()}</ThemedText>
+                  <ThemedText style={styles.footerValue}>₹{quotation.totalAmount.toLocaleString()}</ThemedText>
                 </View>
               </View>
             </TouchableOpacity>
@@ -190,9 +190,9 @@ export default function DeliveryNoteScreen() {
       {/* Floating Create Button */}
       <TouchableOpacity
         style={[styles.createButton, { backgroundColor: '#e91e63' }]}
-        onPress={handleCreateDeliveryNote}
+        onPress={handleCreateQuotation}
       >
-        <ThemedText style={styles.createButtonText}>MAKE{'\n'}DELIVERY{'\n'}NOTE</ThemedText>
+        <ThemedText style={styles.createButtonText}>MAKE{'\n'}QUOTATION</ThemedText>
       </TouchableOpacity>
     </ThemedView>
   );
@@ -247,7 +247,7 @@ const styles = StyleSheet.create({
     fontSize: 15,
     color: '#333',
   },
-  notesList: {
+  quotationsList: {
     flex: 1,
     paddingHorizontal: 16,
   },
@@ -272,7 +272,7 @@ const styles = StyleSheet.create({
     marginTop: 16,
     textAlign: 'center',
   },
-  noteCard: {
+  quotationCard: {
     borderRadius: 12,
     padding: 16,
     marginBottom: 12,
@@ -282,19 +282,19 @@ const styles = StyleSheet.create({
     shadowRadius: 4,
     elevation: 3,
   },
-  noteHeader: {
+  quotationHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'flex-start',
     marginBottom: 12,
   },
-  noteHeaderLeft: {
+  quotationHeaderLeft: {
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
   },
-  noteNumber: {
+  quotationNumber: {
     fontSize: 16,
     fontWeight: '600',
     color: '#333',
@@ -309,7 +309,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: '#fff',
   },
-  noteDate: {
+  quotationDate: {
     fontSize: 13,
     color: '#666',
   },
@@ -318,7 +318,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#e0e0e0',
     marginBottom: 12,
   },
-  noteDetails: {
+  quotationDetails: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'flex-start',
@@ -337,7 +337,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: '#333',
   },
-  noteFooter: {
+  quotationFooter: {
     flexDirection: 'row',
     justifyContent: 'space-around',
     marginTop: 12,

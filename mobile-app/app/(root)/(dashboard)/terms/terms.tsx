@@ -34,7 +34,7 @@ export default function TermsAndConditionsScreen() {
 
   const handleAddTerms = () => {
     router.push({
-      pathname: '/(root)/add-terms',
+      pathname: '/(root)/(dashboard)/terms/add-terms',
       params: { type: activeTab },
     });
   };

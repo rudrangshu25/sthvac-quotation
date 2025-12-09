@@ -74,16 +74,16 @@ export default function HomeScreen() {
   };
 
   const discoverItems = [
-    { id: 1, title: 'Make Quotation', subtitle: 'Create quotations', icon: 'document-text', route: '/(root)/make-quotation' },
-    { id: 2, title: 'Quotation List', subtitle: 'Manage all quotations', icon: 'documents', route: '/(root)/quotation-list' },
-    { id: 3, title: 'Make Invoice', subtitle: 'Create invoices', icon: 'receipt', route: '/(root)/make-invoice' },
-    { id: 4, title: 'Invoice List', subtitle: 'Manage all invoices', icon: 'receipt', route: '/(root)/invoice-list' },
-    { id: 5, title: 'Purchase Order', subtitle: 'Manage all purchase orders', icon: 'cart', route: '/(root)/purchase-order' },
-    { id: 6, title: 'Proforma Invoice', subtitle: 'Manage all proforma invoices', icon: 'document', route: '/(root)/add-performa-invoice' },
-    { id: 7, title: 'Delivery Note', subtitle: 'Manage all delivery notes / challans', icon: 'car', route: '/(root)/delivery-note' },
-    { id: 8, title: 'Receipt', subtitle: 'Manage all receipts', icon: 'card', route: '/(root)/receipt' },
-    { id: 9, title: 'Settings', subtitle: 'Manage app settings', icon: 'settings', route: '/(root)/settings' },
-    { id: 10, title: 'Contact Us', subtitle: 'Get in touch with us', icon: 'mail', route: '/(root)/contact-us' },
+    { id: 1, title: 'Make Quotation', subtitle: 'Create quotations', icon: 'document-text', route: '/(root)/(discover)/make-quotation/make-quotation' },
+    { id: 2, title: 'Quotation List', subtitle: 'Manage all quotations', icon: 'documents', route: '/(root)/(discover)/quotation-list/quotation-list' },
+    { id: 3, title: 'Make Invoice', subtitle: 'Create invoices', icon: 'receipt', route: '/(root)/(discover)/make-invoice/make-invoice' },
+    { id: 4, title: 'Invoice List', subtitle: 'Manage all invoices', icon: 'receipt', route: '/(root)/(discover)/invoice-list/invoice-list' },
+    { id: 5, title: 'Purchase Order', subtitle: 'Manage all purchase orders', icon: 'cart', route: '/(root)/(discover)/purchase-order/purchase-order' },
+    { id: 6, title: 'Proforma Invoice', subtitle: 'Manage all proforma invoices', icon: 'document', route: '/(root)/(discover)/proforma-invoice/proforma-invoice' },
+    { id: 7, title: 'Delivery Note', subtitle: 'Manage all delivery notes / challans', icon: 'car', route: '/(root)/(discover)/delivery-note/delivery-note' },
+    { id: 8, title: 'Receipt', subtitle: 'Manage all receipts', icon: 'card', route: '/(root)/(discover)/receipt/receipt' },
+    { id: 9, title: 'Settings', subtitle: 'Manage app settings', icon: 'settings', route: '/(root)/(discover)/settings/settings' },
+    { id: 10, title: 'Contact Us', subtitle: 'Get in touch with us', icon: 'mail', route: '/(root)/(discover)/contact-us/contact-us' },
   ];
 
   return (
@@ -113,7 +113,7 @@ export default function HomeScreen() {
             </TouchableOpacity>
             <TouchableOpacity 
               style={styles.headerIconButton}
-              onPress={() => router.push('/(root)/settings')}
+              onPress={() => router.push('/(root)/(discover)/settings/settings')}
             >
               <Ionicons name="settings-outline" size={24} color={iconColor} />
             </TouchableOpacity>
@@ -122,28 +122,28 @@ export default function HomeScreen() {
 
         {/* Top Navigation */}
         <View style={styles.topNavigation}>
-          <TouchableOpacity style={styles.navItem} onPress={() => router.push('/(root)/buisness-info')}>
+          <TouchableOpacity style={styles.navItem} onPress={() => router.push('/(root)/(dashboard)/business/business-info')}>
             <View style={[styles.navIconContainer, { backgroundColor: '#f5f5f5' }]}>
               <Ionicons name="business" size={28} color="#333" />
             </View>
             <ThemedText style={styles.navLabel}>BUSINESS</ThemedText>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.navItem} onPress={() => router.push('/(root)/customers')}>
+          <TouchableOpacity style={styles.navItem} onPress={() => router.push('/(root)/(dashboard)/customer/customers')}>
             <View style={[styles.navIconContainer, { backgroundColor: '#f5f5f5' }]}>
               <Ionicons name="person" size={28} color="#333" />
             </View>
             <ThemedText style={styles.navLabel}>CUSTOMER</ThemedText>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.navItem} onPress={() => router.push('/(root)/products')}>
+          <TouchableOpacity style={styles.navItem} onPress={() => router.push('/(root)/(dashboard)/product/products')}>
             <View style={[styles.navIconContainer, { backgroundColor: '#f5f5f5' }]}>
               <Ionicons name="cube" size={28} color="#333" />
             </View>
             <ThemedText style={styles.navLabel}>PRODUCT</ThemedText>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.navItem} onPress={() => router.push('/(root)/terms')}>
+          <TouchableOpacity style={styles.navItem} onPress={() => router.push('/(root)/(dashboard)/terms/terms')}>
             <View style={[styles.navIconContainer, { backgroundColor: '#f5f5f5' }]}>
               <Ionicons name="calendar" size={28} color="#333" />
             </View>

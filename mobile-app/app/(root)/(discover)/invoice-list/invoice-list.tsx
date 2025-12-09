@@ -60,7 +60,7 @@ export default function InvoiceListScreen() {
 
   const handleCreateInvoice = () => {
     // Navigate to create invoice screen
-    router.push('/(root)/make-invoice');
+    router.push('/(root)/(discover)/make-invoice/make-invoice');
   };
 
   const handleViewInvoice = (invoice: Invoice) => {

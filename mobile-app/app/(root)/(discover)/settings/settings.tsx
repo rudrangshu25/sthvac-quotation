@@ -71,7 +71,7 @@ export default function SettingsScreen() {
           label: 'Profile',
           icon: 'person-outline',
           onPress: () => {
-            router.push('/(root)/profile');
+            router.push('/(root)/(discover)/settings/profile');
           },
         },
         {
@@ -79,7 +79,7 @@ export default function SettingsScreen() {
           label: 'Business Info',
           icon: 'business-outline',
           onPress: () => {
-            router.push('/(root)/buisness-info');
+            router.push('/(root)/(dashboard)/business/business-info');
           },
         },
         {

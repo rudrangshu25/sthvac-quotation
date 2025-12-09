@@ -42,7 +42,7 @@ export default function ProductListScreen() {
   );
 
   const handleAddProduct = () => {
-    router.push('/(root)/add-product');
+    router.push('/(root)/(dashboard)/product/add-product');
   };
 
   const handleEditProduct = (product: Product) => {

@@ -25,29 +25,29 @@ export default function RootLayout() {
   return (
     <Stack screenOptions={{ headerShown: false }}>
       <Stack.Screen name="index" />
-      <Stack.Screen name="buisness-info" />
-      <Stack.Screen name="profile" />
-      <Stack.Screen name="settings" />
-      <Stack.Screen name="customers" />
-      <Stack.Screen name="add-customer" />
-      <Stack.Screen name="products" />
-      <Stack.Screen name="add-product" />
-      <Stack.Screen name="terms" />
-      <Stack.Screen name="add-terms" />
-      <Stack.Screen name="contact-us" />
-      <Stack.Screen name="delivery-note" />
-      <Stack.Screen name="make-delivery-note" />
-      <Stack.Screen name="receipt" />
-      <Stack.Screen name="make-receipt" />
-      <Stack.Screen name="add-payment-info" />
-      <Stack.Screen name="purchase-order" />
-      <Stack.Screen name="add-performa-invoice" />
-      <Stack.Screen name="make-purchase-order" />
-      <Stack.Screen name="proforma" />
-      <Stack.Screen name="make-quotation" />
-      <Stack.Screen name="quotation-list" />
-      <Stack.Screen name="make-invoice" />
-      <Stack.Screen name="invoice-list" />
+      <Stack.Screen name="(dashboard)/business/business-info" />
+      <Stack.Screen name="(discover)/settings/profile" />
+      <Stack.Screen name="(discover)/settings/settings" />
+      <Stack.Screen name="(dashboard)/customer/customers" />
+      <Stack.Screen name="(dashboard)/customer/add-customer" />
+      <Stack.Screen name="(dashboard)/product/products" />
+      <Stack.Screen name="(dashboard)/product/add-product" />
+      <Stack.Screen name="(dashboard)/terms/terms" />
+      <Stack.Screen name="(dashboard)/terms/add-terms" />
+      <Stack.Screen name="(discover)/contact-us/contact-us" />
+      <Stack.Screen name="(discover)/delivery-note/delivery-note" />
+      <Stack.Screen name="(discover)/delivery-note/make-delivery-note" />
+      <Stack.Screen name="(discover)/receipt/receipt" />
+      <Stack.Screen name="(discover)/receipt/make-receipt" />
+      <Stack.Screen name="(discover)/receipt/add-payment-info" />
+      <Stack.Screen name="(discover)/purchase-order/purchase-order" />
+      <Stack.Screen name="(discover)/proforma-invoice/make-proforma-invoice" />
+      <Stack.Screen name="(discover)/purchase-order/make-purchase-order" />
+      <Stack.Screen name="(discover)/proforma-invoice/proforma-invoice" />
+      <Stack.Screen name="(discover)/make-quotation/make-quotation" />
+      <Stack.Screen name="(discover)/quotation-list/quotation-list" />
+      <Stack.Screen name="(discover)/make-invoice/make-invoice" />
+      <Stack.Screen name="(discover)/invoice-list/invoice-list" />
     </Stack>
   );
 }

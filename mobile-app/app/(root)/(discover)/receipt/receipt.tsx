@@ -73,7 +73,7 @@ export default function ReceiptScreen() {
   };
 
   const handleMakeReceipt = () => {
-    router.push('/make-receipt');
+    router.push('/(root)/(discover)/receipt/make-receipt');
   };
 
   return (
