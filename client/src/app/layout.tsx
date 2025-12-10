@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "S T HVAC Sales & Services",
+  title: "S T HVAC Sales And Services",
   description: "Your trusted partner for all HVAC needs.",
 };
 
