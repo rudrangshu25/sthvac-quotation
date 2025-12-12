@@ -113,7 +113,7 @@ export default function HomeScreen() {
             </TouchableOpacity>
             <TouchableOpacity 
               style={styles.headerIconButton}
-              onPress={() => router.push('/(root)/(discover)/settings/settings')}
+              onPress={() => router.push('/(root)/(discover)/settings/settings' as any)}
             >
               <Ionicons name="settings-outline" size={24} color={iconColor} />
             </TouchableOpacity>
@@ -122,28 +122,28 @@ export default function HomeScreen() {
 
         {/* Top Navigation */}
         <View style={styles.topNavigation}>
-          <TouchableOpacity style={styles.navItem} onPress={() => router.push('/(root)/(dashboard)/business/business-info')}>
+          <TouchableOpacity style={styles.navItem} onPress={() => router.push('/(root)/(dashboard)/business/business-info' as any)}>
             <View style={[styles.navIconContainer, { backgroundColor: '#f5f5f5' }]}>
               <Ionicons name="business" size={28} color="#333" />
             </View>
             <ThemedText style={styles.navLabel}>BUSINESS</ThemedText>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.navItem} onPress={() => router.push('/(root)/(dashboard)/customer/customers')}>
+          <TouchableOpacity style={styles.navItem} onPress={() => router.push('/(root)/(dashboard)/customer/customers' as any)}>
             <View style={[styles.navIconContainer, { backgroundColor: '#f5f5f5' }]}>
               <Ionicons name="person" size={28} color="#333" />
             </View>
             <ThemedText style={styles.navLabel}>CUSTOMER</ThemedText>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.navItem} onPress={() => router.push('/(root)/(dashboard)/product/products')}>
+          <TouchableOpacity style={styles.navItem} onPress={() => router.push('/(root)/(dashboard)/product/products' as any)}>
             <View style={[styles.navIconContainer, { backgroundColor: '#f5f5f5' }]}>
               <Ionicons name="cube" size={28} color="#333" />
             </View>
             <ThemedText style={styles.navLabel}>PRODUCT</ThemedText>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.navItem} onPress={() => router.push('/(root)/(dashboard)/terms/terms')}>
+          <TouchableOpacity style={styles.navItem} onPress={() => router.push('/(root)/(dashboard)/terms/terms' as any)}>
             <View style={[styles.navIconContainer, { backgroundColor: '#f5f5f5' }]}>
               <Ionicons name="calendar" size={28} color="#333" />
             </View>
