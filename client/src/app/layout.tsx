@@ -14,9 +14,14 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.sthvacservices.com"),
   title: "S T HVAC Sales And Services",
   description: "Your trusted partner for all HVAC needs.",
+  icons: {
+    icon: "/favicon.ico"
+  }
 };
+
 
 export default function RootLayout({
   children,
