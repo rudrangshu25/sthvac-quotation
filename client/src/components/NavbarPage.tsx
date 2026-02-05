@@ -198,7 +198,7 @@ const NavbarPage: React.FC = () => {
           <div className="flex items-center justify-between px-6 py-5 max-w-7xl mx-auto">
             {/* Logo */}
             <Link href="/" aria-label="Home" className="flex items-center gap-3">
-              <Image src="/logo1.jpg" alt="Logo" width={60} height={40} />
+              <Image src="/logo1.JPG" alt="Logo" width={60} height={40} />
               <div className="flex flex-col">
                 <div className="flex items-center gap-1">
                   <span className="text-2xl font-bold text-[#2643e9]">S T</span>
