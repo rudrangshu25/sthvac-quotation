@@ -207,7 +207,7 @@ const NavbarPage: React.FC = () => {
                   </svg>
                   <span className="text-2xl font-bold text-black">HVAC</span>
                 </div>
-                <div className="text-sm font-serif italic text-gray-700 -mt-1">Sales & Services</div>
+                <div className="text-sm font-serif italic text-gray-700 -mt-1">Sales And Services</div>
                 <div className="text-xs font-medium text-gray-600 -mt-0.5 tracking-wide">BREATHE EASY... LIVE EASY...</div>
               </div>
             </Link>
@@ -283,7 +283,7 @@ const NavbarPage: React.FC = () => {
                     </svg>
                     <span className="text-xl font-bold text-black">HVAC</span>
                   </div>
-                  <div className="text-xs font-serif italic text-gray-700 -mt-1">Sales & Services</div>
+                  <div className="text-xs font-serif italic text-gray-700 -mt-1">Sales And Services</div>
                   <div className="text-[10px] font-medium text-gray-600 -mt-0.5 tracking-wide">BREATHE EASY... LIVE EASY...</div>
                 </div>
               </Link>
@@ -339,7 +339,7 @@ const NavbarPage: React.FC = () => {
                         </svg>
                         <span className="text-lg font-bold text-black">HVAC</span>
                       </div>
-                      <div className="text-xs font-serif italic text-gray-700 -mt-1">Sales & Services</div>
+                      <div className="text-xs font-serif italic text-gray-700 -mt-1">Sales And Services</div>
                       <div className="text-[10px] font-medium text-gray-600 -mt-0.5 tracking-wide">BREATHE EASY... LIVE EASY...</div>
                     </div>
                   </Link>
