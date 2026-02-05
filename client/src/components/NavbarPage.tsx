@@ -197,8 +197,19 @@ const NavbarPage: React.FC = () => {
         <nav className="w-full" role="navigation">
           <div className="flex items-center justify-between px-6 py-5 max-w-7xl mx-auto">
             {/* Logo */}
-            <Link href="/" aria-label="Home">
-              <Image src="/logo8.png" alt="Logo" width={160} height={40} />
+            <Link href="/" aria-label="Home" className="flex items-center gap-3">
+              <Image src="/logo1.jpg" alt="Logo" width={70} height={40} />
+              <div className="flex flex-col">
+                <div className="flex items-center gap-1">
+                  <span className="text-2xl font-bold text-[#2643e9]">S T</span>
+                  <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none">
+                    <path d="M7 17L17 7M17 7H9M17 7V15" stroke="#000" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                  <span className="text-2xl font-bold text-black">HVAC</span>
+                </div>
+                <div className="text-sm font-serif italic text-gray-700 -mt-1">Sales & Services</div>
+                <div className="text-xs font-medium text-gray-600 -mt-0.5 tracking-wide">BREATHE EASY... LIVE EASY...</div>
+              </div>
             </Link>
 
             {/* Contact Info (Desktop) */}
@@ -262,8 +273,19 @@ const NavbarPage: React.FC = () => {
             className="fixed top-0 left-0 w-full z-50 bg-white border-b border-gray-300 shadow-sm"
           >
             <div className="max-w-7xl mx-auto px-10 py-3 flex justify-between items-center">
-              <Link href="/" aria-label="Home">
-                <Image src="/logo8.png" alt="Logo" width={140} height={40} />
+              <Link href="/" aria-label="Home" className="flex items-center gap-2">
+                <Image src="/logo1.jpg" alt="Logo" width={60} height={40} />
+                <div className="flex flex-col">
+                  <div className="flex items-center gap-1">
+                    <span className="text-xl font-bold text-[#2643e9]">S T</span>
+                    <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none">
+                      <path d="M7 17L17 7M17 7H9M17 7V15" stroke="#000" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+                    </svg>
+                    <span className="text-xl font-bold text-black">HVAC</span>
+                  </div>
+                  <div className="text-xs font-serif italic text-gray-700 -mt-1">Sales & Services</div>
+                  <div className="text-[10px] font-medium text-gray-600 -mt-0.5 tracking-wide">BREATHE EASY... LIVE EASY...</div>
+                </div>
               </Link>
 
               {/* Centered Navigation Links */}
@@ -302,13 +324,24 @@ const NavbarPage: React.FC = () => {
             >
               <div className="p-6">
                 <div className="flex items-center justify-between mb-8">
-                  <Link href="/" aria-label="Home">
+                  <Link href="/" aria-label="Home" className="flex items-center gap-2">
                     <Image
-                      src="/logo8.png"
+                      src="/logo1.jpg"
                       alt="Logo"
-                      width={100}
+                      width={50}
                       height={40}
                     />
+                    <div className="flex flex-col">
+                      <div className="flex items-center gap-1">
+                        <span className="text-lg font-bold text-[#2643e9]">S T</span>
+                        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none">
+                          <path d="M7 17L17 7M17 7H9M17 7V15" stroke="#000" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
+                        </svg>
+                        <span className="text-lg font-bold text-black">HVAC</span>
+                      </div>
+                      <div className="text-xs font-serif italic text-gray-700 -mt-1">Sales & Services</div>
+                      <div className="text-[10px] font-medium text-gray-600 -mt-0.5 tracking-wide">BREATHE EASY... LIVE EASY...</div>
+                    </div>
                   </Link>
                   <button
                     onClick={toggleMenu}
