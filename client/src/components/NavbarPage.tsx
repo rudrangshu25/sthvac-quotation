@@ -197,18 +197,29 @@ const NavbarPage: React.FC = () => {
         <nav className="w-full" role="navigation">
           <div className="flex items-center justify-between px-6 py-5 max-w-7xl mx-auto">
             {/* Logo */}
-            <Link href="/" aria-label="Home" className="flex items-center gap-3">
+            <Link
+              href="/"
+              aria-label="Home"
+              className="flex items-center gap-3"
+            >
               <Image src="/logo1.JPG" alt="Logo" width={60} height={40} />
               <div className="flex flex-col">
-                <div className="flex items-center gap-1">
-                  <span className="text-2xl font-bold text-[#2643e9]">S T</span>
-                  <svg className="w-6 h-6" viewBox="0 0 24 24" fill="none">
-                    <path d="M7 17L17 7M17 7H9M17 7V15" stroke="#000" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
-                  </svg>
-                  <span className="text-2xl font-bold text-black">HVAC</span>
+                <div className="flex items-center gap-4">
+                  <span className="text-3xl font-extrabold tracking-tight text-[#2643e9] hover:text-[#1e32b3] transition-colors duration-300 font-[family-name:var(--font-playfair)]">
+                    S T
+                  </span>
+                  {/* space between S T and HVAC */}
+
+                  <span className="text-3xl font-extrabold tracking-tight text-gray-900 font-[family-name:var(--font-playfair)]">
+                    HVAC
+                  </span>
                 </div>
-                <div className="text-sm font-serif italic text-gray-700 -mt-1">Sales And Services</div>
-                <div className="text-xs font-medium text-gray-600 -mt-0.5 tracking-wide">BREATHE EASY... LIVE EASY...</div>
+                <div className="text-sm font-semibold italic text-gray-600 -mt-1 tracking-wide font-[family-name:var(--font-lora)]">
+                  Sales And Services
+                </div>
+                <div className="text-xs font-medium text-gray-500 -mt-0.5 tracking-widest uppercase font-[family-name:var(--font-raleway)]">
+                  Breathe Easy... Live Easy...
+                </div>
               </div>
             </Link>
 
@@ -273,18 +284,27 @@ const NavbarPage: React.FC = () => {
             className="fixed top-0 left-0 w-full z-50 bg-white border-b border-gray-300 shadow-sm"
           >
             <div className="max-w-7xl mx-auto px-10 py-3 flex justify-between items-center">
-              <Link href="/" aria-label="Home" className="flex items-center gap-2">
+              <Link
+                href="/"
+                aria-label="Home"
+                className="flex items-center gap-2"
+              >
                 <Image src="/logo1.JPG" alt="Logo" width={60} height={40} />
                 <div className="flex flex-col">
-                  <div className="flex items-center gap-1">
-                    <span className="text-xl font-bold text-[#2643e9]">S T</span>
-                    <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none">
-                      <path d="M7 17L17 7M17 7H9M17 7V15" stroke="#000" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
-                    </svg>
-                    <span className="text-xl font-bold text-black">HVAC</span>
+                  <div className="flex items-center gap-3">
+                    <span className="text-2xl font-extrabold tracking-tight text-[#2643e9] hover:text-[#1e32b3] transition-colors duration-300 font-[family-name:var(--font-playfair)]">
+                      S T
+                    </span>
+                    <span className="text-2xl font-extrabold tracking-tight text-gray-900 font-[family-name:var(--font-playfair)]">
+                      HVAC
+                    </span>
                   </div>
-                  <div className="text-xs font-serif italic text-gray-700 -mt-1">Sales And Services</div>
-                  <div className="text-[10px] font-medium text-gray-600 -mt-0.5 tracking-wide">BREATHE EASY... LIVE EASY...</div>
+                  <div className="text-xs font-semibold italic text-gray-600 -mt-1 tracking-wide font-[family-name:var(--font-lora)]">
+                    Sales And Services
+                  </div>
+                  <div className="text-[10px] font-medium text-gray-500 -mt-0.5 tracking-widest uppercase font-[family-name:var(--font-raleway)]">
+                    Breathe Easy... Live Easy...
+                  </div>
                 </div>
               </Link>
 
@@ -324,23 +344,27 @@ const NavbarPage: React.FC = () => {
             >
               <div className="p-6">
                 <div className="flex items-center justify-between mb-8">
-                  <Link href="/" aria-label="Home" className="flex items-center gap-2">
-                    <Image
-                      src="/logo1.JPG"
-                      alt="Logo"
-                      width={50}
-                      height={40}
-                    />
+                  <Link
+                    href="/"
+                    aria-label="Home"
+                    className="flex items-center gap-2"
+                  >
+                    <Image src="/logo1.JPG" alt="Logo" width={50} height={40} />
                     <div className="flex flex-col">
-                      <div className="flex items-center gap-1">
-                        <span className="text-lg font-bold text-[#2643e9]">S T</span>
-                        <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none">
-                          <path d="M7 17L17 7M17 7H9M17 7V15" stroke="#000" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
-                        </svg>
-                        <span className="text-lg font-bold text-black">HVAC</span>
+                      <div className="flex items-center gap-3">
+                        <span className="text-xl font-extrabold tracking-tight text-[#2643e9] font-[family-name:var(--font-playfair)]">
+                          S T
+                        </span>
+                        <span className="text-xl font-extrabold tracking-tight text-gray-900 font-[family-name:var(--font-playfair)]">
+                          HVAC
+                        </span>
                       </div>
-                      <div className="text-xs font-serif italic text-gray-700 -mt-1">Sales And Services</div>
-                      <div className="text-[10px] font-medium text-gray-600 -mt-0.5 tracking-wide">BREATHE EASY... LIVE EASY...</div>
+                      <div className="text-xs font-semibold italic text-gray-600 -mt-1 tracking-wide font-[family-name:var(--font-lora)]">
+                        Sales And Services
+                      </div>
+                      <div className="text-[10px] font-medium text-gray-500 -mt-0.5 tracking-widest uppercase font-[family-name:var(--font-raleway)]">
+                        Breathe Easy... Live Easy...
+                      </div>
                     </div>
                   </Link>
                   <button
