@@ -242,7 +242,7 @@ const NavbarPage: React.FC = () => {
                 </div>
                 <div>
                   <div className="font-semibold text-gray-900">
-                    customersupport@sthvacservices.com
+                    sthvacsalesservices@gmail.com
                   </div>
                   <div className="text-sm text-gray-600">Email Address</div>
                 </div>

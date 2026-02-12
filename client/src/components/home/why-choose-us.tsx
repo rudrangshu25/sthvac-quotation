@@ -15,7 +15,7 @@ export function WhyChooseUsSection() {
   ];
 
   return (
-    <section className="py-8 lg:py-10 bg-white">
+    <section className="py-6 lg:py-8 bg-white">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* Left Column - Image */}
@@ -77,22 +77,6 @@ export function WhyChooseUsSection() {
                 </motion.div>
               ))}
             </div>
-
-            {/* About Us Button */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.6 }}
-              viewport={{ once: true }}
-              className="pt-4"
-            >
-              <Link
-                href="/about"
-                className="inline-block px-8 py-3 border-2 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 hover:text-white transition-all duration-300 transform hover:scale-105"
-              >
-                About Us
-              </Link>
-            </motion.div>
           </motion.div>
         </div>
       </div>

@@ -125,8 +125,8 @@ const GalleryItem = ({
 
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.8 }}
-      whileInView={{ opacity: 1, scale: 1 }}
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
       transition={{ duration: 0.5, delay }}
       viewport={{ once: true }}
       className={`relative group overflow-hidden rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 aspect-[4/3] md:aspect-auto ${className}`}
