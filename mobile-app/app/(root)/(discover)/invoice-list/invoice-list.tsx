@@ -366,11 +366,11 @@ const styles = StyleSheet.create({
   },
   createButton: {
     position: 'absolute',
-    bottom: 30,
+    bottom: 50,
     right: 20,
     backgroundColor: '#e91e63',
-    width: 70,
-    height: 70,
+    width: 60,
+    height: 60,
     borderRadius: 35,
     justifyContent: 'center',
     alignItems: 'center',
@@ -381,7 +381,7 @@ const styles = StyleSheet.create({
     elevation: 8,
   },
   createButtonText: {
-    fontSize: 12,
+    fontSize: 9,
     fontWeight: '700',
     color: '#fff',
     textAlign: 'center',

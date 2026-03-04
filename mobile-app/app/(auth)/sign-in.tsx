@@ -182,14 +182,14 @@ export default function LoginScreen() {
             </TouchableOpacity>
 
             {/* Divider */}
-            <View style={styles.dividerContainer}>
+           {/* <View style={styles.dividerContainer}>
               <View style={[styles.divider, { backgroundColor: iconColor }]} />
               <ThemedText style={styles.dividerText}>or</ThemedText>
               <View style={[styles.divider, { backgroundColor: iconColor }]} />
-            </View>
+            </View>*/}
 
             {/* Social Login Buttons */}
-            <View style={styles.socialContainer}>
+           {/*} <View style={styles.socialContainer}>
               <TouchableOpacity
                 style={[styles.socialButton, { borderColor: iconColor }]}
               >
@@ -205,7 +205,7 @@ export default function LoginScreen() {
               >
                 <Ionicons name="logo-facebook" size={24} color={textColor} />
               </TouchableOpacity>
-            </View>
+            </View>*/}
 
             {/* Sign Up Link */}
             <View style={styles.signupContainer}>

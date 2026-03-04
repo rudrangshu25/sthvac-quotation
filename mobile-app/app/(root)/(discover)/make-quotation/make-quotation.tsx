@@ -245,7 +245,7 @@ const styles = StyleSheet.create({
   topSection: {
     backgroundColor: '#ffffff',
     paddingHorizontal: 20,
-    paddingVertical: 16,
+    paddingVertical:6,
     borderBottomWidth: 1,
     borderBottomColor: '#e0e0e0',
   },
@@ -280,7 +280,7 @@ const styles = StyleSheet.create({
     textAlign: 'right',
   },
   otherInfoContainer: {
-    marginTop: 8,
+    marginTop: 4,
   },
   otherInfoInput: {
     fontSize: 14,
@@ -332,7 +332,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     backgroundColor: '#2c2c2c',
     marginHorizontal: 20,
-    marginBottom: 20,
+    marginBottom: 40,
     paddingLeft: 24,
     paddingRight: 8,
     paddingVertical: 8,

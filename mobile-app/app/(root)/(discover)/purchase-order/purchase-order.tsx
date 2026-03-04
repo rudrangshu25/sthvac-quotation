@@ -295,10 +295,10 @@ const styles = StyleSheet.create({
   },
   createButton: {
     position: 'absolute',
-    bottom: 24,
+    bottom: 50,
     right: 24,
-    width: 80,
-    height: 80,
+    width: 60,
+    height: 60,
     borderRadius: 40,
     justifyContent: 'center',
     alignItems: 'center',
@@ -310,7 +310,7 @@ const styles = StyleSheet.create({
   },
   createButtonText: {
     color: '#fff',
-    fontSize: 11,
+    fontSize: 9,
     fontWeight: '700',
     textAlign: 'center',
     lineHeight: 14,
