@@ -218,6 +218,7 @@ const styles = StyleSheet.create({
     right: 0,
     paddingHorizontal: 16,
     paddingVertical: 12,
+    marginBottom: 28,
     backgroundColor: 'transparent',
   },
   addButton: {

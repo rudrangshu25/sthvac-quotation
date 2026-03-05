@@ -316,9 +316,9 @@ const styles = StyleSheet.create({
   fab: {
     position: 'absolute',
     right: 20,
-    bottom: 20,
-    width: 80,
-    height: 80,
+    bottom: 50,
+    width: 60,
+    height: 60,
     borderRadius: 40,
     justifyContent: 'center',
     alignItems: 'center',
@@ -330,7 +330,7 @@ const styles = StyleSheet.create({
   },
   fabText: {
     color: '#ffffff',
-    fontSize: 12,
+    fontSize: 9,
     fontWeight: '700',
     textAlign: 'center',
     lineHeight: 16,
