@@ -17,7 +17,7 @@ export interface RegisterData {
   email: string;
   password: string;
   phoneNumber?: string;
-  employeeId: string;
+  userId: string;
   department?: string;
   role?: string;
 }
@@ -26,12 +26,12 @@ export interface AuthResponse {
   success: boolean;
   message: string;
   token: string;
-  employee: {
+  user: {
     id: string;
     name: string;
     email: string;
     role: string;
-    employeeId: string;
+    userId: string;
     department?: string;
     phoneNumber?: string;
     isActive: boolean;
@@ -153,7 +153,7 @@ export const login = async (credentials: LoginCredentials): Promise<AuthResponse
     if (response.data.success && response.data.token) {
       // Save token and user data
       await saveToken(response.data.token);
-      await saveUserData(response.data.employee);
+      await saveUserData(response.data.user);
     }
 
     return response.data;
@@ -184,7 +184,7 @@ export const register = async (data: RegisterData): Promise<AuthResponse> => {
     if (response.data.success && response.data.token) {
       // Save token and user data
       await saveToken(response.data.token);
-      await saveUserData(response.data.employee);
+      await saveUserData(response.data.user);
     }
 
     return response.data;
@@ -209,8 +209,8 @@ export const getCurrentUser = async (): Promise<any> => {
     
     if (response.data.success) {
       // Update stored user data
-      await saveUserData(response.data.employee);
-      return response.data.employee;
+      await saveUserData(response.data.user);
+      return response.data.user;
     }
     
     return null;

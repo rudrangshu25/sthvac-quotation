@@ -23,7 +23,7 @@ export default function SignUpScreen() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [employeeId, setEmployeeId] = useState('');
+  const [userId, setUserId] = useState('');
   const [phoneNumber, setPhoneNumber] = useState('');
   const [department, setDepartment] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -50,8 +50,8 @@ export default function SignUpScreen() {
       newErrors.email = 'Please enter a valid email';
     }
 
-    if (!employeeId.trim()) {
-      newErrors.employeeId = 'Employee ID is required';
+    if (!userId.trim()) {
+      newErrors.userId = 'Employee ID is required';
     }
 
     if (!password) {
@@ -86,7 +86,7 @@ export default function SignUpScreen() {
         name: fullName.trim(),
         email: email.trim(),
         password,
-        employeeId: employeeId.trim(),
+        userId: userId.trim(),
         phoneNumber: phoneNumber.trim() || undefined,
         department: department.trim() || undefined,
       });
@@ -231,17 +231,17 @@ export default function SignUpScreen() {
                     styles.input,
                     {
                       color: textColor,
-                      borderColor: errors.employeeId ? '#E53E3E' : iconColor,
+                      borderColor: errors.userId ? '#E53E3E' : iconColor,
                     },
                   ]}
                   placeholder="Employee ID"
                   placeholderTextColor={iconColor}
-                  value={employeeId}
-                  onChangeText={setEmployeeId}
+                  value={userId}
+                  onChangeText={setUserId}
                   autoCapitalize="none"
                 />
               </View>
-              {renderError('employeeId')}
+              {renderError('userId')}
             </View>
 
             {/* Phone Number Input (Optional) */}

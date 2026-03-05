@@ -7,7 +7,7 @@ interface User {
   name: string;
   email: string;
   role: string;
-  employeeId: string;
+  userId: string;
   department?: string;
   phoneNumber?: string;
   isActive: boolean;
@@ -73,7 +73,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const login = async (email: string, password: string) => {
     try {
       const response = await authService.login({ email, password });
-      setUser(response.employee);
+      setUser(response.user);
       setIsAuthenticated(true);
     } catch (error) {
       throw error;
@@ -83,7 +83,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   const register = async (data: authService.RegisterData) => {
     try {
       const response = await authService.register(data);
-      setUser(response.employee);
+      setUser(response.user);
       setIsAuthenticated(true);
     } catch (error) {
       throw error;
