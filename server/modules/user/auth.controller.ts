@@ -1,7 +1,7 @@
 import { Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
-import Employee from '../models/Employee';
-import { AuthRequest } from '../middlewares/auth';
+import User from './user.model';
+import { AuthRequest } from '../../middlewares/auth';
 
 // Generate JWT Token
 const generateToken = (id: string, email: string, role: string): string => {
@@ -14,7 +14,7 @@ const generateToken = (id: string, email: string, role: string): string => {
   );
 };
 
-// @desc    Register new employee
+// @desc    Register new user
 // @route   POST /api/auth/register
 // @access  Public (or can be protected for admin only)
 export const register = async (
@@ -23,11 +23,11 @@ export const register = async (
   next: NextFunction
 ): Promise<void> => {
   try {
-    const { name, email, password, role, phoneNumber, employeeId, department } =
+    const { name, email, password, role, phoneNumber, userId, department } =
       req.body;
 
     // Check if all required fields are provided
-    if (!name || !email || !password || !employeeId) {
+    if (!name || !email || !password || !userId) {
       res.status(400).json({
         success: false,
         message: 'Please provide all required fields',
@@ -35,50 +35,50 @@ export const register = async (
       return;
     }
 
-    // Check if employee already exists
-    const existingEmployee = await Employee.findOne({
-      $or: [{ email }, { employeeId }],
+    // Check if user already exists
+    const existingUser = await User.findOne({
+      $or: [{ email }, { userId }],
     });
 
-    if (existingEmployee) {
+    if (existingUser) {
       res.status(400).json({
         success: false,
-        message: 'Employee with this email or employee ID already exists',
+        message: 'User with this email or user ID already exists',
       });
       return;
     }
 
-    // Create employee
-    const employee = await Employee.create({
+    // Create user
+    const user = await User.create({
       name,
       email,
       password,
       role: role || 'employee',
       phoneNumber,
-      employeeId,
+      userId,
       department,
     });
 
     // Generate token
     const token = generateToken(
-      (employee._id as any).toString(),
-      employee.email,
-      employee.role
+      (user._id as any).toString(),
+      user.email,
+      user.role
     );
 
     res.status(201).json({
       success: true,
-      message: 'Employee registered successfully',
+      message: 'User registered successfully',
       token,
-      employee: {
-        id: employee._id,
-        name: employee.name,
-        email: employee.email,
-        role: employee.role,
-        employeeId: employee.employeeId,
-        department: employee.department,
-        phoneNumber: employee.phoneNumber,
-        isActive: employee.isActive,
+      user: {
+        id: user._id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+        userId: user.userId,
+        department: user.department,
+        phoneNumber: user.phoneNumber,
+        isActive: user.isActive,
       },
     });
   } catch (error: any) {
@@ -90,7 +90,7 @@ export const register = async (
   }
 };
 
-// @desc    Login employee
+// @desc    Login user
 // @route   POST /api/auth/login
 // @access  Public
 export const login = async (
@@ -110,10 +110,10 @@ export const login = async (
       return;
     }
 
-    // Check if employee exists (include password for comparison)
-    const employee = await Employee.findOne({ email }).select('+password');
+    // Check if user exists (include password for comparison)
+    const user = await User.findOne({ email }).select('+password');
 
-    if (!employee) {
+    if (!user) {
       res.status(401).json({
         success: false,
         message: 'Invalid credentials',
@@ -121,8 +121,8 @@ export const login = async (
       return;
     }
 
-    // Check if employee is active
-    if (!employee.isActive) {
+    // Check if user is active
+    if (!user.isActive) {
       res.status(401).json({
         success: false,
         message: 'Your account has been deactivated',
@@ -131,7 +131,7 @@ export const login = async (
     }
 
     // Check if password matches
-    const isPasswordMatch = await employee.comparePassword(password);
+    const isPasswordMatch = await user.comparePassword(password);
 
     if (!isPasswordMatch) {
       res.status(401).json({
@@ -143,24 +143,24 @@ export const login = async (
 
     // Generate token
     const token = generateToken(
-      (employee._id as any).toString(),
-      employee.email,
-      employee.role
+      (user._id as any).toString(),
+      user.email,
+      user.role
     );
 
     res.status(200).json({
       success: true,
       message: 'Login successful',
       token,
-      employee: {
-        id: employee._id,
-        name: employee.name,
-        email: employee.email,
-        role: employee.role,
-        employeeId: employee.employeeId,
-        department: employee.department,
-        phoneNumber: employee.phoneNumber,
-        isActive: employee.isActive,
+      user: {
+        id: user._id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+        userId: user.userId,
+        department: user.department,
+        phoneNumber: user.phoneNumber,
+        isActive: user.isActive,
       },
     });
   } catch (error: any) {
@@ -172,7 +172,7 @@ export const login = async (
   }
 };
 
-// @desc    Get current logged in employee
+// @desc    Get current logged in user
 // @route   GET /api/auth/me
 // @access  Private
 export const getMe = async (
@@ -181,29 +181,29 @@ export const getMe = async (
   next: NextFunction
 ): Promise<void> => {
   try {
-    const employee = req.employee;
+    const user = req.employee;
 
-    if (!employee) {
+    if (!user) {
       res.status(404).json({
         success: false,
-        message: 'Employee not found',
+        message: 'User not found',
       });
       return;
     }
 
     res.status(200).json({
       success: true,
-      employee: {
-        id: employee._id,
-        name: employee.name,
-        email: employee.email,
-        role: employee.role,
-        employeeId: employee.employeeId,
-        department: employee.department,
-        phoneNumber: employee.phoneNumber,
-        isActive: employee.isActive,
-        createdAt: employee.createdAt,
-        updatedAt: employee.updatedAt,
+      user: {
+        id: user._id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+        userId: user.userId,
+        department: user.department,
+        phoneNumber: user.phoneNumber,
+        isActive: user.isActive,
+        createdAt: user.createdAt,
+        updatedAt: user.updatedAt,
       },
     });
   } catch (error: any) {
@@ -215,7 +215,7 @@ export const getMe = async (
   }
 };
 
-// @desc    Update employee password
+// @desc    Update user password
 // @route   PUT /api/auth/updatepassword
 // @access  Private
 export const updatePassword = async (
@@ -234,21 +234,21 @@ export const updatePassword = async (
       return;
     }
 
-    // Get employee with password
-    const employee = await Employee.findById(req.employee?._id).select(
+    // Get user with password
+    const user = await User.findById(req.employee?._id).select(
       '+password'
     );
 
-    if (!employee) {
+    if (!user) {
       res.status(404).json({
         success: false,
-        message: 'Employee not found',
+        message: 'User not found',
       });
       return;
     }
 
     // Check current password
-    const isPasswordMatch = await employee.comparePassword(currentPassword);
+    const isPasswordMatch = await user.comparePassword(currentPassword);
 
     if (!isPasswordMatch) {
       res.status(401).json({
@@ -259,14 +259,14 @@ export const updatePassword = async (
     }
 
     // Update password
-    employee.password = newPassword;
-    await employee.save();
+    user.password = newPassword;
+    await user.save();
 
     // Generate new token
     const token = generateToken(
-      (employee._id as any).toString(),
-      employee.email,
-      employee.role
+      (user._id as any).toString(),
+      user.email,
+      user.role
     );
 
     res.status(200).json({
@@ -283,7 +283,7 @@ export const updatePassword = async (
   }
 };
 
-// @desc    Logout employee
+// @desc    Logout user
 // @route   POST /api/auth/logout
 // @access  Private
 export const logout = async (

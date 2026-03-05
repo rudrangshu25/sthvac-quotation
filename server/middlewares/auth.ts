@@ -1,10 +1,11 @@
 import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
-import Employee, { IEmployee } from '../models/Employee';
+import User, { IUser } from '../modules/user/user.model';
 
-// Extend Express Request interface to include employee
+// Extend Express Request interface to include employee and file upload
 export interface AuthRequest extends Request {
-  employee?: IEmployee;
+  employee?: IUser;
+  file?: any; // Multer file object
 }
 
 // Interface for JWT payload
@@ -47,19 +48,19 @@ export const protect = async (
         process.env.JWT_SECRET || 'your-secret-key'
       ) as JwtPayload;
 
-      // Get employee from token
-      const employee = await Employee.findById(decoded.id).select('-password');
+      // Get user from token
+      const user = await User.findById(decoded.id).select('-password');
 
-      if (!employee) {
+      if (!user) {
         res.status(401).json({
           success: false,
-          message: 'Employee not found',
+          message: 'User not found',
         });
         return;
       }
 
-      // Check if employee is active
-      if (!employee.isActive) {
+      // Check if user is active
+      if (!user.isActive) {
         res.status(401).json({
           success: false,
           message: 'Your account has been deactivated',
@@ -67,8 +68,8 @@ export const protect = async (
         return;
       }
 
-      // Add employee to request object
-      req.employee = employee;
+      // Add user to request object
+      req.employee = user;
       next();
     } catch (error) {
       res.status(401).json({

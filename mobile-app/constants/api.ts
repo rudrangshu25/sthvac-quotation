@@ -1,5 +1,6 @@
 import { Platform } from 'react-native';
 import Constants from 'expo-constants';
+const apiUrl = process.env.EXPO_PUBLIC_IP_ADDRESS || 'http://localhost:5000';
 
 // API Configuration
 // Automatically detects the platform and uses appropriate URL
@@ -14,12 +15,12 @@ const getBaseUrl = (): string => {
   // Development URLs based on platform
   if (Platform.OS === 'android') {
     // Android emulator uses 10.0.2.2 to access host machine's localhost
-    return 'http://192.168.29.76:5000';
+    return `${apiUrl}:5000`;
   }
 
   // For iOS simulator and web, localhost works fine
   if (Platform.OS === 'ios' || Platform.OS === 'web') {
-    return 'http://localhost:5000';
+    return `${apiUrl}:5000`;
   }
 
   // Fallback - you may need to replace this with your computer's IP
@@ -28,6 +29,7 @@ const getBaseUrl = (): string => {
   console.warn('Unknown platform, using localhost. For physical devices, update getBaseUrl() with your computer IP.');
   return 'http://localhost:5000';
 };
+
 
 export const API_CONFIG = {
   BASE_URL: getBaseUrl(),

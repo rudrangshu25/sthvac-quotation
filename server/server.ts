@@ -2,7 +2,10 @@ import express, { Application, Request, Response } from 'express';
 import mongoose from 'mongoose';
 import dotenv from 'dotenv';
 import cors from 'cors';
-import authRoutes from './routes/authRoutes';
+import authRoutes from './modules/user/auth.routes';
+import businessRoutes from './modules/business-info/business.routes';
+import customerRoutes from './modules/customer/customer.routes';
+import productRoutes from './modules/product/product.routes';
 
 
 dotenv.config();
@@ -33,6 +36,9 @@ connectDB();
 
 // Routes
 app.use('/api/auth', authRoutes);
+app.use('/api/business', businessRoutes);
+app.use('/api/customers', customerRoutes);
+app.use('/api/products', productRoutes);
 
 // Health check route
 app.get('/', (req: Request, res: Response) => {

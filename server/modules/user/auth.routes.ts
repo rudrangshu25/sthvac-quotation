@@ -5,8 +5,8 @@ import {
   getMe,
   updatePassword,
   logout,
-} from '../controllers/authController';
-import { protect, authorize } from '../middlewares/auth';
+} from './auth.controller';
+import { protect, authorize } from '../../middlewares/auth';
 
 const router = express.Router();
 

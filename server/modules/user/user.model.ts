@@ -1,14 +1,14 @@
 import mongoose, { Document, Schema } from 'mongoose';
 import bcrypt from 'bcryptjs';
 
-// Interface for Employee document
-export interface IEmployee extends Document {
+// Interface for User document
+export interface IUser extends Document {
   name: string;
   email: string;
   password: string;
-  role: 'admin' | 'manager' | 'technician' | 'employee';
+  role: 'admin' | 'employee';
   phoneNumber?: string;
-  employeeId: string;
+  userId: string;
   department?: string;
   isActive: boolean;
   createdAt: Date;
@@ -16,8 +16,8 @@ export interface IEmployee extends Document {
   comparePassword(candidatePassword: string): Promise<boolean>;
 }
 
-// Employee Schema
-const employeeSchema = new Schema<IEmployee>(
+// User Schema
+const userSchema = new Schema<IUser>(
   {
     name: {
       type: String,
@@ -43,16 +43,16 @@ const employeeSchema = new Schema<IEmployee>(
     },
     role: {
       type: String,
-      enum: ['admin', 'manager', 'technician', 'employee'],
+      enum: ['admin', 'employee'],
       default: 'employee',
     },
     phoneNumber: {
       type: String,
       trim: true,
     },
-    employeeId: {
+    userId: {
       type: String,
-      required: [true, 'Please provide an employee ID'],
+      required: [true, 'Please provide a user ID'],
       unique: true,
       trim: true,
     },
@@ -71,7 +71,7 @@ const employeeSchema = new Schema<IEmployee>(
 );
 
 // Hash password before saving
-employeeSchema.pre('save', async function (next) {
+userSchema.pre('save', async function (next) {
   // Only hash the password if it has been modified (or is new)
   if (!this.isModified('password')) {
     return next();
@@ -87,7 +87,7 @@ employeeSchema.pre('save', async function (next) {
 });
 
 // Method to compare password
-employeeSchema.methods.comparePassword = async function (
+userSchema.methods.comparePassword = async function (
   candidatePassword: string
 ): Promise<boolean> {
   try {
@@ -97,6 +97,6 @@ employeeSchema.methods.comparePassword = async function (
   }
 };
 
-const Employee = mongoose.model<IEmployee>('Employee', employeeSchema);
+const User = mongoose.model<IUser>('User', userSchema);
 
-export default Employee;
+export default User;
