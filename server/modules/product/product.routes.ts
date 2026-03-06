@@ -19,6 +19,6 @@ router.get('/', protect, getAllProducts);
 router.get('/:id', protect, getProductById);
 router.post('/', protect, createProduct);
 router.put('/:id', protect, updateProduct);
-router.delete('/:id', protect, authorize('admin'), deleteProduct); // Admin only
+router.delete('/:id', protect, deleteProduct); 
 
 export default router;

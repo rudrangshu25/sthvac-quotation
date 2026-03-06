@@ -6,6 +6,8 @@ import authRoutes from './modules/user/auth.routes';
 import businessRoutes from './modules/business-info/business.routes';
 import customerRoutes from './modules/customer/customer.routes';
 import productRoutes from './modules/product/product.routes';
+import quotationRoutes from './modules/quotation/quotation.routes';
+import invoiceRoutes from './modules/invoice/invoice.routes';
 
 
 dotenv.config();
@@ -39,6 +41,8 @@ app.use('/api/auth', authRoutes);
 app.use('/api/business', businessRoutes);
 app.use('/api/customers', customerRoutes);
 app.use('/api/products', productRoutes);
+app.use('/api/quotations', quotationRoutes);
+app.use('/api/invoices', invoiceRoutes);
 
 // Health check route
 app.get('/', (req: Request, res: Response) => {

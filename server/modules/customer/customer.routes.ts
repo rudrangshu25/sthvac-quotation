@@ -19,6 +19,6 @@ router.get('/', protect, getAllCustomers);
 router.get('/:id', protect, getCustomerById);
 router.post('/', protect, createCustomer);
 router.put('/:id', protect, updateCustomer);
-router.delete('/:id', protect, authorize('admin'), deleteCustomer); // Admin only
+router.delete('/:id', protect, deleteCustomer); 
 
 export default router;
