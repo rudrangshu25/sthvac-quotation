@@ -94,7 +94,7 @@ const MakeQuotation = () => {
       {/* Scrollable Content Area */}
       <ScrollView style={styles.scrollContent} contentContainerStyle={styles.scrollContentContainer} showsVerticalScrollIndicator={false}>
         {/* TO (CUSTOMER) Section */}
-        <TouchableOpacity style={styles.sectionButton}>
+        <TouchableOpacity style={styles.sectionButton} onPress={() => router.push('/(root)/(dashboard)/customer/customers' as any)}>
           <Text style={styles.sectionText}>TO (CUSTOMER)</Text>
           <View style={styles.addButton}>
             <Ionicons name="add" size={24} color="#fff" />
@@ -102,7 +102,7 @@ const MakeQuotation = () => {
         </TouchableOpacity>
 
         {/* PRODUCTS Section */}
-        <TouchableOpacity style={styles.sectionButton}>
+        <TouchableOpacity style={styles.sectionButton} onPress={() => router.push('/(root)/(dashboard)/product/products' as any)}>
           <Text style={styles.sectionText}>PRODUCTS</Text>
           <View style={styles.addButton}>
             <Ionicons name="add" size={24} color="#fff" />

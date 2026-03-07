@@ -1,52 +1,74 @@
-import { useState } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import {
   StyleSheet,
   View,
-  ScrollView,
+  FlatList,
   TouchableOpacity,
   TextInput,
   Alert,
+  ActivityIndicator,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { router } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import { ThemedView } from '@/components/themed-view';
 import { ThemedText } from '@/components/themed-text';
 import { useThemeColor } from '@/hooks/use-theme-color';
-
-interface Product {
-  id: string;
-  name: string;
-  description: string;
-  price: number;
-  gst: number;
-}
+import { productApi } from '@/api/productApi';
+import type { Product } from '@/types/product.types';
 
 export default function ProductListScreen() {
   const [searchQuery, setSearchQuery] = useState('');
-  const [products, setProducts] = useState<Product[]>([
-    {
-      id: '1',
-      name: 'AC duct',
-      description: 'Ac duct',
-      price: 1000,
-      gst: 5,
-    },
-  ]);
+  const [products, setProducts] = useState<Product[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [isSearching, setIsSearching] = useState(false);
 
   const textColor = useThemeColor({}, 'text');
-  const iconColor = useThemeColor({}, 'icon');
   const tintColor = useThemeColor({}, 'tint');
 
-  const filteredProducts = products.filter((product) =>
-    product.name.toLowerCase().includes(searchQuery.toLowerCase())
+  const fetchProducts = async () => {
+    try {
+      setIsLoading(true);
+      const res = await productApi.getAll({ page: 1, limit: 100 });
+      setProducts(res.data.data);
+    } catch (error: any) {
+      Alert.alert('Error', error?.response?.data?.message || 'Failed to load products');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useFocusEffect(
+    useCallback(() => {
+      if (!searchQuery.trim()) {
+        fetchProducts();
+      }
+    }, [searchQuery])
   );
+
+  useEffect(() => {
+    const timer = setTimeout(async () => {
+      if (searchQuery.trim()) {
+        try {
+          setIsSearching(true);
+          const res = await productApi.search(searchQuery.trim(), { page: 1, limit: 100 });
+          setProducts(res.data.data);
+        } catch {
+          // fall back silently
+        } finally {
+          setIsSearching(false);
+        }
+      } else {
+        fetchProducts();
+      }
+    }, 400);
+    return () => clearTimeout(timer);
+  }, [searchQuery]);
 
   const handleAddProduct = () => {
     router.push('/(root)/(dashboard)/product/add-product');
   };
 
   const handleEditProduct = (product: Product) => {
-    // Navigate to edit product screen or show modal
     Alert.alert('Edit Product', `Edit ${product.name}`);
   };
 
@@ -80,42 +102,62 @@ export default function ProductListScreen() {
           value={searchQuery}
           onChangeText={setSearchQuery}
         />
+        {isSearching && <ActivityIndicator size="small" color={tintColor} />}
       </View>
 
       {/* Product List */}
-      <ScrollView
-        style={styles.scrollView}
-        contentContainerStyle={styles.scrollContent}
-      >
-        {filteredProducts.map((product) => (
-          <View key={product.id} style={styles.productCard}>
-            <View style={styles.productContent}>
-              <View style={styles.productInfo}>
-                <ThemedText style={styles.productName}>{product.name}</ThemedText>
-                <ThemedText style={styles.productDescription}>
-                  {product.description}
-                </ThemedText>
-                <View style={styles.productDetails}>
-                  <View style={styles.detailRow}>
-                    <ThemedText style={styles.detailLabel}>Price</ThemedText>
-                    <ThemedText style={styles.detailValue}>₹{product.price.toLocaleString()}</ThemedText>
-                  </View>
-                  <View style={styles.detailRow}>
-                    <ThemedText style={styles.detailLabel}>GST</ThemedText>
-                    <ThemedText style={styles.detailValue}>{product.gst}%</ThemedText>
+      {isLoading ? (
+        <View style={styles.loadingContainer}>
+          <ActivityIndicator size="large" color={tintColor} />
+        </View>
+      ) : (
+        <FlatList
+          data={products}
+          keyExtractor={(item) => item._id}
+          contentContainerStyle={styles.scrollContent}
+          ListEmptyComponent={
+            <View style={styles.emptyContainer}>
+              <ThemedText style={styles.emptyText}>No products found</ThemedText>
+            </View>
+          }
+          renderItem={({ item }) => (
+            <View style={styles.productCard}>
+              <View style={styles.productContent}>
+                <View style={styles.productInfo}>
+                  <ThemedText style={styles.productName}>{item.name}</ThemedText>
+                  {item.description ? (
+                    <ThemedText style={styles.productDescription}>
+                      {item.description}
+                    </ThemedText>
+                  ) : null}
+                  <View style={styles.productDetails}>
+                    <View style={styles.detailRow}>
+                      <ThemedText style={styles.detailLabel}>Price</ThemedText>
+                      <ThemedText style={styles.detailValue}>₹{item.price.toLocaleString()}</ThemedText>
+                    </View>
+                    <View style={styles.detailRow}>
+                      <ThemedText style={styles.detailLabel}>GST</ThemedText>
+                      <ThemedText style={styles.detailValue}>{item.gstPercentage}%</ThemedText>
+                    </View>
+                    {item.hsn ? (
+                      <View style={styles.detailRow}>
+                        <ThemedText style={styles.detailLabel}>HSN</ThemedText>
+                        <ThemedText style={styles.detailValue}>{item.hsn}</ThemedText>
+                      </View>
+                    ) : null}
                   </View>
                 </View>
+                <TouchableOpacity
+                  style={styles.editButton}
+                  onPress={() => handleEditProduct(item)}
+                >
+                  <Ionicons name="create-outline" size={24} color="#fff" />
+                </TouchableOpacity>
               </View>
-              <TouchableOpacity
-                style={styles.editButton}
-                onPress={() => handleEditProduct(product)}
-              >
-                <Ionicons name="create-outline" size={24} color="#fff" />
-              </TouchableOpacity>
             </View>
-          </View>
-        ))}
-      </ScrollView>
+          )}
+        />
+      )}
 
       {/* Add Product Button */}
       <TouchableOpacity
@@ -177,8 +219,21 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: '#333',
   },
-  scrollView: {
+  loadingContainer: {
     flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingTop: 100,
+  },
+  emptyContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingTop: 100,
+  },
+  emptyText: {
+    fontSize: 16,
+    color: '#999',
   },
   scrollContent: {
     paddingHorizontal: 16,

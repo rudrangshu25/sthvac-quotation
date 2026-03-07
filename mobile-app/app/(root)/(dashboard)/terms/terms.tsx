@@ -5,6 +5,10 @@ import {
   ScrollView,
   TouchableOpacity,
   Alert,
+  Modal,
+  TextInput,
+  KeyboardAvoidingView,
+  Platform,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
@@ -25,6 +29,8 @@ export default function TermsAndConditionsScreen() {
   const [terms, setTerms] = useState<TermsAndCondition[]>([
     // Sample data - replace with actual data from backend
   ]);
+  const [isModalVisible, setIsModalVisible] = useState(false);
+  const [termContent, setTermContent] = useState('');
 
   const textColor = useThemeColor({}, 'text');
   const iconColor = useThemeColor({}, 'icon');
@@ -33,10 +39,23 @@ export default function TermsAndConditionsScreen() {
   const filteredTerms = terms.filter((term) => term.type === activeTab);
 
   const handleAddTerms = () => {
-    router.push({
-      pathname: '/(root)/(dashboard)/terms/add-terms',
-      params: { type: activeTab },
-    });
+    setTermContent('');
+    setIsModalVisible(true);
+  };
+
+  const handleCloseModal = () => {
+    setIsModalVisible(false);
+  };
+
+  const handleAdd = () => {
+    if (!termContent.trim()) {
+      Alert.alert('Error', 'Please enter terms and conditions');
+      return;
+    }
+    // TODO: Add API call to save terms and conditions
+    Alert.alert('Success', 'Terms and conditions added successfully', [
+      { text: 'OK', onPress: handleCloseModal },
+    ]);
   };
 
   const handleDeleteTerm = (id: string) => {
@@ -147,6 +166,61 @@ export default function TermsAndConditionsScreen() {
       >
         <ThemedText style={styles.addButtonText}>ADD{'\n'}TERMS</ThemedText>
       </TouchableOpacity>
+
+      {/* Add Terms Modal */}
+      <Modal
+        visible={isModalVisible}
+        transparent
+        animationType="slide"
+        onRequestClose={handleCloseModal}
+      >
+        <KeyboardAvoidingView
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+          style={styles.modalContainer}
+        >
+          <TouchableOpacity
+            style={styles.backdrop}
+            activeOpacity={1}
+            onPress={handleCloseModal}
+          />
+          <View style={styles.bottomSheet}>
+            {/* Handle Bar */}
+            <View style={styles.handleBar} />
+
+            {/* Title */}
+            <ThemedText style={styles.modalTitle}>Add Terms and condition</ThemedText>
+
+            {/* Type Field */}
+            <View style={styles.modalSection}>
+              <ThemedText style={styles.modalLabel}>TYPE</ThemedText>
+              <View style={styles.typeContainer}>
+                <ThemedText style={styles.typeText}>
+                  {activeTab === 'PO' ? 'Purchase Order' : activeTab}
+                </ThemedText>
+              </View>
+            </View>
+
+            {/* Terms Input */}
+            <View style={styles.modalSection}>
+              <TextInput
+                style={styles.textArea}
+                placeholder="Terms and condition"
+                placeholderTextColor="#999"
+                value={termContent}
+                onChangeText={setTermContent}
+                multiline
+                numberOfLines={8}
+                textAlignVertical="top"
+              />
+            </View>
+
+            {/* Add Button */}
+            <TouchableOpacity style={styles.modalAddButton} onPress={handleAdd}>
+              <ThemedText style={styles.modalAddButtonText}>Add</ThemedText>
+            </TouchableOpacity>
+          </View>
+        </KeyboardAvoidingView>
+      </Modal>
     </ThemedView>
   );
 }
@@ -259,5 +333,77 @@ const styles = StyleSheet.create({
     fontWeight: "700",
     textAlign: "center",
     lineHeight: 16,
+  },
+  modalContainer: {
+    flex: 1,
+    justifyContent: 'flex-end',
+  },
+  backdrop: {
+    flex: 1,
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+  },
+  bottomSheet: {
+    backgroundColor: '#fff',
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
+    paddingHorizontal: 24,
+    paddingTop: 12,
+    paddingBottom: 40,
+    maxHeight: '80%',
+  },
+  handleBar: {
+    width: 40,
+    height: 4,
+    backgroundColor: '#d1d5db',
+    borderRadius: 2,
+    alignSelf: 'center',
+    marginBottom: 20,
+  },
+  modalTitle: {
+    fontSize: 20,
+    fontWeight: '600',
+    marginBottom: 24,
+    color: '#333',
+  },
+  modalSection: {
+    marginBottom: 20,
+  },
+  modalLabel: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: '#666',
+    marginBottom: 8,
+    letterSpacing: 0.5,
+  },
+  typeContainer: {
+    backgroundColor: '#f5f5f5',
+    borderRadius: 10,
+    paddingHorizontal: 16,
+    paddingVertical: 16,
+  },
+  typeText: {
+    fontSize: 15,
+    color: '#333',
+  },
+  textArea: {
+    backgroundColor: '#f5f5f5',
+    borderRadius: 10,
+    paddingHorizontal: 16,
+    paddingVertical: 16,
+    fontSize: 15,
+    color: '#333',
+    minHeight: 150,
+  },
+  modalAddButton: {
+    backgroundColor: '#333',
+    borderRadius: 10,
+    paddingVertical: 16,
+    alignItems: 'center',
+    marginTop: 10,
+  },
+  modalAddButtonText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: '600',
   },
 });

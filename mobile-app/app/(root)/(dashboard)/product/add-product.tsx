@@ -8,12 +8,14 @@ import {
   KeyboardAvoidingView,
   Platform,
   Alert,
+  ActivityIndicator,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { ThemedView } from '@/components/themed-view';
 import { ThemedText } from '@/components/themed-text';
 import { useThemeColor } from '@/hooks/use-theme-color';
+import { productApi } from '@/api/productApi';
 
 export default function AddProductScreen() {
   const [productName, setProductName] = useState('');
@@ -22,18 +24,58 @@ export default function AddProductScreen() {
   const [gst, setGst] = useState('');
   const [description, setDescription] = useState('');
   const [hsn, setHsn] = useState('');
+  const [loading, setLoading] = useState(false);
 
   const textColor = useThemeColor({}, 'text');
 
-  const handleAddProduct = () => {
-    if (!productName || !price || !gst) {
-      Alert.alert('Error', 'Please fill in all required fields');
+  const handleAddProduct = async () => {
+    if (!productName.trim()) {
+      Alert.alert('Error', 'Please enter product name');
       return;
     }
-    // Add product logic here
-    Alert.alert('Success', 'Product added successfully', [
-      { text: 'OK', onPress: () => router.back() }
-    ]);
+    if (!price.trim()) {
+      Alert.alert('Error', 'Please enter price');
+      return;
+    }
+    if (!unitOfMeasure.trim()) {
+      Alert.alert('Error', 'Please enter unit of measure');
+      return;
+    }
+    if (!gst.trim()) {
+      Alert.alert('Error', 'Please enter GST percentage');
+      return;
+    }
+    const parsedPrice = parseFloat(price);
+    const parsedGst = parseFloat(gst);
+    if (isNaN(parsedPrice) || parsedPrice < 0) {
+      Alert.alert('Error', 'Please enter a valid price');
+      return;
+    }
+    if (isNaN(parsedGst) || parsedGst < 0 || parsedGst > 100) {
+      Alert.alert('Error', 'Please enter a valid GST percentage (0–100)');
+      return;
+    }
+
+    try {
+      setLoading(true);
+      await productApi.create({
+        name: productName.trim(),
+        price: parsedPrice,
+        unitOfMeasure: unitOfMeasure.trim(),
+        gstPercentage: parsedGst,
+        description: description.trim() || undefined,
+        hsn: hsn.trim() || undefined,
+      });
+      Alert.alert('Success', 'Product added successfully', [
+        { text: 'OK', onPress: () => router.back() },
+      ]);
+    } catch (error: any) {
+      const message =
+        error?.response?.data?.message || 'Failed to add product. Please try again.';
+      Alert.alert('Error', message);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -135,10 +177,15 @@ export default function AddProductScreen() {
         {/* Add Button */}
         <View style={styles.buttonContainer}>
           <TouchableOpacity
-            style={styles.addButton}
+            style={[styles.addButton, loading && { opacity: 0.7 }]}
             onPress={handleAddProduct}
+            disabled={loading}
           >
-            <ThemedText style={styles.addButtonText}>Add</ThemedText>
+            {loading ? (
+              <ActivityIndicator color="#fff" />
+            ) : (
+              <ThemedText style={styles.addButtonText}>Add</ThemedText>
+            )}
           </TouchableOpacity>
         </View>
       </KeyboardAvoidingView>

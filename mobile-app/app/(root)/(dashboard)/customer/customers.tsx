@@ -1,67 +1,75 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import {
   StyleSheet,
   View,
-  ScrollView,
+  FlatList,
   TouchableOpacity,
   TextInput,
   Alert,
   ActivityIndicator,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { router } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import { ThemedView } from '@/components/themed-view';
 import { ThemedText } from '@/components/themed-text';
 import { useThemeColor } from '@/hooks/use-theme-color';
-
-interface Customer {
-  id: string;
-  name: string;
-  company: string;
-  phone: string;
-}
+import { customerApi } from '@/api/customerApi';
+import type { Customer } from '@/types/customer.types';
 
 export default function CustomerListScreen() {
-  const [customers, setCustomers] = useState<Customer[]>([
-    {
-      id: '1',
-      name: 'Hello java',
-      company: 'Fraud',
-      phone: '1234567895',
-    },
-  ]);
+  const [customers, setCustomers] = useState<Customer[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
-  const [filteredCustomers, setFilteredCustomers] = useState<Customer[]>(customers);
   const [isLoading, setIsLoading] = useState(false);
+  const [isSearching, setIsSearching] = useState(false);
 
-  const backgroundColor = useThemeColor({}, 'background');
-  const textColor = useThemeColor({}, 'text');
   const tintColor = useThemeColor({}, 'tint');
   const cardBackground = '#ffffff';
 
-  useEffect(() => {
-    filterCustomers();
-  }, [searchQuery, customers]);
-
-  const filterCustomers = () => {
-    if (searchQuery.trim() === '') {
-      setFilteredCustomers(customers);
-    } else {
-      const filtered = customers.filter(
-        (customer) =>
-          customer.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          customer.company.toLowerCase().includes(searchQuery.toLowerCase())
-      );
-      setFilteredCustomers(filtered);
+  const fetchCustomers = async () => {
+    try {
+      setIsLoading(true);
+      const res = await customerApi.getAll({ page: 1, limit: 100 });
+      setCustomers(res.data.data);
+    } catch (error: any) {
+      Alert.alert('Error', error?.response?.data?.message || 'Failed to load customers');
+    } finally {
+      setIsLoading(false);
     }
   };
+
+  // Refresh list every time the screen comes into focus (e.g. after adding)
+  useFocusEffect(
+    useCallback(() => {
+      if (!searchQuery.trim()) {
+        fetchCustomers();
+      }
+    }, [searchQuery])
+  );
+
+  useEffect(() => {
+    const timer = setTimeout(async () => {
+      if (searchQuery.trim()) {
+        try {
+          setIsSearching(true);
+          const res = await customerApi.search(searchQuery.trim(), { page: 1, limit: 100 });
+          setCustomers(res.data.data);
+        } catch {
+          // fall back silently
+        } finally {
+          setIsSearching(false);
+        }
+      } else {
+        fetchCustomers();
+      }
+    }, 400);
+    return () => clearTimeout(timer);
+  }, [searchQuery]);
 
   const handleAddCustomer = () => {
     router.push('/(root)/(dashboard)/customer/add-customer');
   };
 
   const handleEditCustomer = (customer: Customer) => {
-    // Navigate to edit customer screen or show modal
     Alert.alert('Edit Customer', `Edit ${customer.name}`);
   };
 
@@ -91,38 +99,46 @@ export default function CustomerListScreen() {
           value={searchQuery}
           onChangeText={setSearchQuery}
         />
+        {(isSearching) && <ActivityIndicator size="small" color={tintColor} />}
       </View>
 
       {/* Customer List */}
-      <ScrollView style={styles.customerList} contentContainerStyle={styles.scrollContent}>
-        {isLoading ? (
-          <View style={styles.loadingContainer}>
-            <ActivityIndicator size="large" color={tintColor} />
-          </View>
-        ) : filteredCustomers.length === 0 ? (
-          <View style={styles.emptyContainer}>
-            <ThemedText style={styles.emptyText}>No customers found</ThemedText>
-          </View>
-        ) : (
-          filteredCustomers.map((customer) => (
-            <View key={customer.id} style={[styles.customerCard, { backgroundColor: cardBackground }]}>
+      {isLoading ? (
+        <View style={styles.loadingContainer}>
+          <ActivityIndicator size="large" color={tintColor} />
+        </View>
+      ) : (
+        <FlatList
+          data={customers}
+          keyExtractor={(item) => item._id}
+          contentContainerStyle={styles.scrollContent}
+          ListEmptyComponent={
+            <View style={styles.emptyContainer}>
+              <ThemedText style={styles.emptyText}>No customers found</ThemedText>
+            </View>
+          }
+          renderItem={({ item }) => (
+            <View key={item._id} style={[styles.customerCard, { backgroundColor: cardBackground }]}>
               <View style={styles.customerInfo}>
-                <ThemedText style={styles.customerName}>{customer.name}</ThemedText>
-                <ThemedText style={styles.customerCompany}>{customer.company}</ThemedText>
-                <ThemedText style={styles.customerPhone}>{customer.phone}</ThemedText>
+                <ThemedText style={styles.customerName}>{item.name}</ThemedText>
+                {item.companyName ? (
+                  <ThemedText style={styles.customerCompany}>{item.companyName}</ThemedText>
+                ) : null}
+                <ThemedText style={styles.customerPhone}>{item.mobile}</ThemedText>
+                <ThemedText style={styles.customerEmail}>{item.email}</ThemedText>
               </View>
               <TouchableOpacity
                 style={styles.editButton}
-                onPress={() => handleEditCustomer(customer)}
+                onPress={() => handleEditCustomer(item)}
               >
                 <View style={[styles.editIconContainer, { backgroundColor: '#333' }]}>
                   <Ionicons name="create-outline" size={20} color="#fff" />
                 </View>
               </TouchableOpacity>
             </View>
-          ))
-        )}
-      </ScrollView>
+          )}
+        />
+      )}
 
       {/* Floating Add Button */}
       <TouchableOpacity
@@ -184,11 +200,8 @@ const styles = StyleSheet.create({
     fontSize: 15,
     color: '#333',
   },
-  customerList: {
-    flex: 1,
-    paddingHorizontal: 16,
-  },
   scrollContent: {
+    paddingHorizontal: 16,
     paddingBottom: 100,
   },
   loadingContainer: {
@@ -237,6 +250,11 @@ const styles = StyleSheet.create({
   customerPhone: {
     fontSize: 14,
     color: '#999',
+  },
+  customerEmail: {
+    fontSize: 13,
+    color: '#bbb',
+    marginTop: 2,
   },
   editButton: {
     padding: 4,

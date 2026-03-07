@@ -33,15 +33,39 @@ const getBaseUrl = (): string => {
 
 export const API_CONFIG = {
   BASE_URL: getBaseUrl(),
-  
+
   ENDPOINTS: {
+    // Auth
     LOGIN: '/api/auth/login',
     REGISTER: '/api/auth/register',
     GET_ME: '/api/auth/me',
     UPDATE_PASSWORD: '/api/auth/updatepassword',
     LOGOUT: '/api/auth/logout',
+
+    // Customers
+    CUSTOMERS: '/api/customers',
+    CUSTOMERS_SEARCH: '/api/customers/search',
+
+    // Products
+    PRODUCTS: '/api/products',
+    PRODUCTS_SEARCH: '/api/products/search',
+
+    // Quotations
+    QUOTATIONS: '/api/quotations',
+    QUOTATIONS_SEARCH: '/api/quotations/search',
+    QUOTATIONS_FILTER: '/api/quotations/filter',
+
+    // Invoices
+    INVOICES: '/api/invoices',
+    INVOICES_SEARCH: '/api/invoices/search',
+    INVOICES_FILTER: '/api/invoices/filter',
+
+    // Business Info
+    BUSINESS_INFO: '/api/business/info',
+    BUSINESS_LOGO: '/api/business/logo',
+    BUSINESS_SIGNATURE: '/api/business/signature',
   },
-  
+
   TIMEOUT: 15000, // 15 seconds
 };
 
